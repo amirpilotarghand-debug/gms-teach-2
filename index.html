@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#f7f5ff">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -30,11 +30,32 @@ main{min-width:0}.panel{padding:22px;margin-bottom:16px}.hero{position:relative;
 .app{padding:10px 10px 86px}.top{border-radius:20px;padding:10px 12px}.brand h1{font-size:17px}.brand p{font-size:10px}.logo{width:46px;height:46px}.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;bottom:8px;left:10px;right:10px;padding:6px;border-radius:20px;background:#ffffffed;backdrop-filter:blur(14px);box-shadow:0 5px 24px #34205b30}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.nav button{font-size:10px;text-align:center;padding:8px 2px;border-radius:12px;white-space:nowrap}.panel{padding:16px;border-radius:21px}.hero{min-height:260px}.hero h2{font-size:24px;max-width:100%}.hero p{max-width:100%;font-size:13px}.hero:after{font-size:65px;left:12px;bottom:8px;opacity:.75}.hero .row{max-width:78%}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px;border-radius:19px;font-size:13px}.stat b{font-size:24px}.cards{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:13px}.tile h3{font-size:14px}.tile p{font-size:12px}.options{grid-template-columns:1fr}.vrow{grid-template-columns:1fr auto}.vrow .tag{grid-column:1/-1;width:max-content}.word{font-size:27px}.between h2{font-size:19px}
 }
 @media(max-width:390px){.nav button{font-size:9px}.cards{grid-template-columns:1fr}.hero .row{max-width:100%}.hero:after{opacity:.22}}
+
+/* GMS visual reference refresh */
+:root{--bg:#f7f5ff;--panel:#fff;--panel2:#f4efff;--line:#ded5f2;--text:#142d67;--muted:#65718f;--accent:#8c20df;--blue:#08aeea;--gold:#d6a326;--shadow:0 7px 20px rgba(77,55,139,.16)}
+body{background-color:#faf9ff;background-image:linear-gradient(rgba(94,78,143,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(94,78,143,.06) 1px,transparent 1px);background-size:24px 24px}
+.top,.sidebar,.panel,.stat{border-color:#ded5f2;box-shadow:0 7px 20px rgba(77,55,139,.14)}
+.logo{position:relative;background:linear-gradient(145deg,#fffdf4,#f4d77d);border:2px solid #c99824;color:#9b6b0b;font-size:29px;box-shadow:inset 0 0 0 3px #fff,0 3px 9px #8c6b302b}
+.logo span{font-size:9px;position:absolute;bottom:4px;letter-spacing:1px}
+.brand h1{letter-spacing:1px;color:#143575}
+.hero{background:linear-gradient(135deg,#fff 0%,#f4eaff 52%,#e8f7ff 100%);border:1px solid #d9c9f1;border-radius:28px}
+.hero:after{content:"👩🏻‍🏫";left:22px;bottom:8px;font-size:116px;filter:drop-shadow(0 7px 8px #6b4c8c35)}
+.hero h2{color:#102f70}
+.hero .tag{background:#fff;color:#7440b8;border:1px solid #e2d3f7}
+button{background:linear-gradient(105deg,#05b9e9,#a51be6);border-radius:17px;box-shadow:0 5px 12px #8436c533}
+button.secondary{background:linear-gradient(105deg,#138ee9,#5936df)}
+button.ghost{background:#fff;color:#314778;border:1px solid #e1d8f1}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,#e9f8ff,#f6eaff);border-color:#d8c8f2}
+.tile,.vrow{background:linear-gradient(145deg,#fff,#f8f4ff);border-color:#e2d9f2;border-radius:20px}
+.word{color:#152f70}
+.word-sticker{background:linear-gradient(145deg,#e9f5ff,#f4eaff);border-color:#ddd2f3}
+.progress span{background:linear-gradient(90deg,#08b9e9,#b02be5)}
+@media(max-width:760px){.hero:after{font-size:78px;opacity:.82}.top{background:#ffffffed}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="logo">T</div><div><h1>GMS TEACH 2</h1><p>همراه هوشمند یادگیری زبان آلمانی</p></div></div><select id="level" class="level" aria-label="انتخاب سطح"><option>A1</option><option selected>A2</option><option>B1</option></select></header>
+<header class="top"><div class="brand"><div class="logo" aria-label="GMS TEACH">✦<span>GMS</span></div><div><h1>GMS TEACH</h1><p>معلم هوشمند یادگیری زبان</p></div></div><select id="level" class="level" aria-label="انتخاب سطح"><option>A1</option><option selected>A2</option><option>B1</option></select></header>
 <div class="layout">
 <aside class="sidebar"><nav class="nav" id="nav">
 <button class="active" data-page="home">🏠 خانه</button><button data-page="words">📚 واژگان</button><button data-page="telc">🎓 A2 TELC Pack</button><button data-page="cards">🃏 فلش‌کارت</button><button data-page="quiz">🎯 آزمون</button><button data-page="grammar">✍️ گرامر</button><button data-page="review">🔁 مرور</button><button data-page="import">📥 ورود لغات</button><button data-page="progress">📈 پیشرفت</button>
