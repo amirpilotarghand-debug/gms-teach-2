@@ -25,4 +25,4 @@ function renderFav(){favList.innerHTML=favs.length?favs.map(w=>'<div class="row"
 function progress(){knownCount.textContent=known.length+' واژه یادگرفته‌شده';bar.style.width=(known.length/words.length*100)+'%'}
 function quiz(){let w=words[qi%words.length];question.textContent=w[0];let opts=[w,...words.filter(x=>x!==w).slice(0,3)].sort(()=>Math.random()-.5);answers.innerHTML=opts.map(o=>'<button class="tile" onclick="answer(\''+o[1]+'\',\''+w[1]+'\',\''+w[0]+'\')">'+o[1]+'</button>').join('');feedback.textContent='معنی درست را انتخاب کن.'}
 function answer(a,b,w){if(a===b&&!known.includes(w)){known.push(w);localStorage.setItem('gms3-known',JSON.stringify(known))}feedback.textContent=a===b?'آفرین! پاسخ درست است.':'پاسخ درست: '+b;progress();qi++}card();
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
