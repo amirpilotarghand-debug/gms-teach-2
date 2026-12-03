@@ -67,7 +67,7 @@
     "lemma": "der Flohmarkt",
     "article": "der",
     "meaning": "بازار دست‌دوم‌فروشی",
-    "emoji": "📘",
+    "emoji": "🛍️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -91,7 +91,7 @@
     "lemma": "der Film",
     "article": "der",
     "meaning": "فیلم",
-    "emoji": "🎭",
+    "emoji": "🎬",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -115,7 +115,7 @@
     "lemma": "das Kino",
     "article": "das",
     "meaning": "سینما",
-    "emoji": "🎭",
+    "emoji": "🎬",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -139,7 +139,7 @@
     "lemma": "das Konzert",
     "article": "das",
     "meaning": "کنسرت",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -151,7 +151,7 @@
     "lemma": "die Karte",
     "article": "die",
     "meaning": "کارت؛ بلیت؛ نقشه",
-    "emoji": "📘",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -235,7 +235,7 @@
     "lemma": "Lieblings[film]",
     "article": "",
     "meaning": "فیلم محبوب",
-    "emoji": "🎭",
+    "emoji": "🎬",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -943,7 +943,7 @@
     "lemma": "das Schiff",
     "article": "das",
     "meaning": "کشتی",
-    "emoji": "🚆",
+    "emoji": "🚢",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -955,7 +955,7 @@
     "lemma": "der Roller",
     "article": "der",
     "meaning": "اسکوتر",
-    "emoji": "🚆",
+    "emoji": "🛴",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -967,7 +967,7 @@
     "lemma": "das Flugzeug",
     "article": "das",
     "meaning": "هواپیما",
-    "emoji": "🚆",
+    "emoji": "✈️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -1123,7 +1123,7 @@
     "lemma": "die Fahrkartenautomaten /",
     "article": "die",
     "meaning": "دستگاه‌های فروش بلیت",
-    "emoji": "🚆",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -5239,7 +5239,7 @@
     "lemma": "die Speisekarte",
     "article": "die",
     "meaning": "منوی غذا",
-    "emoji": "🍽️",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -6175,7 +6175,7 @@
     "lemma": "das Musikinstrument",
     "article": "das",
     "meaning": "ساز موسیقی",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -6355,7 +6355,7 @@
     "lemma": "jdm. zustimmen",
     "article": "",
     "meaning": "با کسی موافقت کردن",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -6439,7 +6439,7 @@
     "lemma": "Musik",
     "article": "",
     "meaning": "موسیقی",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -7903,7 +7903,7 @@
     "lemma": "die Bankkarte",
     "article": "die",
     "meaning": "کارت بانکی",
-    "emoji": "💶",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8299,7 +8299,7 @@
     "lemma": "die Bankkarte sperren",
     "article": "die",
     "meaning": "مسدود کردن کارت بانکی",
-    "emoji": "💶",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8311,7 +8311,7 @@
     "lemma": "die Bankkarte entsperren",
     "article": "die",
     "meaning": "رفع مسدودی کارت بانکی",
-    "emoji": "💶",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8539,7 +8539,7 @@
     "lemma": "das vierblättrige Kleeblatt",
     "article": "das",
     "meaning": "شبدر چهاربرگ",
-    "emoji": "🐾",
+    "emoji": "🍀",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8551,7 +8551,7 @@
     "lemma": "das Glücksschwein",
     "article": "das",
     "meaning": "خوک نماد خوش‌شانسی",
-    "emoji": "🐾",
+    "emoji": "🐷",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8563,7 +8563,7 @@
     "lemma": "das Hufeisen",
     "article": "das",
     "meaning": "نعل اسب",
-    "emoji": "📘",
+    "emoji": "🐴",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8599,7 +8599,7 @@
     "lemma": "der Marienkäfer",
     "article": "der",
     "meaning": "کفشدوزک",
-    "emoji": "🐾",
+    "emoji": "🐞",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8623,7 +8623,7 @@
     "lemma": "Saxofon spielen",
     "article": "",
     "meaning": "ساکسوفون نواختن",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8647,7 +8647,7 @@
     "lemma": "Tango tanzen",
     "article": "",
     "meaning": "تانگو رقصیدن",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8671,7 +8671,7 @@
     "lemma": "Theater spielen",
     "article": "",
     "meaning": "تئاتر بازی کردن",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8683,7 +8683,7 @@
     "lemma": "die Band",
     "article": "die",
     "meaning": "گروه موسیقی",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8707,7 +8707,7 @@
     "lemma": "Musik machen",
     "article": "",
     "meaning": "موسیقی نواختن",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8719,7 +8719,7 @@
     "lemma": "das Schlagzeug",
     "article": "das",
     "meaning": "درامز؛ ساز کوبه‌ای",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8731,7 +8731,7 @@
     "lemma": "die Trommel",
     "article": "die",
     "meaning": "طبل",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8743,7 +8743,7 @@
     "lemma": "das Klavier",
     "article": "das",
     "meaning": "پیانو",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8755,7 +8755,7 @@
     "lemma": "die Geige",
     "article": "die",
     "meaning": "ویولن",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8767,7 +8767,7 @@
     "lemma": "auftreten",
     "article": "",
     "meaning": "اجرا کردن؛ روی صحنه رفتن",
-    "emoji": "📘",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8779,7 +8779,7 @@
     "lemma": "die Stimme",
     "article": "die",
     "meaning": "صدا؛ آوا",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8791,7 +8791,7 @@
     "lemma": "der Sänger",
     "article": "der",
     "meaning": "خواننده (مرد)",
-    "emoji": "🎭",
+    "emoji": "🎵",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8827,7 +8827,7 @@
     "lemma": "Zeit verbringen",
     "article": "",
     "meaning": "وقت گذراندن",
-    "emoji": "👕",
+    "emoji": "⏳",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8863,7 +8863,7 @@
     "lemma": "die Kirmes",
     "article": "die",
     "meaning": "جشنواره/بازار مکاره محلی",
-    "emoji": "🍽️",
+    "emoji": "🎡",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8959,7 +8959,7 @@
     "lemma": "die Eintrittskarte",
     "article": "die",
     "meaning": "بلیت ورودی",
-    "emoji": "🗓️",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -8995,7 +8995,7 @@
     "lemma": "Judo machen",
     "article": "",
     "meaning": "جودو کار کردن",
-    "emoji": "🏃",
+    "emoji": "🥋",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -9007,7 +9007,7 @@
     "lemma": "klettern",
     "article": "",
     "meaning": "صخره‌نوردی کردن؛ بالا رفتن",
-    "emoji": "🏃",
+    "emoji": "🧗",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -9019,7 +9019,7 @@
     "lemma": "turnen",
     "article": "",
     "meaning": "ژیمناستیک کار کردن",
-    "emoji": "🏃",
+    "emoji": "🤸",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -9031,7 +9031,7 @@
     "lemma": "Tischtennis spielen",
     "article": "",
     "meaning": "پینگ‌پنگ بازی کردن",
-    "emoji": "🎭",
+    "emoji": "🏓",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -9043,7 +9043,7 @@
     "lemma": "Basketball spielen",
     "article": "",
     "meaning": "بسکتبال بازی کردن",
-    "emoji": "🎭",
+    "emoji": "🏀",
     "level": "A2",
     "pack": "A2 TELC"
   },
@@ -9367,7 +9367,7 @@
     "lemma": "das Kartenspiel",
     "article": "das",
     "meaning": "بازی کارتی",
-    "emoji": "📘",
+    "emoji": "🎟️",
     "level": "A2",
     "pack": "A2 TELC"
   }
