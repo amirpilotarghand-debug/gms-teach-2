@@ -1,5 +1,5 @@
 {
-  "name": "GMS TEACH 2",
+  "name": "GMS TEACH",
   "short_name": "TEACH",
   "description": "یادگیری آلمانی با فلش‌کارت، آزمون و مرور",
   "lang": "fa",
@@ -7,7 +7,20 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f5ff",
-  "theme_color": "#f7f5ff",
-  "icons": []
+  "background_color": "#f4f1ea",
+  "theme_color": "#7a2fe0",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
