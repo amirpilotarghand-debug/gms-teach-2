@@ -2,114 +2,328 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5ff">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120d33">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>GMS TEACH 2 | یادگیری آلمانی</title>
+<title>GMS TEACH | معلم هوشمند یادگیری زبان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5ff;--panel:#ffffff;--panel2:#f4f0ff;--line:#e4ddf4;--text:#18264b;--muted:#66718e;--accent:#a52de2;--blue:#168eea;--danger:#e84f83;--gold:#e4ad22;--shadow:0 8px 24px rgba(66,48,119,.13)}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--text);font-family:Tahoma,Arial,sans-serif;background-color:var(--bg);background-image:linear-gradient(rgba(106,91,153,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(106,91,153,.055) 1px,transparent 1px);background-size:24px 24px}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:16px;padding:12px 17px;background:linear-gradient(110deg,#09bce8,#9c16e6);color:#fff;font-weight:800;box-shadow:0 5px 13px #7c35c533}button.secondary{background:linear-gradient(110deg,#168eea,#4b39e7);color:#fff;border:0}button.ghost{background:#fff;color:#4e5c80;border:1px solid var(--line);box-shadow:none}button:disabled{opacity:.45;cursor:not-allowed}
-.app{max-width:1240px;margin:auto;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding:12px 16px;background:#ffffffd9;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#fff8d9,#f6c84c);border:2px solid #d8a52c;display:grid;place-items:center;color:#8b5b08;font-size:26px;font-weight:900;box-shadow:inset 0 0 0 3px #fff,0 4px 10px #8c6b302b}.brand h1{font-size:21px;margin:0;color:#16366f}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.level{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--text)}
-.layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:16px}
-.sidebar,.panel,.stat{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
-.sidebar{padding:12px;height:max-content;position:sticky;top:12px}.nav{display:flex;flex-direction:column;gap:7px}.nav button{background:transparent;color:#4d5b80;text-align:right;border:1px solid transparent;box-shadow:none}.nav button.active,.nav button:hover{background:linear-gradient(100deg,#e9f8ff,#f6eaff);color:#5632a5;border-color:#d9c8f4}
-main{min-width:0}.panel{padding:22px;margin-bottom:16px}.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#fff 0%,#f2eaff 53%,#e7f6ff 100%);border:1px solid #dcd0f4;min-height:260px}.hero:after{content:"👩🏻‍🏫";position:absolute;left:24px;bottom:12px;font-size:104px;filter:drop-shadow(0 8px 8px #6b4c8c33)}.hero h2{font-size:30px;margin:15px 0 8px;color:#172f67;max-width:75%}.hero p{max-width:70%;line-height:1.9}.hero .row{position:relative;z-index:1}.muted{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{padding:17px;color:#4c587b}.stat b{display:block;font-size:27px;color:#22ae91;margin-top:7px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{padding:17px;background:linear-gradient(145deg,#fff,#f7f2ff);border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 14px #55428c12}.tile h3{margin:0 0 7px;color:#243d78}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}.word{font-size:32px;font-weight:800;direction:ltr;text-align:center;margin:16px;color:#1c3470}.meaning{text-align:center;font-size:20px}.bigemoji{font-size:58px;text-align:center}.progress{height:10px;background:#eee8fa;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#08b9e9,#b02be5);width:0}
-.field{width:100%;padding:13px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:14px;margin:6px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.options button{background:#f4f0ff;color:#273b72;border:1px solid #e1d7f3;box-shadow:none}.options button.correct{background:#d9f8ed;border-color:#36bd91;color:#12664c}.options button.wrong{background:#ffe5ec;border-color:var(--danger);color:#8d2544}
-.hide{display:none!important}.tag{display:inline-block;padding:6px 11px;border-radius:99px;background:#f0e7ff;color:#7040bd;font-size:12px}.list{display:grid;gap:9px}.word-with-sticker{display:flex;align-items:center;gap:12px}.word-sticker{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#e9f5ff,#f4eaff);border:1px solid #ddd2f3;font-size:27px;box-shadow:0 4px 9px #55428c18}
-.vrow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px;background:linear-gradient(100deg,#fff,#faf7ff);border:1px solid var(--line);border-radius:17px}.vrow strong{direction:ltr;display:block;color:#1b3471}.empty{text-align:center;padding:35px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
-@media(max-width:760px){
-.app{padding:10px 10px 86px}.top{border-radius:20px;padding:10px 12px}.brand h1{font-size:17px}.brand p{font-size:10px}.logo{width:46px;height:46px}.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:20;bottom:8px;left:10px;right:10px;padding:6px;border-radius:20px;background:#ffffffed;backdrop-filter:blur(14px);box-shadow:0 5px 24px #34205b30}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.nav button{font-size:10px;text-align:center;padding:8px 2px;border-radius:12px;white-space:nowrap}.panel{padding:16px;border-radius:21px}.hero{min-height:260px}.hero h2{font-size:24px;max-width:100%}.hero p{max-width:100%;font-size:13px}.hero:after{font-size:65px;left:12px;bottom:8px;opacity:.75}.hero .row{max-width:78%}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px;border-radius:19px;font-size:13px}.stat b{font-size:24px}.cards{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:13px}.tile h3{font-size:14px}.tile p{font-size:12px}.options{grid-template-columns:1fr}.vrow{grid-template-columns:1fr auto}.vrow .tag{grid-column:1/-1;width:max-content}.word{font-size:27px}.between h2{font-size:19px}
-}
-@media(max-width:390px){.nav button{font-size:9px}.cards{grid-template-columns:1fr}.hero .row{max-width:100%}.hero:after{opacity:.22}}
-
-/* GMS visual reference refresh */
-:root{--bg:#f7f5ff;--panel:#fff;--panel2:#f4efff;--line:#ded5f2;--text:#142d67;--muted:#65718f;--accent:#8c20df;--blue:#08aeea;--gold:#d6a326;--shadow:0 7px 20px rgba(77,55,139,.16)}
-body{background-color:#faf9ff;background-image:linear-gradient(rgba(94,78,143,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(94,78,143,.06) 1px,transparent 1px);background-size:24px 24px}
-.top,.sidebar,.panel,.stat{border-color:#ded5f2;box-shadow:0 7px 20px rgba(77,55,139,.14)}
-.logo{position:relative;background:linear-gradient(145deg,#fffdf4,#f4d77d);border:2px solid #c99824;color:#9b6b0b;font-size:29px;box-shadow:inset 0 0 0 3px #fff,0 3px 9px #8c6b302b}
-.logo span{font-size:9px;position:absolute;bottom:4px;letter-spacing:1px}
-.brand h1{letter-spacing:1px;color:#143575}
-.hero{background:linear-gradient(135deg,#fff 0%,#f4eaff 52%,#e8f7ff 100%);border:1px solid #d9c9f1;border-radius:28px}
-.hero:after{content:"👩🏻‍🏫";left:22px;bottom:8px;font-size:116px;filter:drop-shadow(0 7px 8px #6b4c8c35)}
-.hero h2{color:#102f70}
-.hero .tag{background:#fff;color:#7440b8;border:1px solid #e2d3f7}
-button{background:linear-gradient(105deg,#05b9e9,#a51be6);border-radius:17px;box-shadow:0 5px 12px #8436c533}
-button.secondary{background:linear-gradient(105deg,#138ee9,#5936df)}
-button.ghost{background:#fff;color:#314778;border:1px solid #e1d8f1}
-.nav button.active,.nav button:hover{background:linear-gradient(100deg,#e9f8ff,#f6eaff);border-color:#d8c8f2}
-.tile,.vrow{background:linear-gradient(145deg,#fff,#f8f4ff);border-color:#e2d9f2;border-radius:20px}
-.word{color:#152f70}
-.word-sticker{background:linear-gradient(145deg,#e9f5ff,#f4eaff);border-color:#ddd2f3}
-.progress span{background:linear-gradient(90deg,#08b9e9,#b02be5)}
-@media(max-width:760px){.hero:after{font-size:78px;opacity:.82}.top{background:#ffffffed}}
+:root{--ink:#f3f0ff;--mut:#b7b0e0;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--edge:rgba(196,181,253,.28);--vio:#8b3dff;--pink:#d946ef;--blu:#2f6bff;--cyan:#22c1ee;--gold:#f5c542;--row:#f1eeff;--rowink:#1d1747}
+*{box-sizing:border-box;min-width:0}
+html{background:#0c0a26}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.6 Vazirmatn,Tahoma,sans-serif;background:radial-gradient(900px 600px at 15% 10%,#3b1d8f66,transparent 60%),radial-gradient(800px 600px at 85% 20%,#1e3a8a55,transparent 60%),radial-gradient(900px 700px at 50% 100%,#6d28d955,transparent 60%),linear-gradient(160deg,#120d33,#0b0a26 60%,#160b3a);background-attachment:fixed;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+bdi.de,.de{direction:ltr;unicode-bidi:isolate;font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+.der{color:#3b82f6}.die{color:#e11d48}.das{color:#059669}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--edge);border-radius:26px;box-shadow:0 20px 50px #05031a80,inset 0 1px 0 #ffffff22;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hide{display:none!important}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--blu),var(--vio) 55%,var(--pink));box-shadow:0 10px 28px #8b3dff66,inset 0 1px 0 #ffffff55}
+.btn.ghost{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
+.field{width:100%;min-height:48px;padding:10px 14px;border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:var(--ink);font-size:16px;margin:6px 0}
+.field option{color:#111}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;max-width:1560px;margin:auto;padding:18px;direction:ltr}
+.app>*{direction:rtl}
+.side{grid-column:1;grid-row:1;position:sticky;top:18px;height:calc(100vh - 36px);display:flex;flex-direction:column;padding:22px 16px;gap:4px}
+.brand{text-align:center;margin-bottom:12px}
+.brand h1{margin:4px 0 0;font-size:27px;font-weight:900;letter-spacing:.5px;direction:ltr}
+.brand p{margin:0;color:var(--mut);font-size:13.5px}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav button{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 14px;border-radius:16px;font-weight:600;font-size:15.5px;text-align:right;border-bottom:1px solid #ffffff12}
+.nav button svg{width:24px;height:24px;flex:none;color:#c4b5fd}
+.nav button.on{background:linear-gradient(90deg,var(--blu),var(--vio));box-shadow:0 8px 24px #6d28d980,inset 0 1px 0 #fff4;border-bottom-color:transparent}
+.nav button.on svg{color:#fff}
+.flags{display:flex;gap:10px;justify-content:center;align-items:center;padding-top:12px}
+.flags span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#ffffff14;box-shadow:inset 0 0 0 1px var(--edge)}
+.flags .on{box-shadow:0 0 0 2px var(--gold)}
+.content{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;gap:14px}
+.search{flex:1;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:10px;padding:4px 16px;border-radius:999px}
+.search input{flex:1;border:0;background:none;min-height:44px;font-size:15px;outline:none}
+.search input::placeholder{color:var(--mut)}
+.bell{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
+.bell i{position:absolute;top:8px;left:10px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.user{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 16px;border-radius:999px}
+.user .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;background:linear-gradient(135deg,var(--gold),#b7791f);color:#2a1b00;box-shadow:0 0 0 2px #fff3}
+.user b{display:block;font-size:15px;line-height:1.3}.user small{color:var(--mut)}
+.drop{position:absolute;z-index:30;top:64px;width:300px;padding:14px;font-size:14px}
+.drop p{margin:6px 0}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding:12px 12px 96px}.side{position:fixed;inset:auto 8px 8px 8px;top:auto;height:auto;z-index:40;padding:6px;flex-direction:row;border-radius:22px}.brand,.flags{display:none}.nav{flex-direction:row;overflow-x:auto;gap:4px;scrollbar-width:none}.nav button{flex:none;flex-direction:column;gap:2px;min-height:56px;min-width:68px;padding:6px 8px;font-size:11px;border:0;text-align:center}.nav button svg{width:22px;height:22px}.content{grid-column:1}.search{order:3;flex-basis:100%;max-width:none}.top{flex-wrap:wrap}.user{margin-inline-start:auto}}
+</style>
 <div class="app">
-<header class="top"><div class="brand"><div class="logo" aria-label="GMS TEACH">✦<span>GMS</span></div><div><h1>GMS TEACH</h1><p>معلم هوشمند یادگیری زبان</p></div></div><select id="level" class="level" aria-label="انتخاب سطح"><option>A1</option><option selected>A2</option><option>B1</option></select></header>
-<div class="layout">
-<aside class="sidebar"><nav class="nav" id="nav">
-<button class="active" data-page="home">🏠 خانه</button><button data-page="words">📚 واژگان</button><button data-page="telc">🎓 A2 TELC Pack</button><button data-page="cards">🃏 فلش‌کارت</button><button data-page="quiz">🎯 آزمون</button><button data-page="grammar">✍️ گرامر</button><button data-page="review">🔁 مرور</button><button data-page="import">📥 ورود لغات</button><button data-page="progress">📈 پیشرفت</button>
-</nav></aside>
-<main>
-<section id="home" class="page">
-<div class="panel hero"><span class="tag">نسخه ۲ · قابل استفاده روی موبایل</span><h2>قدم‌به‌قدم آلمانی یاد بگیر 🇩🇪</h2><p class="muted">لغت تمرین کن، کارت‌ها را مرور کن و پیشرفتت را ذخیره کن.</p><div class="row"><button onclick="go('cards')">شروع فلش‌کارت</button><button class="secondary" onclick="go('quiz')">شروع آزمون</button></div></div>
-<div class="stats"><div class="stat">کل لغات<b id="total">0</b></div><div class="stat">یادگرفته‌شده<b id="learned">0</b></div><div class="stat">امتیاز آزمون<b id="score">0</b></div><div class="stat">مرورهای امروز<b id="reviews">0</b></div></div>
-<div class="panel"><div class="between"><h3>پیشرفت یادگیری</h3><span id="percent" class="tag">۰٪</span></div><div class="progress"><span id="bar"></span></div></div>
-<div class="cards"><div class="tile"><h3>📚 واژگان A2</h3><p class="muted">لغات نمونه همراه معنی و تلفظ</p><button class="secondary" onclick="go('words')">مشاهده لغات</button></div><div class="tile"><h3>🧠 مرور هوشمند</h3><p class="muted">لغاتی که نیاز به تمرین دارند</p><button class="secondary" onclick="go('review')">مرور کن</button></div><div class="tile"><h3>📝 TELC A2</h3><p class="muted">تمرین نمونه واژگان و آزمون</p><button class="secondary" onclick="go('quiz')">تمرین آزمون</button></div></div>
-</section>
-<section id="telc" class="page hide"><div class="panel"><div class="between"><div><h2>🎓 مجموعه کامل A2 TELC</h2><p class="muted">واژگان منبع اصلی، مرتب‌شده بر اساس ۱۲ درس</p></div><span class="tag" id="telcCount">۷۸۱ واژه</span></div><input id="telcSearch" class="field" placeholder="جست‌وجو در مجموعه TELC..."><select id="telcLesson" class="field"><option value="all">همه درس‌ها</option><option value="1">درس 1</option><option value="2">درس 2</option><option value="3">درس 3</option><option value="4">درس 4</option><option value="5">درس 5</option><option value="6">درس 6</option><option value="7">درس 7</option><option value="8">درس 8</option><option value="9">درس 9</option><option value="10">درس 10</option><option value="11">درس 11</option><option value="12">درس 12</option></select><div id="telcList" class="list"></div></div></section><section id="words" class="page hide"><div class="panel"><div class="between"><div><h2>واژگان آلمانی</h2><p class="muted">جست‌وجو، شنیدن تلفظ و علامت‌گذاری لغات</p></div><span class="tag" id="wordCount"></span></div><input id="search" class="field" placeholder="جست‌وجوی آلمانی یا معنی فارسی..."><div id="wordList" class="list"></div></div></section>
-<section id="cards" class="page hide"><div class="panel"><div class="between"><h2>فلش‌کارت</h2><span class="tag" id="cardIndex">۱</span></div><div class="bigemoji" id="emoji">🧥</div><div class="word" id="cardWord">der Mantel</div><div class="meaning hide" id="cardMeaning">پالتو</div><div class="row" style="justify-content:center;margin:18px"><button class="secondary" onclick="speak(currentWord()?.word)">🔊 تلفظ</button><button class="ghost" id="flip">نمایش معنی</button></div><div class="row" style="justify-content:center"><button class="ghost" onclick="cardMove(-1)">قبلی</button><button onclick="markLearned()">بلدم ✓</button><button class="secondary" onclick="cardMove(1)">بعدی</button></div></div></section>
-<section id="quiz" class="page hide"><div class="panel"><div class="between"><h2>آزمون واژگان</h2><span class="tag" id="quizProgress">سؤال ۱</span></div><p id="quizSummary" class="tag" aria-live="polite"></p><details id="quizMissed" class="tile" style="margin-top:8px"><summary></summary><div class="list" style="margin-top:10px"></div></details><div id="question" class="word" style="font-size:26px;direction:rtl">معنی کلمه چیست؟</div><div class="row" style="justify-content:center"><button type="button" class="secondary" id="quizSpeak" onclick="speak(quizItems[qIndex]?.word)">🔊 پخش صدا</button></div><div id="answers" class="options"></div><p id="feedback" class="muted" aria-live="polite"></p><div class="row" style="justify-content:space-between;margin-top:18px"><span>امتیاز: <b id="quizScore">۰</b></span><button id="nextQuestion" class="hide">سؤال بعدی</button></div></div></section>
-<section id="grammar" class="page hide"><div class="panel"><h2>گرامر کاربردی A2</h2><p class="muted">نکته‌های کوتاه همراه مثال</p><div class="tile"><h3>Perfekt – گذشته محاوره‌ای</h3><p>برای بسیاری از فعل‌ها از haben یا sein و قسمت سوم فعل استفاده می‌کنیم.</p><p dir="ltr"><b>Ich habe Deutsch gelernt.</b></p><p>من آلمانی یاد گرفته‌ام.</p></div><div class="tile" style="margin-top:10px"><h3>جمله وابسته با weil</h3><p>بعد از weil فعل صرف‌شده به انتهای جمله می‌رود.</p><p dir="ltr"><b>Ich lerne Deutsch, weil ich in Österreich arbeiten möchte.</b></p><p>آلمانی می‌خوانم چون می‌خواهم در اتریش کار کنم.</p></div><div class="tile" style="margin-top:10px"><h3>مقایسه با genauso ... wie</h3><p dir="ltr"><b>Er ist genauso groß wie ich.</b></p><p>او به اندازه من قدبلند است.</p></div></div></section>
-<section id="review" class="page hide"><div class="panel"><h2>مرور هوشمند</h2><p class="muted">لغات علامت‌گذاری‌شده یا یادنگرفته را دوباره تمرین کن.</p><div id="reviewList" class="list"></div><button style="margin-top:14px" onclick="startReview()">شروع مرور با فلش‌کارت</button></div></section>
-<section id="import" class="page hide"><div class="panel"><h2>واردکردن لغات از فایل</h2><p class="muted">فایل CSV یا TXT با هر خط به شکل «واژه آلمانی; معنی فارسی; ایموجی» انتخاب کن. برای PDF هم می‌توانی متن استخراج‌شده را در کادر وارد کنی.</p><input id="fileInput" class="field" type="file" accept=".txt,.csv,.pdf"><textarea id="importText" class="field" rows="7" placeholder="der Apfel;سیب;🍎"></textarea><button onclick="importWords()">افزودن لغات</button><p id="importStatus" class="muted" aria-live="polite"></p></div></section>
-<section id="progress" class="page hide"><div class="panel"><h2>گزارش پیشرفت</h2><div id="progressDetails"></div><button class="secondary" onclick="exportData()">خروجی گرفتن از اطلاعات</button> <button class="ghost" onclick="resetProgress()">پاک‌کردن پیشرفت</button></div></section>
-</main></div><footer>GMS TEACH 2 · داده‌های این نسخه روی همین دستگاه ذخیره می‌شود.</footer>
+<aside class="side glass" aria-label="منوی اصلی">
+ <div class="brand"><div id="logoBig"></div><h1>GMS TEACH</h1><p>معلم هوشمند یادگیری زبان</p></div>
+ <nav class="nav" id="nav"></nav>
+ <div class="flags" title="زبان‌های بیشتر به‌زودی"><span class="on" aria-label="آلمانی">🇩🇪</span><span aria-label="ترکی">🇹🇷</span><span aria-label="انگلیسی">🇬🇧</span><span aria-label="به‌زودی">＋</span></div>
+</aside>
+<div class="content">
+ <header class="top" style="position:relative">
+  <div class="user glass"><div class="av" id="avatar">ا</div><div><b id="hello">سلام امیر</b><small id="lvlLabel">سطح: A2</small></div></div>
+  <button class="bell glass" id="bell" aria-label="اعلان‌ها"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i></i></button>
+  <div class="drop glass hide" id="dropdown" style="right:0"></div>
+  <label class="search glass"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gsearch" placeholder="جستجو در درس‌ها، واژگان و تمرین‌ها…" autocomplete="off" aria-label="جستجو"></label>
+ </header>
+ <main id="view"><p class="mut">در حال بارگذاری…</p></main>
+ <footer class="mut" style="text-align:center;font-size:12.5px;padding:8px">GMS TEACH · داده‌های یادگیری روی همین دستگاه ذخیره می‌شود.</footer>
 </div>
+</div>
+<style>
+.dash{display:grid;gap:18px;grid-template-columns:290px minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"prog orb hero" "flash lvl lvl" "flash bot bot"}
+.p-prog{grid-area:prog;padding:20px}.p-orb{grid-area:orb}.p-hero{grid-area:hero}.p-lvl{grid-area:lvl}.p-flash{grid-area:flash;padding:18px}.p-bot{grid-area:bot;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ring{width:170px;height:170px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;box-shadow:0 0 40px #8b3dff55}
+.ring>div{width:136px;height:136px;border-radius:50%;background:#140f38;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 20px #0008}
+.ring b{display:block;font-size:38px;line-height:1.05;direction:ltr}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats div{background:#ffffff10;border:1px solid var(--edge);border-radius:16px;padding:8px 4px;text-align:center}
+.stats b{display:block;font-size:24px;direction:ltr}.stats span{font-size:11.5px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:16px;padding:10px 6px 0}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}
+.bars i{display:block;width:100%;max-width:24px;min-height:6px;border-radius:7px;background:linear-gradient(var(--pink),var(--vio) 60%,var(--blu));box-shadow:0 0 14px #c026d388}
+.p-hero{position:relative;padding:20px 22px;display:flex;flex-direction:column;justify-content:flex-end;min-height:400px;overflow:hidden}
+.teacher{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:230px;filter:drop-shadow(0 16px 24px #0009)}
+.p-hero h2{margin:0;font-size:clamp(30px,3vw,44px);font-weight:900;direction:ltr;text-align:center;line-height:1.1}
+.p-hero h2 span{background:linear-gradient(180deg,#fff3c4,var(--gold) 50%,#b7791f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-hero .lead{margin:6px 0 0;text-align:center;font-weight:800;font-size:17px}
+.p-hero .sub{text-align:center;color:var(--mut);margin:2px 0 12px}
+.p-orb{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}
+.feat{display:flex;flex-direction:column;gap:12px}
+.feat button{padding:16px 14px;border-radius:22px;text-align:right;display:flex;flex-direction:column;gap:4px;min-height:120px;justify-content:center}
+.feat button svg{width:40px;height:40px;color:#c4b5fd;filter:drop-shadow(0 0 8px #a78bfa)}
+.feat b{font-size:16px}.feat small{color:var(--mut);font-size:12.5px}
+.orb{position:relative;height:330px}
+.sphere{position:absolute;top:30px;left:50%;width:190px;height:190px;margin-left:-95px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#c4b5fd 6%,#6d5bd0 22%,#2b1f6e 48%,#110b33 75%),#110b33;box-shadow:0 0 60px #a855f7aa,0 0 120px #6d28d966,inset -20px -30px 50px #000a;animation:float 6s ease-in-out infinite}
+.sphere::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(2px 2px at 30% 60%,#fff,transparent),radial-gradient(2px 2px at 60% 35%,#f0abfc,transparent),radial-gradient(1.5px 1.5px at 70% 70%,#fff,transparent),radial-gradient(2px 2px at 45% 80%,#93c5fd,transparent),radial-gradient(1.5px 1.5px at 20% 40%,#fff,transparent);opacity:.9}
+.sphere::after{content:"";position:absolute;left:-40px;right:-40px;top:50%;height:46px;margin-top:-23px;border-radius:50%;border:3px solid #f0abfccc;transform:rotate(-14deg);box-shadow:0 0 18px #e879f9}
+.pad{position:absolute;bottom:10px;left:50%;width:240px;height:70px;margin-left:-120px;border-radius:50%;background:radial-gradient(closest-side,#c4b5fd99,#6d28d944 50%,transparent 70%);box-shadow:0 0 0 2px #a78bfa66,0 0 0 18px #a78bfa18,0 0 0 36px #a78bfa10}
+.beam{position:absolute;bottom:42px;left:50%;width:70px;height:90px;margin-left:-35px;background:linear-gradient(transparent,#e9d5ff88);filter:blur(10px)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.p-lvl{display:flex;align-items:center;gap:14px;padding:16px 20px}
+.p-lvl h3{margin:0;font-size:18px;white-space:nowrap}
+.lv{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:80px;border-radius:22px;color:#fff;font-weight:600;box-shadow:inset 0 1px 0 #fff6,0 10px 26px #0006;transition:transform .15s}
+.lv:hover{transform:translateY(-2px)}
+.lv b{display:block;font-size:30px;line-height:1;direction:ltr;font-weight:900}
+.lv.a1{background:linear-gradient(135deg,#38bdf8,#2563eb)}.lv.a2{background:linear-gradient(135deg,#c084fc,#7c3aed)}.lv.a2p{background:linear-gradient(135deg,#fde68a,#f59e0b 55%,#b45309)}
+.lv.sel{outline:3px solid #fff;outline-offset:3px}
+.pane{padding:16px}
+.pane h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:18px}
+.pane h3 svg{width:26px;height:26px;color:#c4b5fd}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:8px 12px;margin:8px 0;border-radius:18px;background:linear-gradient(180deg,#faf8ff,#e7e1ff);color:var(--rowink);text-align:right;box-shadow:0 6px 16px #0005}
+.row .ic{font-size:32px;width:46px;text-align:center;flex:none}
+.row .g{flex:1}.row .g b bdi{white-space:nowrap}.row .g b{display:block;font-size:15.5px}.row .g small{color:#5b5689;font-size:12.5px}
+.row .go{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--blu),var(--vio));flex:none}
+.row .go.ok{background:linear-gradient(135deg,#34d399,#059669)}
+.row .bd{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;font-size:18px}
+.heart{width:40px;height:40px;font-size:22px;color:#e11d48;flex:none}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:999px;background:#ffffff14;margin-bottom:6px}
+.tabs button{flex:1;min-height:40px;border-radius:999px;font-weight:600;font-size:14px}
+.tabs .on{background:linear-gradient(90deg,var(--blu),var(--vio))}
+.fc{background:linear-gradient(180deg,#fff,#efeaff);color:var(--rowink);border-radius:24px;padding:22px 16px;text-align:center;position:relative;box-shadow:0 14px 30px #0006;min-height:330px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.fc .em{font-size:88px;line-height:1.1;filter:drop-shadow(0 10px 10px #0003)}
+.fc .w{font-size:28px;font-weight:900}
+.fc .m{font-size:22px;font-weight:800}
+.fc hr{border:0;border-top:1px solid #d6cff5;margin:10px 20px}
+.fc .pl{color:#4b4670;font-size:15px}
+.fc .spk{position:absolute;top:12px;left:12px}
+.ctl{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.ctl button{width:58px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:22px;background:#ffffff1c;box-shadow:inset 0 0 0 1px var(--edge)}
+.ctl .p{background:linear-gradient(135deg,var(--blu),var(--vio));box-shadow:0 8px 20px #6d28d980}
+.ctl .f{background:#fff;color:#e11d48}
+@media(max-width:1280px){.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hero orb" "prog flash" "lvl lvl" "bot bot"}.p-bot{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1050px){.p-bot{grid-template-columns:1fr 1fr}.p-orb{grid-template-columns:1fr}.orb{height:280px;order:-1}.feat{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.dash{grid-template-columns:1fr;grid-template-areas:"hero" "lvl" "prog" "flash" "orb" "bot"}.p-bot{grid-template-columns:1fr}.p-lvl{flex-wrap:wrap}.p-lvl h3{flex-basis:100%}.lv{min-height:70px;flex-direction:column;gap:2px;font-size:12.5px}.lv b{font-size:24px}.lv svg{display:none}.p-hero{min-height:0}.teacher{position:relative;left:auto;top:auto;transform:none;width:180px;margin:0 auto 10px;display:block}}
+</style>
+<style>
+.page{padding:22px;margin-bottom:18px}
+.page h2{margin:0 0 4px;font-size:26px;line-height:1.2}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:#ffffff18;box-shadow:inset 0 0 0 1px var(--edge);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips button{min-height:40px;padding:6px 14px;border-radius:999px;background:#ffffff14;box-shadow:inset 0 0 0 1px var(--edge);font-size:14px}
+.chips .on{background:linear-gradient(90deg,var(--blu),var(--vio));box-shadow:none}
+.list{display:grid;gap:2px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));column-gap:12px}
+.tip{background:#ffffff0f;border:1px solid var(--edge);border-radius:20px;padding:14px 16px;margin:10px 0}
+.tip h3{margin:0 0 6px}
+.q{font-size:26px;font-weight:900;text-align:center;margin:14px 0 4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opts button{min-height:58px;padding:10px;border-radius:18px;background:linear-gradient(180deg,#faf8ff,#e7e1ff);color:var(--rowink);font-weight:700;font-size:16px;border:3px solid transparent}
+.opts .ok{border-color:#10b981;background:#d1fae5}.opts .no{border-color:#e11d48;background:#ffe4e6}
+.opts button:disabled{cursor:default}
+details.tip summary{cursor:pointer;font-weight:700}
+.big{max-width:520px;margin:auto}
+.mic{width:120px;height:120px;border-radius:50%;font-size:48px;display:grid;place-items:center;margin:16px auto;background:linear-gradient(135deg,var(--pink),var(--vio));box-shadow:0 0 0 10px #d946ef22,0 0 40px #d946ef88}
+.mic.live{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 22px #d946ef11,0 0 60px #d946efcc}}
+textarea.field{min-height:140px;direction:ltr}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);z-index:60;padding:10px 20px;border-radius:999px;background:#1d1747;box-shadow:0 0 0 1px var(--edge),0 10px 30px #0008;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.page{padding:16px}.page h2{font-size:22px}}
+</style>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const seed=[
-{word:"der Mantel",meaning:"پالتو",emoji:"🧥",level:"A2"},{word:"die Hose",meaning:"شلوار",emoji:"👖",level:"A2"},{word:"der Pullover",meaning:"پلیور",emoji:"🧥",level:"A2"},{word:"der Rock",meaning:"دامن",emoji:"👚",level:"A2"},{word:"das Kleid",meaning:"پیراهن زنانه",emoji:"👗",level:"A2"},{word:"der Anzug",meaning:"کت‌وشلوار",emoji:"👔",level:"A2"},{word:"das Fernsehen",meaning:"تلویزیون",emoji:"📺",level:"A2"},{word:"die Nachrichten",meaning:"اخبار",emoji:"🗞️",level:"A2"},{word:"die Serie",meaning:"سریال",emoji:"📺",level:"A2"},{word:"das E-Book",meaning:"کتاب الکترونیکی",emoji:"📘",level:"A2"},{word:"der E-Reader",meaning:"کتاب‌خوان الکترونیکی",emoji:"📱",level:"A2"},{word:"glücklich",meaning:"خوشحال",emoji:"😊",level:"A2"},{word:"gestresst",meaning:"مضطرب، تحت فشار",emoji:"😣",level:"A2"},{word:"entspannt",meaning:"آرام، ریلکس",emoji:"😌",level:"A2"},{word:"traurig",meaning:"غمگین",emoji:"😢",level:"A2"},{word:"verlieren",meaning:"از دست دادن، باختن",emoji:"🧩",level:"A2"},{word:"leicht",meaning:"آسان، سبک",emoji:"🪶",level:"A2"},{word:"die Definition",meaning:"تعریف",emoji:"📚",level:"A2"},{word:"das Gegenteil",meaning:"متضاد",emoji:"↔️",level:"A2"},{word:"optimistisch",meaning:"خوش‌بین",emoji:"☀️",level:"A2"}
-];
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dkey(new Date());
+
+const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100" role="img" aria-label="GMS TEACH"><defs><linearGradient id="lg${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cc"/><stop offset=".45" stop-color="#f5c542"/><stop offset="1" stop-color="#a86b0c"/></linearGradient></defs><path d="M66 22A32 32 0 1 0 74 62H52" fill="none" stroke="url(#lg${s})" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 72V34l18 22 18-22v38" fill="none" stroke="url(#lg${s})" stroke-width="8" stroke-linejoin="round"/><path d="M80 4l3.5 7.2 8 .9-6 5.4 1.7 7.8L80 21.4l-7.2 3.9 1.7-7.8-6-5.4 8-.9z" fill="url(#lg${s})"/><path d="M84 30v44" stroke="url(#lg${s})" stroke-width="3"/><text x="50" y="94" text-anchor="middle" font-size="13" font-weight="900" fill="url(#lg${s})" font-family="system-ui,sans-serif" letter-spacing="1">TEACH</text></svg>`;
+const TEACHER=`<svg class="teacher" viewBox="0 0 220 230" aria-hidden="true"><defs><radialGradient id="tglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c084fc" stop-opacity=".7"/><stop offset="1" stop-color="#c084fc" stop-opacity="0"/></radialGradient><linearGradient id="thair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5a2e"/><stop offset="1" stop-color="#5b2f14"/></linearGradient></defs><circle cx="110" cy="110" r="105" fill="url(#tglow)"/><path d="M48 150c-14-70 12-118 62-118s78 48 62 118c-10-14-14-34-14-50-24 10-70 10-96 0 0 18-4 36-14 50z" fill="url(#thair)"/><circle cx="72" cy="38" r="22" fill="url(#thair)"/><ellipse cx="110" cy="104" rx="40" ry="46" fill="#fbd8bd"/><path d="M70 92c12-26 58-32 84-6-14-22-70-28-84 6z" fill="url(#thair)"/><circle cx="93" cy="106" r="13" fill="#ffffff55" stroke="#2a1d4a" stroke-width="3.5"/><circle cx="127" cy="106" r="13" fill="#ffffff55" stroke="#2a1d4a" stroke-width="3.5"/><path d="M106 106h8" stroke="#2a1d4a" stroke-width="3.5"/><circle cx="93" cy="107" r="5" fill="#3b2412"/><circle cx="127" cy="107" r="5" fill="#3b2412"/><circle cx="95" cy="105" r="1.6" fill="#fff"/><circle cx="129" cy="105" r="1.6" fill="#fff"/><path d="M98 128q12 9 24 0" stroke="#c2410c" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="82" cy="122" r="6" fill="#f9a8a8" opacity=".5"/><circle cx="138" cy="122" r="6" fill="#f9a8a8" opacity=".5"/><path d="M50 230c4-44 26-70 60-70s56 26 60 70z" fill="#fff"/><path d="M58 230c4-36 22-58 52-58l-18 58z M162 230c-4-36-22-58-52-58l18 58z" fill="#1d1747"/><path d="M104 172l6 12 6-12z" fill="#7c3aed"/><g transform="rotate(-12 160 196)"><rect x="132" y="160" width="56" height="74" rx="8" fill="#1d1747" stroke="#f5c542" stroke-width="2.5"/><text x="160" y="204" text-anchor="middle" font-size="22" font-weight="900" fill="#f5c542" font-family="serif">GM</text></g><path d="M150 186c8-6 18-4 20 4" stroke="#fbd8bd" stroke-width="10" stroke-linecap="round" fill="none"/></svg>`;
+const I={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',learn:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/>',cards:'<rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v13"/>',practice:'<path d="M3 9v6M7 6v12M17 6v12M21 9v6M7 12h10"/>',listen:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',speak:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',prog:'<path d="M5 20V14M10 20V9M15 20V12M20 20V5"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',book:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',stack:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'};
+const svg=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const NAV=[["home","صفحه اصلی","home"],["words","آموزش A1 و A2","learn"],["cards","فلش‌کارت‌ها","cards"],["practice","تمرین و گرامر","practice"],["listen","شنیداری","listen"],["speak","گفتاری","speak"],["progress","آزمون و پیشرفت","prog"],["settings","تنظیمات","set"]];
+
+const seed=[{word:"der Mantel",meaning:"پالتو",emoji:"🧥",level:"A2"},{word:"die Hose",meaning:"شلوار",emoji:"👖",level:"A2"},{word:"der Pullover",meaning:"پلیور",emoji:"🧥",level:"A2"},{word:"der Rock",meaning:"دامن",emoji:"👚",level:"A2"},{word:"das Kleid",meaning:"پیراهن زنانه",emoji:"👗",level:"A2"},{word:"der Anzug",meaning:"کت‌وشلوار",emoji:"👔",level:"A2"},{word:"das Fernsehen",meaning:"تلویزیون",emoji:"📺",level:"A2"},{word:"die Nachrichten",meaning:"اخبار",emoji:"🗞️",level:"A2"},{word:"die Serie",meaning:"سریال",emoji:"📺",level:"A2"},{word:"das E-Book",meaning:"کتاب الکترونیکی",emoji:"📘",level:"A2"},{word:"der E-Reader",meaning:"کتاب‌خوان الکترونیکی",emoji:"📱",level:"A2"},{word:"glücklich",meaning:"خوشحال",emoji:"😊",level:"A2"},{word:"gestresst",meaning:"مضطرب، تحت فشار",emoji:"😣",level:"A2"},{word:"entspannt",meaning:"آرام، ریلکس",emoji:"😌",level:"A2"},{word:"traurig",meaning:"غمگین",emoji:"😢",level:"A2"},{word:"verlieren",meaning:"از دست دادن، باختن",emoji:"🧩",level:"A2"},{word:"leicht",meaning:"آسان، سبک",emoji:"🪶",level:"A2"},{word:"die Definition",meaning:"تعریف",emoji:"📚",level:"A2"},{word:"das Gegenteil",meaning:"متضاد",emoji:"↔️",level:"A2"},{word:"optimistisch",meaning:"خوش‌بین",emoji:"☀️",level:"A2"}];
 const STORE="gms-teach-2-v2";
-let state=load(),idx=0,showMeaning=false,qIndex=0,qScore=0,qAnswered=false,quizItems=[];
-function load(){try{const old=JSON.parse(localStorage.getItem(STORE))||JSON.parse(localStorage.getItem("gms-teach-2-v1"));return old&&Array.isArray(old.words)?old:{words:seed,learned:[],reviews:0,score:0}}catch(e){return{words:seed,learned:[],reviews:0,score:0}}}
-function save(){localStorage.setItem(STORE,JSON.stringify(state));renderStats()}
-function currentWord(){return state.words[idx%Math.max(state.words.length,1)]}
-function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hide"));document.getElementById(page).classList.remove("hide");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));if(page==="words")renderWords();if(page==="telc")renderTelc();if(page==="cards")renderCard();if(page==="review")renderReview();if(page==="progress")renderProgress();if(page==="quiz"&&!quizItems.length)startQuiz();window.scrollTo({top:0,behavior:"smooth"})}
-document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
-function renderStats(){let n=state.words.length,l=state.learned.length,p=n?Math.round(l/n*100):0;document.getElementById("total").textContent=n;document.getElementById("learned").textContent=l;document.getElementById("score").textContent=state.score;document.getElementById("reviews").textContent=state.reviews;document.getElementById("percent").textContent=p+"٪";document.getElementById("bar").style.width=p+"%"}
-let telcWords=[];function renderTelc(){const q=(document.getElementById("telcSearch")?.value||"").toLowerCase();const lesson=document.getElementById("telcLesson")?.value||"all";const arr=telcWords.filter(w=>(lesson==="all"||String(w.lesson)===lesson)&&(w.word+" "+w.meaning).toLowerCase().includes(q));document.getElementById("telcCount").textContent=arr.length+" از "+telcWords.length+" واژه";document.getElementById("telcList").innerHTML=arr.map(w=>`<div class="vrow"><div class="word-with-sticker"><span class="word-sticker" aria-hidden="true">${esc(w.emoji||"💡")}</span><div><strong>${esc(w.word)}</strong><span class="muted">${esc(w.meaning)}</span><span class="tag">درس ${w.lesson}</span></div></div><button class="secondary" onclick="speak(${JSON.stringify(w.word)})">🔊</button><button class="ghost" onclick="toggleLearned(${JSON.stringify(w.word)});renderTelc()">${state.learned.includes(w.word)?"✓ بلدم":"+ یادگیری"}</button></div>`).join("")||"<div class=empty>واژه‌ای پیدا نشد.</div>"}document.getElementById("telcSearch").addEventListener("input",renderTelc);document.getElementById("telcLesson").addEventListener("change",renderTelc);async function loadTelc(){try{const r=await fetch("/a2-telc.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);telcWords=await r.json();const byId=new Set(state.words.map(w=>w.id).filter(Boolean));const additions=telcWords.filter(w=>!byId.has(w.id)).map(w=>({word:w.word,meaning:w.meaning,emoji:w.emoji,level:"A2",lesson:w.lesson,id:w.id,pack:"A2 TELC"}));state.words=[...state.words,...additions];save();renderTelc();renderStats();if(!qIndex&&!qAnswered){quizItems=[];if(!document.getElementById("quiz").classList.contains("hide"))startQuiz()}}catch(e){console.error("A2 TELC load failed",e);document.getElementById("telcList").innerHTML="<div class=empty>بارگذاری مجموعه TELC انجام نشد؛ اتصال اینترنت را بررسی کن.</div>"}}
-function renderWords(){let s=document.getElementById("search").value.toLowerCase();let arr=state.words.filter(w=>(w.word+" "+w.meaning).toLowerCase().includes(s));document.getElementById("wordCount").textContent=arr.length+" واژه";document.getElementById("wordList").innerHTML=arr.map(w=>'<div class="vrow"><div><strong>'+esc(w.word)+'</strong><span class="muted">'+esc(w.meaning)+'</span></div><button class="secondary" onclick="speak('+JSON.stringify(w.word)+')">🔊</button><button class="ghost" onclick="toggleLearned('+JSON.stringify(w.word)+')">'+(state.learned.includes(w.word)?"✓ بلدم":"+ یادگیری")+'</button></div>').join("")||'<div class="empty">واژه‌ای پیدا نشد.</div>'}
-document.getElementById("search").addEventListener("input",renderWords);
-function renderCard(){let w=currentWord();if(!w)return;document.getElementById("emoji").textContent=w.emoji||"💡";document.getElementById("cardWord").textContent=w.word;document.getElementById("cardMeaning").textContent=w.meaning;document.getElementById("cardMeaning").classList.toggle("hide",!showMeaning);document.getElementById("flip").textContent=showMeaning?"پنهان‌کردن معنی":"نمایش معنی";document.getElementById("cardIndex").textContent=(idx+1)+" / "+state.words.length}
-document.getElementById("flip").onclick=()=>{showMeaning=!showMeaning;renderCard()};
-function cardMove(d){idx=(idx+d+state.words.length)%state.words.length;showMeaning=false;renderCard()}
-function toggleLearned(word){state.learned=state.learned.includes(word)?state.learned.filter(x=>x!==word):[...state.learned,word];save();renderWords()}
-function markLearned(){let w=currentWord();if(w&&!state.learned.includes(w.word))state.learned.push(w.word);state.reviews++;save();cardMove(1)}
-function speak(word){if(!word)return;if(!("speechSynthesis"in window)){alert("قابلیت تلفظ در این مرورگر پشتیبانی نمی‌شود.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang="de-DE";u.rate=.82;speechSynthesis.speak(u)}
-function renderQuizSummary(){const r=state.results||{},all=state.words,read=all.filter(w=>r[w.word]).length,missed=all.filter(w=>r[w.word]==="w");document.getElementById("quizSummary").textContent="از "+all.length+" واژه، "+read+" تا را خوانده‌ای · "+(all.length-read)+" تا مانده";const d=document.getElementById("quizMissed");d.querySelector("summary").textContent="✗ واژه‌هایی که بلد نبودی: "+missed.length;d.querySelector(".list").innerHTML=missed.map(w=>'<div class="vrow"><strong>'+esc(w.word)+'</strong><span class="muted">'+esc(w.meaning)+'</span></div>').join("")}
-function startQuiz(){const rank=w=>({w:1,c:2})[(state.results||{})[w.word]]||0;quizItems=[...state.words].sort(()=>Math.random()-.5).sort((a,b)=>rank(a)-rank(b));qIndex=0;qScore=0;renderQuestion()}
-function renderQuestion(){document.getElementById("quizSpeak").classList.remove("hide");renderQuizSummary();qAnswered=false;let w=quizItems[qIndex];if(!w)return;document.getElementById("quizProgress").textContent="سؤال "+(qIndex+1)+" از "+quizItems.length;document.getElementById("question").innerHTML='<bdi dir="ltr" lang="de" style="display:block">'+esc(w.word)+"</bdi>معنی آن چیست؟";document.getElementById("feedback").textContent="";document.getElementById("quizScore").textContent=qScore;document.getElementById("nextQuestion").classList.add("hide");let opts=[w,...state.words.filter(x=>x.word!==w.word).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);document.getElementById("answers").innerHTML=opts.map(o=>'<button data-answer="'+esc(o.word)+'">'+esc(o.meaning)+'</button>').join("");document.getElementById("answers").onclick=e=>{let b=e.target.closest("button[data-answer]");if(!b||qAnswered)return;qAnswered=true;let ok=b.dataset.answer===w.word;document.querySelectorAll("#answers button").forEach(x=>{x.disabled=true;if(x.dataset.answer===w.word)x.classList.add("correct")});if(!ok)b.classList.add("wrong");if(ok){qScore++;state.score++}(state.results=state.results||{})[w.word]=ok?"c":"w";save();renderQuizSummary();document.getElementById("feedback").textContent=ok?"آفرین! پاسخ درست است.":"پاسخ درست: "+w.meaning;document.getElementById("quizScore").textContent=qScore;document.getElementById("nextQuestion").classList.remove("hide")}}
-document.getElementById("nextQuestion").onclick=()=>{qIndex++;if(qIndex>=quizItems.length){document.getElementById("quizSpeak").classList.add("hide");document.getElementById("question").textContent="آزمون تمام شد! امتیاز: "+qScore+" از "+quizItems.length;document.getElementById("answers").innerHTML="";document.getElementById("feedback").textContent="برای تکرار آزمون دکمه زیر را بزن.";document.getElementById("nextQuestion").textContent="آزمون جدید";document.getElementById("nextQuestion").onclick=()=>{document.getElementById("nextQuestion").textContent="سؤال بعدی";startQuiz()}}else renderQuestion()};
-function renderReview(){let arr=state.words.filter(w=>!state.learned.includes(w.word));document.getElementById("reviewList").innerHTML=arr.map(w=>'<div class="vrow"><div><strong>'+esc(w.word)+'</strong><span class="muted">'+esc(w.meaning)+'</span></div><span class="tag">'+(w.level||"A2")+'</span><button class="secondary" onclick="speak('+JSON.stringify(w.word)+')">🔊</button></div>').join("")||'<div class="empty">همه لغات فعلی را یاد گرفته‌ای! عالیه 🌟</div>'}
-function startReview(){let first=state.words.findIndex(w=>!state.learned.includes(w.word));idx=first<0?0:first;showMeaning=false;go("cards")}
-async function importWords(){let file=document.getElementById("fileInput").files[0],txt=document.getElementById("importText").value.trim();if(file){if(file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf")){document.getElementById("importStatus").textContent="برای نسخه فعلی، متن PDF را با کپی‌کردن در کادر وارد کن؛ خواندن مستقیم PDF در این نسخه هنوز فعال نشده است.";return}txt=await file.text()}if(!txt){document.getElementById("importStatus").textContent="ابتدا فایل یا متن لغات را انتخاب کن.";return}let added=0;txt.split(/\r?\n/).forEach(line=>{let parts=line.split(/[;,\t]/).map(x=>x.trim());if(parts.length>=2&&parts[0]&&parts[1]&&!state.words.some(w=>w.word.toLowerCase()===parts[0].toLowerCase())){state.words.push({word:parts[0],meaning:parts[1],emoji:parts[2]||"💡",level:document.getElementById("level").value});added++}});save();document.getElementById("importStatus").textContent=added+" واژه جدید اضافه شد.";document.getElementById("importText").value=""}
-function renderProgress(){let p=state.words.length?Math.round(state.learned.length/state.words.length*100):0;document.getElementById("progressDetails").innerHTML='<p>مجموع واژگان: <b>'+state.words.length+'</b></p><p>لغات یادگرفته‌شده: <b>'+state.learned.length+'</b></p><p>درصد پیشرفت: <b>'+p+'٪</b></p><p>امتیاز کل آزمون‌ها: <b>'+state.score+'</b></p><div class="progress"><span style="width:'+p+'%"></span></div>'+statusLists()}
-function statusLists(){const r=state.results||{};return [["⏳ مانده در آزمون",undefined],["✗ باید دوباره بخوانی","w"],["✓ درست جواب داده‌ای","c"]].map(([title,key])=>{const arr=state.words.filter(w=>r[w.word]===key);return '<details class="tile" style="margin:10px 0"><summary>'+title+": <b>"+arr.length+'</b></summary><div class="list" style="margin-top:10px">'+arr.map(w=>'<div class="vrow"><strong>'+esc(w.word)+'</strong><span class="muted">'+esc(w.meaning)+'</span></div>').join("")+"</div></details>"}).join("")}
-function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gms-teach-2-progress.json";a.click();URL.revokeObjectURL(a.href)}
-function resetProgress(){if(confirm("فقط پیشرفت و لغات واردشده پاک شود و برنامه به حالت اولیه برگردد؟")){state={words:seed,learned:[],reviews:0,score:0};save();renderProgress()}}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-renderStats();renderCard();loadTelc();
+const fresh=()=>({words:seed,learned:[],reviews:0,score:0});
+let S;try{const o=JSON.parse(localStorage.getItem(STORE))||JSON.parse(localStorage.getItem("gms-teach-2-v1"));S=o&&Array.isArray(o.words)?o:fresh()}catch(e){S=fresh()}
+const fix=()=>{S.learned=S.learned||[];S.results=S.results||{};S.fav=S.fav||[];S.days=S.days||{};S.name=S.name||"امیر";S.level=S.level||"A2";S.reviews=S.reviews||0;S.score=S.score||0};fix();
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}};
+const bump=()=>{const k=today();S.days[k]=(S.days[k]||0)+1};
+let telc=[],page="home",idx=0,flashTab="all",lessonF="all",wq="",qMode="mean",quiz={items:[],i:0,s:0,done:false,lock:false};
+
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)};
+const speak=w=>{if(!w)return;if(!("speechSynthesis" in window)){toast("تلفظ در این مرورگر پشتیبانی نمی‌شود");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u)};
+const lemma=w=>String(w.lemma||w.word).split(/,\s*/)[0];
+const plural=w=>{const p=String(w.word).split(/,\s*/);return p.length>1&&/^(die|der|das)\s/.test(p[1])?p[1]:""};
+const art=t=>{t=String(t);const m=/^(der|die|das)\s+(.*)$/i.exec(t);return `<bdi class="de">${m?`<span class="${m[1].toLowerCase()}">${esc(m[1])}</span> ${esc(m[2])}`:esc(t)}</bdi>`};
+const isL=w=>S.learned.includes(w.word),isF=w=>S.fav.includes(w.word);
+const hard=()=>S.words.filter(w=>S.results[w.word]==="w");
+const lessons=()=>[...new Set(telc.map(w=>w.lesson))].sort((a,b)=>a-b);
+const lessonWords=n=>S.words.filter(w=>w.lesson===n);
+const streak=()=>{let n=0;const d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const pct=()=>S.words.length?Math.round(S.learned.length/S.words.length*100):0;
+const doneLessons=()=>lessons().filter(n=>{const l=lessonWords(n);return l.length&&l.every(isL)}).length;
+const deck=()=>S.level==="A2+"&&S.fav.length?S.words.filter(isF):S.words;
+const curW=()=>{const d=deck();return d[((idx%d.length)+d.length)%d.length]};
+
+/* ---------- widgets ---------- */
+function progWidget(){const p=pct(),dn=["ی","د","س","چ","پ","ج","ش"];const days=[...Array(7)].map((_,j)=>{const d=new Date();d.setDate(d.getDate()-6+j);return [dn[d.getDay()],S.days[dkey(d)]||0]}),mx=Math.max(1,...days.map(x=>x[1]));
+ return `<div class="ring" style="background:conic-gradient(from 200deg,var(--cyan),var(--vio) ${p*1.8}deg,var(--pink) ${p*3.6}deg,#ffffff18 0)"><div><span><b>${p}%</b><span class="mut">پیشرفت کلی</span></span></div></div>
+ <div class="stats"><div><b>${doneLessons()}</b><span>درس تکمیل‌شده</span></div><div><b>${S.learned.length}</b><span>لغت یادگرفته</span></div><div><b>${streak()}</b><span>روز متوالی</span></div></div>
+ <div class="bars" aria-label="فعالیت هفت روز اخیر">${days.map(([l,v])=>`<div title="${fa(v)} فعالیت"><i style="height:${Math.round(v/mx*88)}%"></i>${l}</div>`).join("")}</div>`}
+function flashWidget(big){const w=curW();if(!w)return '<p class="mut">واژه‌ای نیست.</p>';const d=deck(),pl=plural(w);
+ return `<div class="fc"><button class="go spk" style="width:40px;height:40px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--blu),var(--vio))" data-say="${esc(lemma(w))}" aria-label="تلفظ">🔊</button><div class="em">${esc(w.emoji||"💡")}</div><div class="w">${art(lemma(w))}</div><div class="m">${esc(w.meaning)}</div><hr><div class="pl">${pl?`Plural: ${art(pl)}`:(w.lesson?`درس ${fa(w.lesson)}`:esc(w.level||"A2"))}</div><small style="color:#6b6690;margin-top:6px" class="de">${((idx%d.length)+d.length)%d.length+1} / ${d.length}</small></div>
+ <div class="ctl"><button data-act="prev" aria-label="قبلی">→</button><button class="f" data-fav="${esc(w.word)}" aria-label="علاقه‌مندی">${isF(w)?"♥":"♡"}</button><button class="p" data-say="${esc(lemma(w))}" aria-label="پخش">🔊</button><button class="p" data-act="next" aria-label="بعدی">←</button></div>
+ ${big?`<div style="text-align:center;margin-top:14px"><button class="btn" data-act="known">${isL(w)?"✓ بلدم":"بلدم ✓"}</button></div>`:""}`}
+const wordRow=w=>`<div class="row"><span class="ic">${esc(w.emoji||"💡")}</span><span class="g"><b>${art(lemma(w))}</b><small>${esc(w.meaning)}${w.lesson?` · درس ${fa(w.lesson)}`:""}</small></span><button class="heart" style="color:var(--blu)" data-say="${esc(lemma(w))}" aria-label="تلفظ">🔊</button><button class="heart" data-learn="${esc(w.word)}" aria-label="یادگرفتم" style="color:${isL(w)?"#059669":"#8b86b0"}">${isL(w)?"✓":"＋"}</button><button class="heart" data-fav="${esc(w.word)}" aria-label="علاقه‌مندی">${isF(w)?"♥":"♡"}</button></div>`;
+const miniRow=w=>`<div class="row"><span class="ic">${esc(w.emoji||"💡")}</span><span class="g"><b>${art(lemma(w))}</b><small>${esc(w.meaning)}</small></span><button class="heart" data-fav="${esc(w.word)}" aria-label="علاقه‌مندی">${isF(w)?"♥":"♡"}</button></div>`;
+const EXS=[["تمرین واژگان","target","linear-gradient(135deg,#f472b6,#db2777)","quiz","mean"],["تمرین گرامر","book","linear-gradient(135deg,#60a5fa,#2563eb)","practice",""],["شنیداری","listen","linear-gradient(135deg,#818cf8,#4f46e5)","listen",""],["گفتاری","speak","linear-gradient(135deg,#a78bfa,#7c3aed)","speak",""],["ترجمه","learn","linear-gradient(135deg,#22d3ee,#0284c7)","quiz","trans"]];
+const exRows=()=>EXS.map(([t,ic,g,p,m])=>`<button class="row" data-go="${p}" data-mode="${m}"><span class="bd" style="background:${g}">${svg(ic,22)}</span><span class="g"><b>${t}</b></span><span style="font-size:22px;color:#6b6690">‹</span></button>`).join("");
+
+/* ---------- pages ---------- */
+const V={
+home(){const ls=lessons().slice(0,4),hw=hard(),rv=(flashTab==="hard"?hw:S.words).slice(0,3);
+ return `<div class="dash">
+ <section class="p-prog glass" aria-label="پیشرفت">${progWidget()}</section>
+ <section class="p-orb"><div class="feat"><button class="glass" data-go="cards">${svg("brain",40)}<b>فلش‌کارت هوشمند</b><small>به‌خاطرسپردن سریع</small></button><button class="glass" data-go="progress">${svg("target",40)}<b>پیگیری پیشرفت</b><small>آمار و تحلیل یادگیری</small></button></div>
+  <div class="orb" aria-hidden="true"><div class="beam"></div><div class="pad"></div><div class="sphere"></div></div>
+  <div class="feat"><button class="glass" data-go="words">${svg("book",40)}<b class="de" style="text-align:right">A1 · A2 · A2+</b><small>یادگیری مرحله به مرحله</small></button><button class="glass" data-go="practice">${svg("prog",40)}<b>تمرین هوشمند</b><small>گرامر، واژگان، شنیداری</small></button></div></section>
+ <section class="p-hero glass">${TEACHER}<h2><span>GMS</span> TEACH</h2><p class="lead">به دنیای یادگیری آلمانی خوش آمدی</p><p class="sub">یادگیری هوشمند، ساده و لذت‌بخش</p><div style="text-align:center"><button class="btn" data-go="cards" style="min-width:230px">▶ شروع یادگیری</button></div></section>
+ <section class="p-lvl glass"><h3>${svg("stack",22)} انتخاب سطح</h3>${[["A1","مقدماتی","a1"],["A2","متوسط","a2"],["A2+","پیشرفته","a2p"]].map(([l,t,c])=>`<button class="lv ${c} ${S.level===l?"sel":""}" data-lvl="${l}">${c==="a2p"?'<span style="font-size:30px">👑</span>':svg("stack",30)}<span><b>${l}</b>${t}</span></button>`).join("")}</section>
+ <section class="p-flash glass"><div class="pane" style="padding:0"><h3>${svg("cards",26)} فلش‌کارت <bdi class="de">${esc(S.level)}</bdi></h3></div>${flashWidget(false)}</section>
+ <div class="p-bot">
+  <section class="pane glass"><h3>${svg("stack",26)} مرور لغات</h3><div class="tabs"><button class="${flashTab==="all"?"on":""}" data-tab="all">همه (${fa(S.words.length)})</button><button class="${flashTab==="hard"?"on":""}" data-tab="hard">دشوار (${fa(hw.length)})</button></div>${rv.map(miniRow).join("")||'<p class="mut">هنوز واژه‌ی دشواری نداری. 🎉</p>'}<button class="btn ghost sm" style="width:100%" data-go="review">مرور همه</button></section>
+  <section class="pane glass"><h3>${svg("target",26)} تمرین‌ها</h3>${exRows()}</section>
+  <section class="pane glass"><h3>${svg("book",26)} درس‌های من</h3>${ls.length?ls.map(n=>{const l=lessonWords(n),k=l.filter(isL).length,ok=k===l.length;return `<button class="row" data-lesson="${n}"><span class="ic">${esc(l[0]?.emoji||"📘")}</span><span class="g"><b>درس ${fa(n)}</b><small>${fa(k)} از ${fa(l.length)} واژه</small></span><span class="go ${ok?"ok":""}">${ok?"✓":"▶"}</span></button>`}).join(""):'<p class="mut">در حال بارگذاری درس‌ها…</p>'}<button class="btn ghost sm" style="width:100%" data-go="words">همه‌ی ${fa(lessons().length||12)} درس</button></section>
+ </div></div>`},
+words(){const ls=lessons(),q=wq.toLowerCase(),arr=S.words.filter(w=>(lessonF==="all"||String(w.lesson)===lessonF)&&(w.word+" "+w.meaning).toLowerCase().includes(q));
+ return `<section class="page glass"><div class="head"><div><h2>آموزش A1 و A2</h2><p class="mut" style="margin:0">مجموعه‌ی کامل A2 TELC، مرتب‌شده بر اساس درس</p></div><span class="tag">${fa(arr.length)} از ${fa(S.words.length)} واژه</span></div>
+ <input class="field" id="wsearch" placeholder="جستجوی آلمانی یا معنی فارسی…" value="${esc(wq)}"><div class="chips"><button class="${lessonF==="all"?"on":""}" data-lf="all">همه</button>${ls.map(n=>`<button class="${lessonF===String(n)?"on":""}" data-lf="${n}">درس ${fa(n)}</button>`).join("")}</div>
+ <div class="list" id="wlist">${arr.slice(0,240).map(wordRow).join("")||'<p class="mut">واژه‌ای پیدا نشد.</p>'}</div>${arr.length>240?`<p class="mut">${fa(240)} مورد اول نمایش داده شد؛ برای دیدن بقیه جستجو کن یا درس را انتخاب کن.</p>`:""}</section>`},
+cards(){return `<section class="page glass big"><div class="head"><h2>فلش‌کارت‌ها</h2><span class="tag">${S.level==="A2+"&&S.fav.length?"علاقه‌مندی‌ها":"همه‌ی واژه‌ها"}</span></div>${flashWidget(true)}</section>`},
+practice(){return `<section class="page glass"><h2>تمرین و گرامر</h2><p class="mut">یک تمرین انتخاب کن یا نکته‌های گرامری را بخوان.</p><div class="list">${exRows()}</div>
+ <h2 style="margin-top:18px">گرامر کاربردی A2</h2>
+ <div class="tip"><h3>Perfekt – گذشته‌ی محاوره‌ای</h3><p>برای بسیاری از فعل‌ها از haben یا sein و قسمت سوم فعل استفاده می‌کنیم.</p><p class="de"><b>Ich habe Deutsch gelernt.</b></p><p>من آلمانی یاد گرفته‌ام.</p></div>
+ <div class="tip"><h3>جمله‌ی وابسته با weil</h3><p>بعد از weil فعل صرف‌شده به انتهای جمله می‌رود.</p><p class="de"><b>Ich lerne Deutsch, weil ich in Österreich arbeiten möchte.</b></p><p>آلمانی می‌خوانم چون می‌خواهم در اتریش کار کنم.</p></div>
+ <div class="tip"><h3>مقایسه با genauso … wie</h3><p class="de"><b>Er ist genauso groß wie ich.</b></p><p>او به اندازه‌ی من قدبلند است.</p></div>
+ <div class="tip"><h3>زمان حال (Präsens)</h3><p>برای کارهای روزمره و معمول: ریشه‌ی فعل + پسوند (ich lerne، du lernst، er lernt، wir lernen).</p><p class="de"><b>Ich lerne jeden Tag Deutsch.</b></p><p>من هر روز آلمانی یاد می‌گیرم.</p></div></section>`},
+quiz(){const it=quiz.items,w=it[quiz.i],r=S.results,read=S.words.filter(x=>r[x.word]).length,missed=hard();const title={mean:"تمرین واژگان",listen:"شنیداری",trans:"ترجمه"}[qMode];
+ if(quiz.done||!w)return `<section class="page glass big" style="text-align:center"><h2>${title}</h2><p class="q">آزمون تمام شد!</p><p>امتیاز: <b>${fa(quiz.s)}</b> از ${fa(it.length)}</p><button class="btn" data-act="restart">آزمون جدید</button></section>`;
+ const opts=quiz.opts,prompt=qMode==="mean"?`${art(lemma(w))}<div class="mut" style="font-size:16px;font-weight:600">معنی آن چیست؟</div>`:qMode==="listen"?`🎧<div class="mut" style="font-size:16px;font-weight:600">چه واژه‌ای شنیدی؟ معنی‌اش را انتخاب کن.</div>`:`${esc(w.meaning)}<div class="mut" style="font-size:16px;font-weight:600">معادل آلمانی کدام است؟</div>`;
+ return `<section class="page glass big"><div class="head"><h2>${title}</h2><span class="tag">سؤال ${fa(quiz.i+1)} از ${fa(it.length)}</span></div><p class="tag">از ${fa(S.words.length)} واژه، ${fa(read)} تا را خوانده‌ای · ${fa(S.words.length-read)} تا مانده</p>
+ <div class="q">${prompt}</div><div style="text-align:center"><button class="btn ghost sm" data-say="${esc(lemma(w))}">🔊 پخش صدا</button></div>
+ <div class="opts" id="opts">${opts.map(o=>`<button data-ans="${esc(o.word)}">${qMode==="trans"?art(lemma(o)):esc(o.meaning)}</button>`).join("")}</div>
+ <p id="fb" class="mut" aria-live="polite" style="text-align:center;min-height:26px"></p><div class="head"><span>امتیاز: <b>${fa(quiz.s)}</b></span><button class="btn sm ${quiz.lock?"":"hide"}" id="nextQ" data-act="nextq">سؤال بعدی</button></div>
+ <details class="tip"><summary>✗ واژه‌هایی که بلد نبودی: ${fa(missed.length)}</summary><div class="list">${missed.slice(0,60).map(wordRow).join("")}</div></details></section>`},
+speak(){const w=curW();return `<section class="page glass big" style="text-align:center"><h2>گفتاری</h2><p class="mut">واژه را بلند بخوان؛ برنامه گوش می‌دهد و تلفظت را بررسی می‌کند.</p>
+ <div class="fc" style="min-height:220px"><div class="em" style="font-size:64px">${esc(w.emoji||"💡")}</div><div class="w">${art(lemma(w))}</div><div class="m">${esc(w.meaning)}</div></div>
+ <button class="mic" id="mic" data-act="mic" aria-label="شروع ضبط">🎤</button><p id="heard" aria-live="polite" class="mut">روی میکروفون بزن و واژه را بگو.</p>
+ <div class="ctl"><button data-act="prev" aria-label="قبلی">→</button><button class="p" data-say="${esc(lemma(w))}" aria-label="شنیدن تلفظ">🔊</button><button class="p" data-act="next" aria-label="بعدی">←</button></div></section>`},
+review(){const arr=S.words.filter(w=>!isL(w)),hw=hard();return `<section class="page glass"><div class="head"><div><h2>مرور هوشمند</h2><p class="mut" style="margin:0">واژه‌های دشوار و یادنگرفته را دوباره تمرین کن.</p></div><button class="btn" data-act="startReview">شروع مرور با فلش‌کارت</button></div>
+ <h3>دشوار (${fa(hw.length)})</h3><div class="list">${hw.slice(0,60).map(wordRow).join("")||'<p class="mut">هیچ واژه‌ی دشواری نداری.</p>'}</div>
+ <h3>یادنگرفته (${fa(arr.length)})</h3><div class="list">${arr.slice(0,120).map(wordRow).join("")||'<p class="mut">همه را یاد گرفته‌ای! عالیه 🌟</p>'}</div></section>`},
+progress(){const r=S.results;return `<div class="dash" style="grid-template-columns:320px minmax(0,1fr);grid-template-areas:'prog x'"><section class="p-prog glass">${progWidget()}</section>
+ <section class="page glass" style="grid-area:x;margin:0"><h2>آزمون و پیشرفت</h2><p>مجموع واژگان: <b>${fa(S.words.length)}</b> · یادگرفته: <b>${fa(S.learned.length)}</b> · امتیاز کل آزمون‌ها: <b>${fa(S.score)}</b> · مرورها: <b>${fa(S.reviews)}</b></p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-go="quiz" data-mode="mean">شروع آزمون واژگان</button><button class="btn ghost" data-go="quiz" data-mode="trans">آزمون ترجمه</button></div>
+ ${[["⏳ مانده در آزمون",undefined],["✗ باید دوباره بخوانی","w"],["✓ درست جواب داده‌ای","c"]].map(([t,k])=>{const a=S.words.filter(w=>r[w.word]===k);return `<details class="tip"><summary>${t}: <b>${fa(a.length)}</b></summary><div class="list">${a.slice(0,120).map(wordRow).join("")}</div></details>`}).join("")}</section></div>`},
+settings(){return `<section class="page glass"><h2>تنظیمات</h2>
+ <div class="tip"><h3>نام و سطح</h3><input class="field" id="sname" value="${esc(S.name)}" maxlength="24" aria-label="نام"><select class="field" id="slevel" aria-label="سطح">${["A1","A2","A2+"].map(l=>`<option ${S.level===l?"selected":""}>${l}</option>`).join("")}</select><button class="btn sm" data-act="saveName">ذخیره</button></div>
+ <div class="tip"><h3>واردکردن لغات</h3><p class="mut">فایل CSV یا TXT با هر خط به شکل «واژه‌ی آلمانی; معنی فارسی; ایموجی». برای PDF، متن را کپی کن و در کادر بگذار.</p><input class="field" id="fileInput" type="file" accept=".txt,.csv,.pdf"><textarea class="field" id="importText" placeholder="der Apfel;سیب;🍎"></textarea><button class="btn sm" data-act="import">افزودن لغات</button> <span id="importStatus" class="mut" aria-live="polite"></span></div>
+ <div class="tip"><h3>پشتیبان‌گیری و بازیابی (JSON)</h3><p class="mut">داده‌ها روی همین دستگاه ذخیره می‌شوند و برنامه بدون اینترنت هم کار می‌کند. برای انتقال به دستگاه دیگر، فایل پشتیبان بگیر.</p><button class="btn sm" data-act="export">دانلود فایل پشتیبان</button> <label class="btn ghost sm" style="cursor:pointer">بازیابی از فایل<input type="file" id="restoreFile" accept=".json" hidden></label></div>
+ <div class="tip"><h3>صدا و تلفظ</h3><button class="btn ghost sm" data-say="Guten Tag! Willkommen bei GMS TEACH.">🔊 آزمایش صدا</button></div>
+ <div class="tip"><h3>پاک‌کردن پیشرفت</h3><button class="btn sm" style="background:#e11d48" data-act="reset">پاک‌کردن پیشرفت و لغات واردشده</button></div></section>`}
+};
+V.listen=()=>{if(qMode!=="listen"||!quiz.items.length)startQuiz("listen");return V.quiz()};
+
+function startQuiz(m){qMode=m||qMode;const rank=w=>({w:1,c:2})[S.results[w.word]]||0;quiz={items:[...S.words].sort(()=>Math.random()-.5).sort((a,b)=>rank(a)-rank(b)),i:0,s:0,done:false,lock:false};makeOpts()}
+function makeOpts(){const w=quiz.items[quiz.i];if(!w)return;quiz.opts=[w,...S.words.filter(x=>x.word!==w.word&&x.meaning!==w.meaning).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);if(qMode==="listen")setTimeout(()=>speak(lemma(w)),350)}
+
+function render(){$("view").innerHTML=V[page]();$("nav").innerHTML=NAV.map(([k,t,ic])=>`<button class="${page===k||(page==="quiz"&&k==="practice")||(page==="review"&&k==="cards")?"on":""}" data-go="${k}">${svg(ic)}<span>${t}</span></button>`).join("");
+ $("hello").textContent="سلام "+S.name;$("avatar").textContent=S.name.trim()[0]||"ا";$("lvlLabel").textContent="سطح: "+S.level;
+ const ws=$("wsearch");if(ws){ws.oninput=()=>{wq=ws.value;const p=ws.selectionStart;render();const n=$("wsearch");n.focus();n.setSelectionRange(p,p)}}
+ const rf=$("restoreFile");if(rf)rf.onchange=async()=>{try{const o=JSON.parse(await rf.files[0].text());if(!o||!Array.isArray(o.words))throw 0;S=o;fix();save();toast("اطلاعات بازیابی شد");render()}catch(e){toast("فایل پشتیبان معتبر نیست")}}}
+function go(p,mode){if(p==="quiz"){startQuiz(mode||"mean")}if(p==="listen")startQuiz("listen");page=p;render();window.scrollTo({top:0,behavior:"smooth"})}
+
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b){if(!e.target.closest("#dropdown"))$("dropdown").classList.add("hide");return}const d=b.dataset;
+ if(b.id==="bell"){const dd=$("dropdown");dd.innerHTML=`<p><b>اعلان‌ها</b></p><p>📚 ${fa(S.words.filter(w=>!isL(w)).length)} واژه برای یادگیری مانده</p><p>✗ ${fa(hard().length)} واژه‌ی دشوار برای مرور</p><p>🔥 ${fa(streak())} روز متوالی · امروز ${fa(S.days[today()]||0)} فعالیت</p><button class="btn sm" data-go="review" style="width:100%">مرور کن</button>`;dd.classList.toggle("hide");return}
+ $("dropdown").classList.add("hide");
+ if(d.go){go(d.go,d.mode);return}
+ if(d.say){speak(d.say);return}
+ if(d.fav){S.fav=S.fav.includes(d.fav)?S.fav.filter(x=>x!==d.fav):[...S.fav,d.fav];save();toast(S.fav.includes(d.fav)?"به علاقه‌مندی‌ها اضافه شد":"از علاقه‌مندی‌ها حذف شد");render();return}
+ if(d.learn){if(S.learned.includes(d.learn))S.learned=S.learned.filter(x=>x!==d.learn);else{S.learned.push(d.learn);bump()}save();render();return}
+ if(d.lvl){S.level=d.lvl;save();toast("سطح "+d.lvl+" انتخاب شد");if(d.lvl==="A2+"){idx=0;go("cards")}else go("words");return}
+ if(d.tab){flashTab=d.tab;render();return}
+ if(d.lf){lessonF=d.lf;render();return}
+ if(d.lesson){lessonF=d.lesson;wq="";go("words");return}
+ if(d.ans!==undefined){if(quiz.lock)return;quiz.lock=true;const w=quiz.items[quiz.i],ok=d.ans===w.word;document.querySelectorAll("#opts button").forEach(x=>{x.disabled=true;if(x.dataset.ans===w.word)x.classList.add("ok")});if(!ok)b.classList.add("no");if(ok){quiz.s++;S.score++}S.results[w.word]=ok?"c":"w";bump();save();$("fb").innerHTML=ok?"آفرین! پاسخ درست است.":"پاسخ درست: "+(qMode==="trans"?art(lemma(w)):esc(w.meaning));if(qMode!=="mean")speak(lemma(w));$("nextQ").classList.remove("hide");return}
+ const a=d.act;
+ if(a==="nextq"){quiz.i++;quiz.lock=false;if(quiz.i>=quiz.items.length)quiz.done=true;else makeOpts();render()}
+ if(a==="restart"){startQuiz(qMode);render()}
+ if(a==="prev"||a==="next"){idx+=a==="next"?1:-1;render()}
+ if(a==="known"){const w=curW();if(!isL(w)){S.learned.push(w.word);bump()}S.reviews++;save();idx++;toast("آفرین! ثبت شد ✓");render()}
+ if(a==="startReview"){const f=S.words.findIndex(w=>!isL(w));if(S.level==="A2+")S.level="A2";idx=f<0?0:f;go("cards")}
+ if(a==="mic"){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){$("heard").textContent="تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ Chrome را امتحان کن.";return}const r=new R();r.lang="de-DE";r.maxAlternatives=5;const m=$("mic");m.classList.add("live");$("heard").textContent="در حال گوش دادن…";
+  r.onresult=ev=>{const target=lemma(curW()).replace(/^(der|die|das)\s+/i,"").toLowerCase().replace(/[^a-zäöüß ]/g,"").trim();const alts=[...ev.results[0]].map(x=>x.transcript.toLowerCase());const ok=alts.some(t=>t.replace(/[^a-zäöüß ]/g,"").includes(target));$("heard").innerHTML=(ok?"✅ عالی! درست گفتی: ":"🔁 دوباره امتحان کن. شنیدم: ")+`<bdi class="de">${esc(alts[0])}</bdi>`;if(ok){bump();save()}};
+  r.onerror=ev=>{$("heard").textContent=ev.error==="not-allowed"?"اجازه‌ی دسترسی به میکروفون داده نشد.":"صدایی شنیده نشد؛ دوباره امتحان کن."};r.onend=()=>m.classList.remove("live");try{r.start()}catch(err){m.classList.remove("live")}}
+ if(a==="saveName"){S.name=($("sname").value||"").trim()||"امیر";S.level=$("slevel").value;save();toast("ذخیره شد");render()}
+ if(a==="export"){const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download="gms-teach-2-progress.json";l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000)}
+ if(a==="reset"){if(confirm("فقط پیشرفت و لغات واردشده پاک شود و برنامه به حالت اولیه برگردد؟")){const n=S.name;S=fresh();fix();S.name=n;mergeTelc();save();render()}}
+ if(a==="import"){let f=$("fileInput").files[0],txt=$("importText").value.trim();const st=$("importStatus");if(f){if(f.name.toLowerCase().endsWith(".pdf")){st.textContent="برای PDF، متن را کپی کن و در کادر بگذار.";return}txt=await f.text()}if(!txt){st.textContent="ابتدا فایل یا متن لغات را انتخاب کن.";return}let n=0;txt.split(/\r?\n/).forEach(line=>{const p=line.split(/[;,\t]/).map(x=>x.trim());if(p.length>=2&&p[0]&&p[1]&&!S.words.some(w=>w.word.toLowerCase()===p[0].toLowerCase())){S.words.push({word:p[0],meaning:p[1],emoji:p[2]||"💡",level:S.level});n++}});save();$("importText").value="";st.textContent=fa(n)+" واژه‌ی جدید اضافه شد."}
+});
+$("gsearch").addEventListener("keydown",e=>{if(e.key==="Enter"){wq=e.target.value.trim();lessonF="all";go("words")}});
+$("gsearch").addEventListener("input",e=>{if(page==="words"){wq=e.target.value;render()}});
+document.addEventListener("keydown",e=>{if(["cards","home","speak"].includes(page)&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){if(e.key==="ArrowLeft"){idx++;render()}if(e.key==="ArrowRight"){idx--;render()}}});
+
+function mergeTelc(){const have=new Set(S.words.map(w=>w.id).filter(Boolean));S.words=[...S.words,...telc.filter(w=>!have.has(w.id)).map(w=>({word:w.word,lemma:w.lemma,meaning:w.meaning,emoji:w.emoji,level:"A2",lesson:w.lesson,id:w.id,pack:"A2 TELC"}))];
+ const by=new Map(telc.map(w=>[w.id,w]));S.words.forEach(w=>{if(w.id&&by.has(w.id)&&!w.lemma)w.lemma=by.get(w.id).lemma})}
+async function loadTelc(){try{const r=await fetch("/a2-telc.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);telc=await r.json();mergeTelc();save();render()}catch(err){console.error("A2 TELC load failed",err);toast("بارگذاری مجموعه‌ی TELC انجام نشد")}}
+$("logoBig").innerHTML=LOGO(120);
+render();loadTelc();
+}
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(err => console.warn("Offline mode registration failed", err))); }</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(err=>console.warn("Offline mode registration failed",err)))}</script>
 </body></html>
