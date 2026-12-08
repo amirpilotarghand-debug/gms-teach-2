@@ -1,5 +1,5 @@
-const CACHE_NAME = "gms-teach-shell-v3";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/a2-telc.json"];
+const CACHE_NAME = "gms-teach-shell-v4";
+const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/a2-telc.json", "/assets/logo.png", "/assets/teacher.png", "/assets/avatar.png", "/assets/icon-192.png", "/assets/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).catch(() => {}));
   self.skipWaiting();
@@ -11,8 +11,9 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
-  const appShell = event.request.mode === "navigate" || ["/", "/index.html", "/manifest.webmanifest"].includes(url.pathname);
+  const isFont = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+  if (url.origin !== self.location.origin && !isFont) return;
+  const appShell = event.request.mode === "navigate" || ["/", "/index.html", "/manifest.webmanifest", "/a2-telc.json"].includes(url.pathname);
   if (appShell) {
     event.respondWith(fetch(event.request).then(response => {
       if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); }
@@ -21,7 +22,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   event.respondWith(caches.match(event.request).then(cached => cached || fetch(event.request).then(response => {
-    if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); }
+    if (response.ok || response.type === "opaque") { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)); }
     return response;
-  }).catch(() => caches.match("/index.html"))));
+  })));
 });
