@@ -1,0 +1,10 @@
+{
+  "name": "gms-teach-2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test smart/tests/*.test.js",
+    "build:smart": "cd smart && node build.mjs"
+  },
+  "devDependencies": { "esbuild": "0.24.0" }
+}
