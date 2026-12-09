@@ -120,6 +120,18 @@ h1,h2,h3,p{margin:0}
 .opt{min-height:56px;border-radius:17px;background:#fff;box-shadow:var(--soft);font-weight:700;font-size:16px;padding:10px 16px;border:2px solid transparent;text-align:center}
 .opt.ok{border-color:var(--green);background:#e5f9f0;color:#0d7a52}.opt.no{border-color:var(--red);background:#ffe9ee;color:#a3203e}
 .fb{text-align:center;font-weight:700;min-height:24px}
+.wp{padding:16px 18px}
+.wp .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.wp .nums div{background:#f7f3ff;border-radius:14px;padding:10px 6px;text-align:center}
+.wp .nums b{display:block;font-size:20px;font-weight:900}
+.wp .nums small{font-size:12px;color:#6b6290;font-weight:700}
+.wp .k b{color:#0d7a52}.wp .u b{color:#a3203e}.wp .r b{color:#6b3fd4}
+.wp .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.wp .acts .btn{height:44px;font-size:14px}
+.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#eee8fb}
+.stack i{display:block;height:100%}
+.stack .k{background:#1fbf7a}.stack .u{background:#e5486b}
+.c-dk{background:#fff;color:#a3203e;box-shadow:var(--soft)}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#f1eaff;color:#6b3fd4;font-weight:700;font-size:13px}
 /* grammar */
 .gcard{padding:22px 20px;display:flex;flex-direction:column;gap:14px;line-height:1.9;font-size:16px}
@@ -202,6 +214,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <button class="card tile" data-go="vocab"><span class="ico g-gold"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span>مرور لغات</button>
 <button class="card tile" data-go="progress"><span class="ico g-green"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span>پیشرفت</button>
 </div>
+<div class="card wp" id="hWords"></div>
 <div class="card" style="padding:16px 18px;display:flex;align-items:center;gap:14px" id="wotd"></div>
 </section>
 
@@ -239,7 +252,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <button class="c-spk" id="cSpk" aria-label="تلفظ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
 <button class="c-next" id="cNext" aria-label="بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
-<button class="btn btn-l" id="cLearn" style="height:50px;font-size:16px">بلدم ✓</button>
+<div class="grid2"><button class="btn c-dk" id="cDont" style="height:50px;font-size:16px">بلد نیستم ✗</button><button class="btn btn-l" id="cLearn" style="height:50px;font-size:16px">بلدم ✓</button></div>
 </section>
 
 <!-- ========== EXERCISES ========== -->
@@ -248,6 +261,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <div class="title-row"><img class="ava" src="/assets/avatar.png" alt=""><h1 class="h1">تمرین‌ها</h1></div>
 <div class="list">
 <button class="card row" data-quiz="vocab"><span class="ico g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span><span class="t"><b>تمرین واژگان</b><small>معنی فارسی واژه را پیدا کن</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="card row" id="exDont"><span class="ico g-gold"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></span><span class="t"><b>دوباره‌خوانی واژه‌هایی که بلد نیستم</b><small id="exDontSub">آزمون فقط از اشتباه‌ها</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="card row" data-go="grammar"><span class="ico g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></span><span class="t"><b>تمرین گرامر</b><small>نکته‌های کوتاه همراه مثال</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="card row" data-quiz="listen"><span class="ico g-ink"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2" fill="#fff"/><rect x="16" y="14" width="5" height="7" rx="2" fill="#fff"/></svg></span><span class="t"><b>شنیداری</b><small>بشنو و معنی را انتخاب کن</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="card row" data-quiz="translate"><span class="ico g-teal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M5 5c1 4 4 7 7 8M10 5c-1 4-4 7-7 8"/><path d="M13 21l4-10 4 10M14.5 17h5"/></svg></span><span class="t"><b>ترجمه</b><small>واژه آلمانی درست را انتخاب کن</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -259,6 +273,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <section class="screen" id="quiz">
 <div class="hdr"><img class="logo-s" src="/assets/logo.png" alt="GMS TEACH"><h1 style="font-size:20px;font-weight:900" id="qTitle">آزمون</h1><button class="back" data-back aria-label="بازگشت"></button></div>
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill" id="qProg"></span><span class="pill" style="background:#e5f9f0;color:#0d7a52">امتیاز: <b id="qScore">0</b></span></div>
+<div class="card wp" id="qWords" style="padding:12px 14px"></div>
 <div class="card q"><div id="qPrompt" class="sub"></div><div class="word" id="qWord"></div><button class="btn btn-g" style="width:auto;padding:0 22px;height:46px;font-size:15px" id="qSpeak">پخش صدا</button></div>
 <div class="opts" id="qOpts"></div>
 <p class="fb" id="qFb" aria-live="polite"></p>
@@ -278,7 +293,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <section class="screen" id="vocab">
 <div class="hdr"><img class="logo-s" src="/assets/logo.png" alt="GMS TEACH"><button class="back" data-back aria-label="بازگشت"></button></div>
 <div class="title-row"><img class="ava" src="/assets/avatar.png" alt=""><h1 class="h1">مرور لغات</h1></div>
-<div class="tabs" id="vTabs"><button data-t="all" class="on">همه (<span id="vAll">0</span>)</button><button data-t="hard">دشوار (<span id="vHard">0</span>)</button><button data-t="fav">علاقه‌مندی (<span id="vFav">0</span>)</button></div>
+<div class="tabs" id="vTabs"><button data-t="all" class="on">همه (<span id="vAll">0</span>)</button><button data-t="hard">بلد نیستم (<span id="vHard">0</span>)</button><button data-t="fav">علاقه‌مندی (<span id="vFav">0</span>)</button></div>
 <input class="search" id="vSearch" type="search" placeholder="جست‌وجوی آلمانی یا معنی فارسی…" aria-label="جست‌وجو">
 <div class="list" id="vList"></div>
 <button class="more hide" id="vMore">نمایش بیشتر</button>
@@ -292,6 +307,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <div class="stats"><div class="card stat"><b id="pStreak">0</b><small>روز متوالی</small></div><div class="card stat"><b id="pLearned">0</b><small>لغت یادگرفته</small></div><div class="card stat"><b id="pLessons">0</b><small>درس تکمیل‌شده</small></div></div>
 <div class="card chart"><p style="font-weight:800;margin-bottom:12px">فعالیت هفت روز اخیر</p><div class="bars" id="pBars"></div></div>
 <div class="stats"><div class="card stat"><b id="pWords">0</b><small>کل واژه‌ها</small></div><div class="card stat"><b id="pScore">0</b><small>امتیاز آزمون</small></div><div class="card stat"><b id="pReviews">0</b><small>مرورها</small></div></div>
+<div class="card wp" id="pWordsBox"></div>
 <div id="pLists" class="list"></div>
 </section>
 
@@ -363,6 +379,18 @@ function plural(w){const p=String(w).split(",").slice(1).join(",").trim();return
 function artClass(w){const a=lemma(w).split(" ")[0].toLowerCase();return a==="der"||a==="die"||a==="das"?"art-"+a:""}
 function deHtml(w){const l=lemma(w),a=artClass(w);if(!a)return esc(l);const i=l.indexOf(" ");return '<span class="'+a+'">'+esc(l.slice(0,i))+"</span>"+esc(l.slice(i))}
 const isLearned=w=>state.learned.includes(w.word),isFav=w=>state.favs.includes(w.word);
+/* word status: "u" = بلد نیستم, "k" = بلدم, "" = هنوز نخوانده */
+function wStat(w){const r=state.results[w.word];if(r==="w")return "u";if(r==="c"||isLearned(w))return "k";return ""}
+function setStat(w,ok){state.results[w.word]=ok?"c":"w";if(ok){if(!isLearned(w))state.learned.push(w.word)}else state.learned=state.learned.filter(x=>x!==w.word)}
+function wCounts(ws=state.words){let k=0,u=0;ws.forEach(w=>{const s=wStat(w);if(s==="k")k++;else if(s==="u")u++});return{n:ws.length,k,u,r:ws.length-k-u,read:k+u}}
+const unknownWords=()=>state.words.filter(w=>wStat(w)==="u"),newWords=()=>state.words.filter(w=>!wStat(w));
+function wpHtml(full=true){const c=wCounts(),pk=c.n?c.k/c.n*100:0,pu=c.n?c.u/c.n*100:0;
+ return '<div style="display:flex;justify-content:space-between;font-weight:900"><span>از '+fa(c.n)+' واژه، '+fa(c.read)+' تا خوانده‌ای</span><span style="color:#6b3fd4">'+fa(c.r)+' تا مانده</span></div>'
+ +'<div class="stack" style="margin-top:10px"><i class="k" style="width:'+pk+'%"></i><i class="u" style="width:'+pu+'%"></i></div>'
+ +(full?'<div class="nums"><div class="k"><b>'+fa(c.k)+'</b><small>بلدم ✓</small></div><div class="u"><b>'+fa(c.u)+'</b><small>بلد نیستم ✗</small></div><div class="r"><b>'+fa(c.r)+'</b><small>مانده ⏳</small></div></div>'
+ +'<div class="acts"><button class="btn btn-g" data-study="new">ادامه واژه‌های جدید</button><button class="btn c-dk" data-study="dont">دوباره‌خوانی ✗ ('+fa(c.u)+')</button></div>':'<p class="small" style="margin-top:8px">✓ بلدم: '+fa(c.k)+' · ✗ بلد نیستم: '+fa(c.u)+'</p>')}
+function study(kind){const ws=kind==="dont"?unknownWords():newWords();if(!ws.length){toast(kind==="dont"?"واژه‌ای نمانده که بلد نباشی؛ عالیه!":"همه واژه‌ها را خوانده‌ای! 🌟");return}deck={name:kind==="dont"?"بلد نیستم":"جدید",key:kind==="dont"?"hard":"new",words:ws};idx=0;shown=false;go("cards")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-study]");if(b)study(b.dataset.study)});
 
 /* ---------- routing ---------- */
 const NAV={home:"home",lessons:"lessons",lesson:"lessons",vocab:"vocab",progress:"progress",settings:"settings"};
@@ -374,7 +402,7 @@ function back(){go(hist.pop()||"home",false)}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
  const b=e.target.closest("[data-back]");if(b){back();return}
  const n=e.target.closest("[data-nav]");if(n){hist=[];go(n.dataset.nav,false);return}
- const q=e.target.closest("[data-quiz]");if(q)startQuiz(q.dataset.quiz,state.words)});
+ const q=e.target.closest("[data-quiz]");if(q)startQuiz(q.dataset.quiz,state.words);if(e.target.closest("#exDont")){const u=unknownWords();if(!u.length){toast("واژه‌ای نمانده که بلد نباشی؛ عالیه!");return}if(u.length<4){study("dont");return}startQuiz("vocab",u)}});
 const BACK_SVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d1a3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 document.querySelectorAll("[data-back]").forEach(b=>b.innerHTML=BACK_SVG);
 
@@ -383,8 +411,8 @@ function renderLevels(){document.querySelectorAll(".lvl").forEach(b=>b.classList
 document.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>{state.level=b.dataset.level;save();hist=[];if(state.level==="A2+"){deck={name:"همه",words:state.words};idx=0;go("cards",false)}else go("home",false)});
 
 /* ---------- home ---------- */
-function renderHome(){const n=state.words.length,l=state.learned.length,p=n?Math.round(l/n*100):0;$("hName").textContent=state.name||"";$("hStreak").textContent=fa(streak());$("hPct").textContent=fa(p);$("hBar").style.width=p+"%";$("hLevel").textContent=state.level;
- const pool=state.words.filter(w=>!isLearned(w));const w=(pool.length?pool:state.words)[Math.floor(Date.now()/864e5)%Math.max((pool.length?pool:state.words).length,1)];
+function renderHome(){const c0=wCounts(),n=c0.n,p=n?Math.round(c0.k/n*100):0;$("hWords").innerHTML=wpHtml();$("hName").textContent=state.name||"";$("hStreak").textContent=fa(streak());$("hPct").textContent=fa(p);$("hBar").style.width=p+"%";$("hLevel").textContent=state.level;
+ const pool=newWords().length?newWords():unknownWords();const w=(pool.length?pool:state.words)[Math.floor(Date.now()/864e5)%Math.max((pool.length?pool:state.words).length,1)];
  $("wotd").innerHTML=w?'<div class="lesson-emoji">'+esc(w.emoji||"💡")+'</div><div style="flex:1;min-width:0"><p class="small">واژه امروز</p><p class="de" style="font-size:20px;text-align:right">'+deHtml(w.word)+'</p><p style="font-weight:700">'+esc(w.meaning)+'</p></div><button class="ib" aria-label="تلفظ" id="wSpk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg></button>':"";
  const s=$("wSpk");if(s)s.onclick=()=>speak(w.word)}
 
@@ -398,16 +426,16 @@ function renderLessons(){const L=lessonsData();const extra=state.words.filter(w=
 $("lessonList").addEventListener("click",e=>{const b=e.target.closest("[data-lesson]");if(b)openLesson(Number(b.dataset.lesson))});
 let curLesson=null;
 function lessonWords(n){return n?state.words.filter(w=>w.lesson===n):state.words.filter(w=>!w.lesson)}
-function openLesson(n){curLesson=n;const ws=lessonWords(n);$("lEmoji").textContent=ws[0]?.emoji||"📘";$("lTitle").textContent=n?"درس "+fa(n):"واژه‌های من";$("lSub").textContent=fa(ws.length)+" واژه · "+fa(ws.filter(isLearned).length)+" یادگرفته";$("lWords").innerHTML=ws.map(rowHtml).join("");go("lesson")}
+function openLesson(n){curLesson=n;const ws=lessonWords(n);$("lEmoji").textContent=ws[0]?.emoji||"📘";$("lTitle").textContent=n?"درس "+fa(n):"واژه‌های من";$("lSub").textContent=fa(ws.length)+" واژه · "+fa(ws.filter(w=>wStat(w)==="k").length)+" بلدم · "+fa(ws.filter(w=>wStat(w)==="u").length)+" بلد نیستم · "+fa(ws.filter(w=>!wStat(w)).length)+" مانده";$("lWords").innerHTML=ws.map(rowHtml).join("");go("lesson")}
 $("lCards").onclick=()=>{const ws=lessonWords(curLesson);deck={name:curLesson?"درس "+fa(curLesson):"واژه‌های من",key:"lesson",words:ws};idx=Math.max(0,ws.findIndex(w=>!isLearned(w)));go("cards")};
 $("lQuiz").onclick=()=>startQuiz("vocab",lessonWords(curLesson));
 
 /* ---------- word rows ---------- */
 const HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>',SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg>',OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
-function rowHtml(w){const k=esc(w.word);return '<div class="card vrow"><span class="em">'+esc(w.emoji||"💡")+'</span><span class="t"><span class="de">'+deHtml(w.word)+'</span><small>'+esc(w.meaning)+'</small></span><button class="ib" data-spk="'+k+'" aria-label="تلفظ">'+SPK+'</button><button class="ib learn '+(isLearned(w)?"on":"")+'" data-learn="'+k+'" aria-label="بلدم">'+OK+'</button><button class="ib heart '+(isFav(w)?"on":"")+'" data-fav="'+k+'" aria-label="علاقه‌مندی">'+HEART+'</button></div>'}
+function rowHtml(w){const k=esc(w.word);return '<div class="card vrow"><span class="em">'+esc(w.emoji||"💡")+'</span><span class="t"><span class="de">'+deHtml(w.word)+'</span><small>'+esc(w.meaning)+'</small></span><button class="ib" data-spk="'+k+'" aria-label="تلفظ">'+SPK+'</button><button class="ib learn '+(wStat(w)==="k"?"on":"")+'" data-learn="'+k+'" aria-label="بلدم">'+OK+'</button><button class="ib heart '+(isFav(w)?"on":"")+'" data-fav="'+k+'" aria-label="علاقه‌مندی">'+HEART+'</button></div>'}
 document.addEventListener("click",e=>{let b;
  if(b=e.target.closest("[data-spk]")){speak(b.dataset.spk);return}
- if(b=e.target.closest("[data-learn]")){toggle("learned",b.dataset.learn);b.classList.toggle("on");if(b.classList.contains("on")){activity();save()}return}
+ if(b=e.target.closest("[data-learn]")){const w=state.words.find(x=>x.word===b.dataset.learn);if(!w)return;if(wStat(w)==="k"){state.learned=state.learned.filter(x=>x!==w.word);delete state.results[w.word];b.classList.remove("on")}else{setStat(w,true);b.classList.add("on");activity()}save();return}
  if(b=e.target.closest("[data-fav]")){toggle("favs",b.dataset.fav);b.classList.toggle("on");if(cur==="vocab")vCounts()}});
 function toggle(key,word){const a=state[key];state[key]=a.includes(word)?a.filter(x=>x!==word):[...a,word];save()}
 
@@ -416,25 +444,29 @@ let deck=null,idx=0,shown=false;
 function deckWords(){return deck&&deck.words.length?deck.words:state.words}
 function renderCard(){const ws=deckWords();if(!ws.length)return;idx=(idx+ws.length)%ws.length;const w=ws[idx];
  $("cLevel").textContent=state.level==="A1"?"A1":"A2+";
- $("cDeck").innerHTML=[["همه",null],["دشوار","hard"],["علاقه‌مندی","fav"]].map(([n,k])=>'<button class="chip '+((deck?.key??null)===k?"on":"")+'" data-deck="'+(k||"")+'">'+n+'</button>').join("")+(deck&&deck.key==="lesson"?'<span class="chip on">'+esc(deck.name)+'</span>':"");
- $("cCount").textContent=(idx+1)+" / "+ws.length;$("cEmoji").textContent=w.emoji||"💡";$("cWord").innerHTML=deHtml(w.word);$("cMean").textContent=w.meaning;
+ $("cDeck").innerHTML=[["همه",null],["جدید","new"],["بلد نیستم","hard"],["علاقه‌مندی","fav"]].map(([n,k])=>'<button class="chip '+((deck?.key??null)===k?"on":"")+'" data-deck="'+(k||"")+'">'+n+'</button>').join("")+(deck&&deck.key==="lesson"?'<span class="chip on">'+esc(deck.name)+'</span>':"");
+ const cc=wCounts();$("cCount").textContent="کارت "+fa(idx+1)+" از "+fa(ws.length)+" · خوانده "+fa(cc.read)+" از "+fa(cc.n)+" · مانده "+fa(cc.r);$("cEmoji").textContent=w.emoji||"💡";$("cWord").innerHTML=deHtml(w.word);$("cMean").textContent=w.meaning;
  const p=plural(w.word);$("cPlural").innerHTML=p?"Plural: "+deHtml(p):"";
  $("cMean").classList.toggle("hide",!shown);$("cPlural").classList.toggle("hide",!shown||!p);$("cTap").classList.toggle("hide",shown);
- $("cFav").classList.toggle("on",isFav(w));$("cLearn").textContent=isLearned(w)?"یادگرفته‌شده ✓ (برداشتن علامت)":"بلدم ✓"}
-$("cDeck").addEventListener("click",e=>{const b=e.target.closest("[data-deck]");if(!b)return;const k=b.dataset.deck||null;let ws=state.words;if(k==="hard")ws=state.words.filter(w=>state.results[w.word]==="w"||(!isLearned(w)&&state.results[w.word]));if(k==="fav")ws=state.words.filter(isFav);if(!ws.length){toast(k==="fav"?"هنوز واژه‌ای را به علاقه‌مندی‌ها اضافه نکرده‌ای":"واژه دشواری نداری؛ عالیه!");return}deck={name:b.textContent,key:k,words:ws};idx=0;shown=false;renderCard()});
+ $("cFav").classList.toggle("on",isFav(w));const st=wStat(w);$("cLearn").textContent=st==="k"?"بلدم ✓ (ثبت شده)":"بلدم ✓";$("cDont").textContent=st==="u"?"بلد نیستم ✗ (ثبت شده)":"بلد نیستم ✗"}
+$("cDeck").addEventListener("click",e=>{const b=e.target.closest("[data-deck]");if(!b)return;const k=b.dataset.deck||null;let ws=state.words;if(k==="hard")ws=unknownWords();if(k==="new")ws=newWords();if(k==="fav")ws=state.words.filter(isFav);if(!ws.length){toast(k==="fav"?"هنوز واژه‌ای را به علاقه‌مندی‌ها اضافه نکرده‌ای":k==="new"?"همه واژه‌ها را خوانده‌ای! 🌟":"واژه‌ای نمانده که بلد نباشی؛ عالیه!");return}deck={name:b.textContent,key:k,words:ws};idx=0;shown=false;renderCard()});
 $("fc").onclick=e=>{if(e.target.closest("#cSpk2")){speak(deckWords()[idx]?.word);return}shown=!shown;renderCard()};
 $("cPrev").onclick=()=>{idx--;shown=false;renderCard()};
 $("cNext").onclick=()=>{idx++;shown=false;renderCard()};
 $("cSpk").onclick=()=>speak(deckWords()[idx]?.word);
 $("cFav").onclick=()=>{toggle("favs",deckWords()[idx].word);renderCard()};
-$("cLearn").onclick=()=>{const w=deckWords()[idx];if(isLearned(w)){toggle("learned",w.word);renderCard();return}state.learned.push(w.word);state.reviews++;activity();save();toast("آفرین! به یادگرفته‌ها اضافه شد");idx++;shown=false;renderCard()};
+function cardMark(ok){const w=deckWords()[idx];if(!w)return;setStat(w,ok);state.reviews++;activity();save();toast(ok?"آفرین! به «بلدم» اضافه شد":"به «بلد نیستم» اضافه شد؛ دوباره می‌خوانیمش");
+ if(deck&&(deck.key==="new"||(deck.key==="hard"&&ok))){deck.words=deck.words.filter(x=>x!==w);if(!deck.words.length){toast(deck.key==="new"?"همه واژه‌های جدید را خواندی! 🌟":"همه «بلد نیستم»ها را یاد گرفتی! 🌟");deck=null;idx=0}}else idx++;
+ shown=false;renderCard()}
+$("cLearn").onclick=()=>cardMark(true);$("cDont").onclick=()=>cardMark(false);
 let tx=null;$("fc").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});$("fc").addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50){idx+=d>0?1:-1;shown=false;renderCard()}});
 
 /* ---------- quiz ---------- */
 let qItems=[],qI=0,qS=0,qMode="vocab",qDone=false,qPool=[];
-function startQuiz(mode,pool){if(pool.length<4){toast("برای آزمون دست‌کم ۴ واژه لازم است");return}qMode=mode;qPool=pool;const r=w=>({w:1,c:2})[state.results[w.word]]||0;qItems=[...pool].sort(()=>Math.random()-.5).sort((a,b)=>r(a)-r(b)).slice(0,20);qI=0;qS=0;
+function startQuiz(mode,pool){if(pool.length<4){toast("برای آزمون دست‌کم ۴ واژه لازم است");return}qMode=mode;qPool=pool;const r=w=>({u:0,"":1,k:2})[wStat(w)];qItems=[...pool].sort(()=>Math.random()-.5).sort((a,b)=>r(a)-r(b)).slice(0,20);qI=0;qS=0;
  $("qTitle").textContent={vocab:"تمرین واژگان",listen:"شنیداری",translate:"ترجمه"}[mode];go("quiz");renderQ()}
-function renderQ(){qDone=false;const w=qItems[qI];$("qProg").textContent="سؤال "+fa(qI+1)+" از "+fa(qItems.length);$("qScore").textContent=fa(qS);$("qFb").textContent="";$("qNext").classList.add("hide");$("qNext").textContent="سؤال بعدی";$("qSpeak").classList.toggle("hide",qMode==="translate");
+function renderQWords(){$("qWords").innerHTML=wpHtml(false)}
+function renderQ(){qDone=false;renderQWords();const w=qItems[qI];$("qProg").textContent="سؤال "+fa(qI+1)+" از "+fa(qItems.length);$("qScore").textContent=fa(qS);$("qFb").textContent="";$("qNext").classList.add("hide");$("qNext").textContent="سؤال بعدی";$("qSpeak").classList.toggle("hide",qMode==="translate");
  if(qMode==="vocab"){$("qPrompt").textContent="معنی این واژه چیست؟";$("qWord").innerHTML=deHtml(w.word);$("qWord").dir="ltr"}
  if(qMode==="listen"){$("qPrompt").textContent="گوش کن و معنی را انتخاب کن";$("qWord").innerHTML='<span style="font-size:64px">🎧</span>';setTimeout(()=>speak(w.word),250)}
  if(qMode==="translate"){$("qPrompt").textContent="معادل آلمانی را انتخاب کن";$("qWord").textContent=w.meaning;$("qWord").dir="rtl"}
@@ -443,11 +475,11 @@ function renderQ(){qDone=false;const w=qItems[qI];$("qProg").textContent="سؤا
 $("qSpeak").onclick=()=>speak(qItems[qI]?.word);
 $("qOpts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||qDone)return;qDone=true;const w=qItems[qI],ok=b.dataset.a===w.word;
  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.a===w.word)x.classList.add("ok")});if(!ok)b.classList.add("no");
- if(ok){qS++;state.score++}state.results[w.word]=ok?"c":"w";activity();save();$("qScore").textContent=fa(qS);
+ if(ok){qS++;state.score++}setStat(w,ok);activity();save();renderQWords();$("qScore").textContent=fa(qS);
  $("qFb").innerHTML=ok?'<span style="color:#0d7a52">آفرین! پاسخ درست است.</span>':'<span style="color:#a3203e">پاسخ درست: '+esc(w.meaning)+" — "+'<bdi class="de">'+esc(lemma(w.word))+'</bdi></span>';
  if(qMode==="vocab")speak(w.word);$("qNext").classList.remove("hide");if(qI===qItems.length-1)$("qNext").textContent="پایان آزمون"});
 $("qNext").onclick=()=>{qI++;if(qI<qItems.length){renderQ();return}
- $("qPrompt").textContent="آزمون تمام شد!";$("qWord").dir="rtl";$("qWord").textContent=fa(qS)+" از "+fa(qItems.length);$("qOpts").innerHTML="";$("qSpeak").classList.add("hide");$("qFb").textContent="";$("qNext").textContent="آزمون جدید";$("qNext").onclick=()=>{$("qNext").onclick=nextQ;startQuiz(qMode,qPool)}};
+ $("qPrompt").textContent="آزمون تمام شد!";$("qWord").dir="rtl";$("qWord").textContent=fa(qS)+" از "+fa(qItems.length);$("qOpts").innerHTML="";$("qSpeak").classList.add("hide");$("qFb").textContent="";$("qNext").textContent="آزمون جدید";const miss=qItems.filter(x=>wStat(x)==="u");$("qFb").innerHTML=miss.length?'<button class="btn c-dk" id="qRetry" style="height:46px;font-size:15px">دوباره‌خوانی '+fa(miss.length)+' واژه‌ای که بلد نبودی</button>':'<span style="color:#0d7a52">همه را درست جواب دادی! 🌟</span>';const rt=$("qRetry");if(rt)rt.onclick=()=>{$("qNext").onclick=nextQ;deck={name:"بلد نیستم",key:"hard",words:miss};idx=0;shown=false;go("cards")};$("qNext").onclick=()=>{$("qNext").onclick=nextQ;startQuiz(qMode,qPool)}};
 const nextQ=$("qNext").onclick;
 
 /* ---------- grammar ---------- */
@@ -458,18 +490,18 @@ $("gPrev").onclick=()=>{if(gI>0){gI--;renderGrammar()}};$("gNext").onclick=()=>{
 
 /* ---------- vocab review ---------- */
 let vTab="all",vLimit=40;
-function vFilter(){const q=$("vSearch").value.trim().toLowerCase();let a=state.words;if(vTab==="hard")a=a.filter(w=>state.results[w.word]==="w");if(vTab==="fav")a=a.filter(isFav);if(q)a=a.filter(w=>(w.word+" "+w.meaning).toLowerCase().includes(q));return a}
-function vCounts(){$("vAll").textContent=fa(state.words.length);$("vHard").textContent=fa(state.words.filter(w=>state.results[w.word]==="w").length);$("vFav").textContent=fa(state.favs.length)}
+function vFilter(){const q=$("vSearch").value.trim().toLowerCase();let a=state.words;if(vTab==="hard")a=a.filter(w=>wStat(w)==="u");if(vTab==="fav")a=a.filter(isFav);if(q)a=a.filter(w=>(w.word+" "+w.meaning).toLowerCase().includes(q));return a}
+function vCounts(){$("vAll").textContent=fa(state.words.length);$("vHard").textContent=fa(unknownWords().length);$("vFav").textContent=fa(state.favs.length)}
 function renderVocab(){vCounts();document.querySelectorAll("#vTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===vTab));const a=vFilter();$("vList").innerHTML=a.slice(0,vLimit).map(rowHtml).join("")||'<div class="empty">'+(vTab==="fav"?"با زدن قلب، واژه‌ها را اینجا جمع کن.":vTab==="hard"?"واژه‌ای که در آزمون اشتباه زده باشی اینجا می‌آید.":"واژه‌ای پیدا نشد.")+'</div>';$("vMore").classList.toggle("hide",a.length<=vLimit)}
 $("vTabs").onclick=e=>{const b=e.target.closest("button");if(b){vTab=b.dataset.t;vLimit=40;renderVocab()}};
 $("vSearch").oninput=()=>{vLimit=40;renderVocab()};$("vMore").onclick=()=>{vLimit+=40;renderVocab()};
 
 /* ---------- progress ---------- */
-function renderProgress(){const n=state.words.length,l=state.learned.length,p=n?Math.round(l/n*100):0;$("pPct").textContent=p+"%";$("pRing").style.background="conic-gradient(#2f80ff 0%,#8b3dff "+p*0.6+"%,#d23bff "+p+"%,#ece6fb "+p+"%)";
+function renderProgress(){const c0=wCounts(),n=c0.n,l=c0.k,p=n?Math.round(l/n*100):0;$("pWordsBox").innerHTML=wpHtml();$("pPct").textContent=p+"%";$("pRing").style.background="conic-gradient(#2f80ff 0%,#8b3dff "+p*0.6+"%,#d23bff "+p+"%,#ece6fb "+p+"%)";
  $("pStreak").textContent=fa(streak());$("pLearned").textContent=fa(l);$("pLessons").textContent=fa(lessonsData().filter(x=>x.words.every(isLearned)).length);$("pWords").textContent=fa(n);$("pScore").textContent=fa(state.score);$("pReviews").textContent=fa(state.reviews);
  const D=["ی","د","س","چ","پ","ج","ش"],days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({k:today(d),l:D[d.getDay()]})}const mx=Math.max(1,...days.map(d=>state.days[d.k]||0));
  $("pBars").innerHTML=days.map(d=>'<div title="'+fa(state.days[d.k]||0)+' فعالیت"><i style="height:'+Math.max(4,(state.days[d.k]||0)/mx*100)+'%"></i><span>'+d.l+'</span></div>').join("");
- $("pLists").innerHTML=[["⏳ هنوز در آزمون نیامده",undefined],["✗ باید دوباره بخوانی","w"],["✓ درست جواب داده‌ای","c"]].map(([t,k])=>{const a=state.words.filter(w=>state.results[w.word]===k);return '<details class="card"><summary>'+t+": "+fa(a.length)+'</summary><div class="list" style="margin-top:10px">'+a.slice(0,200).map(w=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #f1ecfb"><span class="de">'+deHtml(w.word)+'</span><span class="small">'+esc(w.meaning)+'</span></div>').join("")+'</div></details>'}).join("")}
+ $("pLists").innerHTML=[["✗ بلد نیستم — باید دوباره بخوانی","u"],["⏳ هنوز نخوانده (مانده)",""],["✓ بلدم","k"]].map(([t,k])=>{const a=state.words.filter(w=>wStat(w)===k);return '<details class="card"><summary>'+t+": "+fa(a.length)+'</summary><div class="list" style="margin-top:10px">'+a.slice(0,200).map(w=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #f1ecfb"><span class="de">'+deHtml(w.word)+'</span><span class="small">'+esc(w.meaning)+'</span></div>').join("")+'</div></details>'}).join("")}
 
 /* ---------- settings ---------- */
 function renderSettings(){$("sName").value=state.name||"";$("sRate").value=String(state.rate);
