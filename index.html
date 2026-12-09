@@ -204,6 +204,25 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 .tnote{font-size:11.5px;color:var(--muted);text-align:center}
 .tkey{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}.tkey[hidden]{display:none}.tkey p{font-size:12.5px;color:var(--muted);line-height:1.8}.tkey input{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:14px}.trow{display:flex;gap:8px;align-items:center}.tkey small{font-size:12px}
 .tmic{width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:20px;box-shadow:var(--soft)}.tmic[hidden]{display:none}.tmic.on{background:var(--red);color:#fff;animation:tpulse 1s infinite}@keyframes tpulse{50%{transform:scale(1.1)}}
+/* ===== GLASS THEME: crumpled grid paper + frosted cards ===== */
+body{background-color:#e9e4f5;background-image:linear-gradient(rgba(95,75,170,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(95,75,170,.10) 1px,transparent 1px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.011 .016' numOctaves='4' seed='11'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='7'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:28px 28px,28px 28px,520px 520px;background-blend-mode:normal,normal,multiply;background-attachment:fixed}
+.phone{background:radial-gradient(60% 34% at 88% 6%,rgba(255,142,200,.45),transparent 70%),radial-gradient(55% 32% at 6% 30%,rgba(86,160,255,.42),transparent 72%),radial-gradient(60% 34% at 92% 62%,rgba(160,110,255,.38),transparent 72%),radial-gradient(55% 30% at 10% 92%,rgba(255,170,110,.32),transparent 72%),linear-gradient(180deg,rgba(252,250,255,.55),rgba(240,234,255,.55))}
+.card,.back,.chip,.btn-l,details.card,.tkey,.tb.a,.ttab,.tclr,.tmic,.tform textarea,.tkey input{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 28px rgba(80,55,170,.12),inset 0 1px 0 rgba(255,255,255,.85)}
+.card{border-radius:28px}
+.back{border-radius:50%}
+.chip.on,.ttab.on{background:var(--grad);color:#fff;border-color:transparent}
+.btn{border-radius:999px}
+.btn-g{background:linear-gradient(90deg,#3b8bff 0%,#8b4dff 55%,#e24bd0 100%);box-shadow:0 12px 28px rgba(139,77,255,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-d{background:rgba(29,26,58,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ico{border-radius:50%;box-shadow:inset 0 -6px 12px rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.4),0 8px 18px rgba(80,50,170,.22)}
+.tile .ico{border-radius:50%}
+.ava{border:3px solid rgba(255,255,255,.85)}
+.nav{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.8);border-radius:999px;box-shadow:0 12px 34px rgba(60,40,130,.2),inset 0 1px 0 rgba(255,255,255,.9)}
+.nav button{border-radius:999px}
+.lvl{border-radius:32px;border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 30px rgba(70,50,180,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.tb.u{background:linear-gradient(135deg,rgba(150,120,255,.28),rgba(90,160,255,.24));border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tb{border-radius:24px}.tsend{border-radius:999px}.ttab{border-radius:999px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.back,.chip,.btn-l,.tb.a,.ttab,.tkey,.tmic{background:rgba(255,255,255,.88)}.nav{background:rgba(255,255,255,.94)}}
 </style>
 </head>
 <body>
