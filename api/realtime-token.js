@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
           instructions,
           audio: {
             input: {
-              transcription: { model: "gpt-4o-mini-transcribe", language: "de" },
+              transcription: { model: "gpt-4o-mini-transcribe" },
               turn_detection: { type: "server_vad" }
             },
             output: { voice: "marin" }
