@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
         expires_after: { anchor: "created_at", seconds: 600 },
         session: {
           type: "realtime",
-          model: "gpt-realtime-2.1",
+          model: "gpt-realtime-2.1-mini",
           instructions,
           audio: {
             input: {
