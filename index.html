@@ -128,6 +128,8 @@ h1,h2,h3,p{margin:0}
 .wp .k b{color:#0d7a52}.wp .u b{color:#a3203e}.wp .r b{color:#6b3fd4}
 .wp .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .wp .acts .btn{height:44px;font-size:14px}
+.wline{font-size:12.5px;font-weight:700;color:#6b6290;margin-top:8px;line-height:1.9}
+.wline b{color:#1d1a3a}.wline .u{color:#a3203e;text-decoration:none;font-weight:800;background:#fdecef;border-radius:99px;padding:2px 9px;border:0;font:inherit;font-weight:800;cursor:pointer}
 .stack{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#eee8fb}
 .stack i{display:block;height:100%}
 .stack .k{background:#1fbf7a}.stack .u{background:#e5486b}
@@ -205,7 +207,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <!-- ========== HOME ========== -->
 <section class="screen" id="home">
 <div class="hdr"><div class="title-row"><img class="ava" src="/assets/avatar.png" alt=""><div><h1 class="h1" style="font-size:24px">سلام <span id="hName"></span></h1><p class="sub">آماده‌ای برای یادگیری؟</p></div></div><img class="logo-s" src="/assets/logo.png" alt="GMS TEACH"></div>
-<div class="card daily"><div class="ico g-gold" style="width:46px;height:46px"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px"><span><span id="hStreak">0</span> روز متوالی</span><span class="small"><span id="hPct">0</span>٪ پیشرفت · سطح <span id="hLevel" dir="ltr">A2</span></span></div><div class="bar"><i id="hBar"></i></div></div></div>
+<div class="card daily"><div class="ico g-gold" style="width:46px;height:46px"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg></div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px"><span><span id="hStreak">0</span> روز متوالی</span><span class="small"><span id="hPct">0</span>٪ پیشرفت · سطح <span id="hLevel" dir="ltr">A2</span></span></div><div class="bar"><i id="hBar"></i></div><div class="wline" id="hWords"></div></div></div>
 <div class="grid2">
 <button class="card tile" data-go="lessons"><span class="ico g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-3 9 3-9 3z"/><path d="M3 11l9 3 9-3M3 16l9 3 9-3"/></svg></span>درس‌ها</button>
 <button class="card tile" data-go="cards"><span class="ico g-gold"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M5 6v13a2 2 0 0 0 2 2h10"/></svg></span>فلش‌کارت</button>
@@ -214,7 +216,6 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <button class="card tile" data-go="vocab"><span class="ico g-gold"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></span>مرور لغات</button>
 <button class="card tile" data-go="progress"><span class="ico g-green"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span>پیشرفت</button>
 </div>
-<div class="card wp" id="hWords"></div>
 <div class="card" style="padding:16px 18px;display:flex;align-items:center;gap:14px" id="wotd"></div>
 </section>
 
@@ -273,7 +274,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <section class="screen" id="quiz">
 <div class="hdr"><img class="logo-s" src="/assets/logo.png" alt="GMS TEACH"><h1 style="font-size:20px;font-weight:900" id="qTitle">آزمون</h1><button class="back" data-back aria-label="بازگشت"></button></div>
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="pill" id="qProg"></span><span class="pill" style="background:#e5f9f0;color:#0d7a52">امتیاز: <b id="qScore">0</b></span></div>
-<div class="card wp" id="qWords" style="padding:12px 14px"></div>
+<div class="wline" id="qWords" style="text-align:center"></div>
 <div class="card q"><div id="qPrompt" class="sub"></div><div class="word" id="qWord"></div><button class="btn btn-g" style="width:auto;padding:0 22px;height:46px;font-size:15px" id="qSpeak">پخش صدا</button></div>
 <div class="opts" id="qOpts"></div>
 <p class="fb" id="qFb" aria-live="polite"></p>
@@ -389,6 +390,7 @@ function wpHtml(full=true){const c=wCounts(),pk=c.n?c.k/c.n*100:0,pu=c.n?c.u/c.n
  +'<div class="stack" style="margin-top:10px"><i class="k" style="width:'+pk+'%"></i><i class="u" style="width:'+pu+'%"></i></div>'
  +(full?'<div class="nums"><div class="k"><b>'+fa(c.k)+'</b><small>بلدم ✓</small></div><div class="u"><b>'+fa(c.u)+'</b><small>بلد نیستم ✗</small></div><div class="r"><b>'+fa(c.r)+'</b><small>مانده ⏳</small></div></div>'
  +'<div class="acts"><button class="btn btn-g" data-study="new">ادامه واژه‌های جدید</button><button class="btn c-dk" data-study="dont">دوباره‌خوانی ✗ ('+fa(c.u)+')</button></div>':'<p class="small" style="margin-top:8px">✓ بلدم: '+fa(c.k)+' · ✗ بلد نیستم: '+fa(c.u)+'</p>')}
+function wLine(){const c=wCounts();return 'خوانده <b>'+fa(c.read)+'</b> از '+fa(c.n)+' · مانده <b>'+fa(c.r)+'</b> · '+(c.u?'<button class="u" data-study="dont">✗ بلد نیستم '+fa(c.u)+' ← مرور</button>':'✗ بلد نیستم ۰')}
 function study(kind){const ws=kind==="dont"?unknownWords():newWords();if(!ws.length){toast(kind==="dont"?"واژه‌ای نمانده که بلد نباشی؛ عالیه!":"همه واژه‌ها را خوانده‌ای! 🌟");return}deck={name:kind==="dont"?"بلد نیستم":"جدید",key:kind==="dont"?"hard":"new",words:ws};idx=0;shown=false;go("cards")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-study]");if(b)study(b.dataset.study)});
 
@@ -411,7 +413,7 @@ function renderLevels(){document.querySelectorAll(".lvl").forEach(b=>b.classList
 document.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>{state.level=b.dataset.level;save();hist=[];if(state.level==="A2+"){deck={name:"همه",words:state.words};idx=0;go("cards",false)}else go("home",false)});
 
 /* ---------- home ---------- */
-function renderHome(){const c0=wCounts(),n=c0.n,p=n?Math.round(c0.k/n*100):0;$("hWords").innerHTML=wpHtml();$("hName").textContent=state.name||"";$("hStreak").textContent=fa(streak());$("hPct").textContent=fa(p);$("hBar").style.width=p+"%";$("hLevel").textContent=state.level;
+function renderHome(){const c0=wCounts(),n=c0.n,p=n?Math.round(c0.k/n*100):0;$("hWords").innerHTML=wLine();$("hName").textContent=state.name||"";$("hStreak").textContent=fa(streak());$("hPct").textContent=fa(p);$("hBar").style.width=p+"%";$("hLevel").textContent=state.level;
  const pool=newWords().length?newWords():unknownWords();const w=(pool.length?pool:state.words)[Math.floor(Date.now()/864e5)%Math.max((pool.length?pool:state.words).length,1)];
  $("wotd").innerHTML=w?'<div class="lesson-emoji">'+esc(w.emoji||"💡")+'</div><div style="flex:1;min-width:0"><p class="small">واژه امروز</p><p class="de" style="font-size:20px;text-align:right">'+deHtml(w.word)+'</p><p style="font-weight:700">'+esc(w.meaning)+'</p></div><button class="ib" aria-label="تلفظ" id="wSpk"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/></svg></button>':"";
  const s=$("wSpk");if(s)s.onclick=()=>speak(w.word)}
@@ -465,7 +467,7 @@ let tx=null;$("fc").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{
 let qItems=[],qI=0,qS=0,qMode="vocab",qDone=false,qPool=[];
 function startQuiz(mode,pool){if(pool.length<4){toast("برای آزمون دست‌کم ۴ واژه لازم است");return}qMode=mode;qPool=pool;const r=w=>({u:0,"":1,k:2})[wStat(w)];qItems=[...pool].sort(()=>Math.random()-.5).sort((a,b)=>r(a)-r(b)).slice(0,20);qI=0;qS=0;
  $("qTitle").textContent={vocab:"تمرین واژگان",listen:"شنیداری",translate:"ترجمه"}[mode];go("quiz");renderQ()}
-function renderQWords(){$("qWords").innerHTML=wpHtml(false)}
+function renderQWords(){$("qWords").innerHTML=wLine()}
 function renderQ(){qDone=false;renderQWords();const w=qItems[qI];$("qProg").textContent="سؤال "+fa(qI+1)+" از "+fa(qItems.length);$("qScore").textContent=fa(qS);$("qFb").textContent="";$("qNext").classList.add("hide");$("qNext").textContent="سؤال بعدی";$("qSpeak").classList.toggle("hide",qMode==="translate");
  if(qMode==="vocab"){$("qPrompt").textContent="معنی این واژه چیست؟";$("qWord").innerHTML=deHtml(w.word);$("qWord").dir="ltr"}
  if(qMode==="listen"){$("qPrompt").textContent="گوش کن و معنی را انتخاب کن";$("qWord").innerHTML='<span style="font-size:64px">🎧</span>';setTimeout(()=>speak(w.word),250)}
