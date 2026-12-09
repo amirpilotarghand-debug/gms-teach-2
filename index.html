@@ -74,7 +74,7 @@ button.ghost{background:#fff;color:#314778;border:1px solid #e1d8f1}
 <section id="review" class="page hide"><div class="panel"><h2>مرور هوشمند</h2><p class="muted">لغات علامت‌گذاری‌شده یا یادنگرفته را دوباره تمرین کن.</p><div id="reviewList" class="list"></div><button style="margin-top:14px" onclick="startReview()">شروع مرور با فلش‌کارت</button></div></section>
 <section id="import" class="page hide"><div class="panel"><h2>واردکردن لغات از فایل</h2><p class="muted">فایل CSV یا TXT با هر خط به شکل «واژه آلمانی; معنی فارسی; ایموجی» انتخاب کن. برای PDF هم می‌توانی متن استخراج‌شده را در کادر وارد کنی.</p><input id="fileInput" class="field" type="file" accept=".txt,.csv,.pdf"><textarea id="importText" class="field" rows="7" placeholder="der Apfel;سیب;🍎"></textarea><button onclick="importWords()">افزودن لغات</button><p id="importStatus" class="muted" aria-live="polite"></p></div></section>
 <section id="progress" class="page hide"><div class="panel"><h2>گزارش پیشرفت</h2><div id="progressDetails"></div><button class="secondary" onclick="exportData()">خروجی گرفتن از اطلاعات</button> <button class="ghost" onclick="resetProgress()">پاک‌کردن پیشرفت</button></div></section>
-<section id="teacher" class="page hide"><div class="panel"><div class="between"><div><h2>🤖 گفت‌وگو با معلم هوشمند</h2><p class="muted">تمرین آلمانی، تصحیح جمله و توضیح فارسی</p></div><span class="tag">GMS TEACH AI</span></div><div id="teacherMessages" class="list" aria-live="polite" style="min-height:180px;max-height:55vh;overflow:auto;padding:10px;background:#faf8ff;border:1px solid var(--line);border-radius:18px"><div class="tile">سلام! من معلم آلمانی تو هستم. می‌خواهی امروز چه چیزی تمرین کنیم؟</div></div><label for="teacherInput">پیامت را بنویس یا با میکروفون صحبت کن</label><textarea id="teacherInput" class="field" rows="3" maxlength="4000" placeholder="مثلاً: تفاوت weil و dass را توضیح بده..."></textarea><div class="between" style="gap:8px;flex-wrap:wrap"><select id="teacherSpeechLang" class="field" aria-label="زبان تشخیص صدا" style="max-width:150px"><option value="de-DE">Deutsch</option><option value="fa-IR">فارسی</option><option value="en-US">English</option></select><button id="teacherMic" class="secondary" type="button">🎙️ شروع ضبط</button><button id="teacherSend" type="button">ارسال پیام ←</button></div><small id="teacherStatus" class="muted">برای صحبت، زبان را انتخاب و میکروفون را بزن.</small></div></section>
+<section id="teacher" class="page hide"><div class="panel"><div class="between"><div><h2>🤖 گفت‌وگو با معلم هوشمند</h2><p class="muted">تمرین آلمانی، تصحیح جمله و توضیح فارسی</p></div><span class="tag">GMS TEACH AI</span></div><div id="teacherMessages" class="list" aria-live="polite" style="min-height:180px;max-height:55vh;overflow:auto;padding:10px;background:#faf8ff;border:1px solid var(--line);border-radius:18px"><div class="tile">سلام! من معلم آلمانی تو هستم. می‌خواهی امروز چه چیزی تمرین کنیم؟</div></div><label for="teacherInput">پیامت را بنویس یا با میکروفون صحبت کن</label><textarea id="teacherInput" class="field" rows="3" maxlength="4000" placeholder="مثلاً: تفاوت weil و dass را توضیح بده..."></textarea><div class="tile" style="margin:14px 0"><h3>🎧 مکالمه صوتی زنده</h3><p class="muted">بدون تایپ و بدون ارسال جداگانه؛ صحبت کن و پاسخ معلم را بشنو.</p><div class="row"><button id="liveStart" type="button">▶ شروع مکالمه زنده</button><button id="liveStop" type="button" class="ghost" disabled>■ پایان مکالمه</button></div><small id="liveStatus" class="muted" aria-live="polite">برای شروع، اجازه استفاده از میکروفون را بده.</small><audio id="liveAudio" autoplay playsinline></audio></div><div class="between" style="gap:8px;flex-wrap:wrap"><select id="teacherSpeechLang" class="field" aria-label="زبان تشخیص صدا" style="max-width:150px"><option value="de-DE">Deutsch</option><option value="fa-IR">فارسی</option><option value="en-US">English</option></select><button id="teacherMic" class="secondary" type="button">🎙️ شروع ضبط</button><button id="teacherSend" type="button">ارسال پیام ←</button></div><small id="teacherStatus" class="muted">برای صحبت، زبان را انتخاب و میکروفون را بزن.</small></div></section>
 </main></div><footer>GMS TEACH 2 · داده‌های این نسخه روی همین دستگاه ذخیره می‌شود.</footer>
 </div>
 <script>
@@ -88,6 +88,48 @@ function save(){localStorage.setItem(STORE,JSON.stringify(state));renderStats()}
 function currentWord(){return state.words[idx%Math.max(state.words.length,1)]}
 function go(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hide"));document.getElementById(page).classList.remove("hide");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));if(page==="words")renderWords();if(page==="telc")renderTelc();if(page==="cards")renderCard();if(page==="review")renderReview();if(page==="progress")renderProgress();if(page==="quiz"&&!quizItems.length)startQuiz();window.scrollTo({top:0,behavior:"smooth"})}
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
+
+const liveStart=document.getElementById("liveStart");
+const liveStop=document.getElementById("liveStop");
+const liveStatus=document.getElementById("liveStatus");
+const liveAudio=document.getElementById("liveAudio");
+let livePc=null,liveStream=null,liveChannel=null;
+function closeLiveSession(){
+ if(liveChannel){try{liveChannel.close()}catch(e){}liveChannel=null}
+ if(livePc){try{livePc.close()}catch(e){}livePc=null}
+ if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null}
+ liveAudio.srcObject=null;liveStop.disabled=true;liveStart.disabled=false;
+}
+liveStop.addEventListener("click",()=>{closeLiveSession();liveStatus.textContent="مکالمه پایان یافت."});
+liveStart.addEventListener("click",async()=>{
+ if(livePc)return;
+ liveStart.disabled=true;liveStatus.textContent="در حال اتصال به معلم صوتی...";
+ try{
+  liveStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  const tokenResponse=await fetch("/api/realtime-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:document.getElementById("level").value})});
+  const tokenData=await tokenResponse.json();
+  if(!tokenResponse.ok||!tokenData.token)throw new Error(tokenData.error||"ساخت توکن صوتی ناموفق بود");
+  livePc=new RTCPeerConnection();
+  livePc.ontrack=e=>{liveAudio.srcObject=e.streams[0];liveAudio.play().catch(()=>{liveStatus.textContent="برای شنیدن صدای معلم، پخش صدا را در مرورگر فعال کن."})};
+  liveStream.getTracks().forEach(track=>livePc.addTrack(track,liveStream));
+  liveChannel=livePc.createDataChannel("oai-events");
+  liveChannel.onmessage=e=>{
+   try{const event=JSON.parse(e.data);
+    if(event.type==="input_audio_transcription.completed"&&event.transcript)addTeacherMessage(event.transcript,"user");
+    if(event.type==="response.output_audio_transcript.done"&&event.transcript)addTeacherMessage(event.transcript,"teacher");
+    if(event.type==="error")liveStatus.textContent="خطای مکالمه: "+(event.error?.message||"خطای ناشناخته");
+   }catch(err){}
+  };
+  const offer=await livePc.createOffer();
+  await livePc.setLocalDescription(offer);
+  const sdpResponse=await fetch("https://api.openai.com/v1/realtime/calls?model=gpt-realtime-2.1",{method:"POST",headers:{"Authorization":"Bearer "+tokenData.token,"Content-Type":"application/sdp"},body:offer.sdp});
+  if(!sdpResponse.ok)throw new Error("اتصال صوتی رد شد: "+(await sdpResponse.text()).slice(0,300));
+  await livePc.setRemoteDescription({type:"answer",sdp:await sdpResponse.text()});
+  liveStop.disabled=false;liveStatus.textContent="متصل شدی؛ آزادانه صحبت کن. معلم پاسخ را با صدا می‌دهد.";
+  livePc.onconnectionstatechange=()=>{if(livePc&&["failed","disconnected","closed"].includes(livePc.connectionState)){liveStatus.textContent="اتصال قطع شد. می‌توانی دوباره شروع کنی.";closeLiveSession()}};
+ }catch(err){closeLiveSession();liveStatus.textContent="اتصال برقرار نشد: "+err.message;console.error("GMS realtime error",err)}
+});
+
 const teacherMessages=document.getElementById("teacherMessages");
 const teacherInput=document.getElementById("teacherInput");
 const teacherSend=document.getElementById("teacherSend");
