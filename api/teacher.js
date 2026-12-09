@@ -44,7 +44,13 @@ export default async function handler(req, res) {
     } catch { return res.status(403).json({ error: 'forbidden_origin' }); }
   }
 
-  const key = process.env.OPENAI_API_KEY;
+  // Server key (Vercel env) wins; otherwise accept the user's own key from this
+  // request only. It is forwarded to OpenAI and never stored or logged.
+  let key = process.env.OPENAI_API_KEY;
+  if (!key) {
+    const uk = String(req.headers['x-user-key'] || '').trim();
+    if (/^sk-[A-Za-z0-9_\-]{20,200}$/.test(uk)) key = uk;
+  }
   if (!key) return res.status(503).json({ error: 'no_key' });
 
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'anon';

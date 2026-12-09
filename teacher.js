@@ -6,19 +6,22 @@
     chat: { t: "گفت‌وگوی آزاد", ph: "Schreib etwas auf Deutsch…", hello: "Hallo! Wie geht es dir heute? 😊\n📝 به آلمانی جواب بده؛ اشتباهاتت را آرام اصلاح می‌کنم." }
   };
   var ERR = {
-    no_key: "کلید ChatGPT هنوز در ورسل تنظیم نشده است (OPENAI_API_KEY).",
-    bad_key: "کلید ChatGPT معتبر نیست؛ آن را در تنظیمات ورسل بررسی کن.",
+    no_key: "هنوز کلید ChatGPT وارد نشده؛ دکمهٔ 🔑 بالا را بزن و کلیدت را بگذار.",
+    bad_key: "کلید ChatGPT معتبر نیست؛ با دکمهٔ 🔑 دوباره واردش کن.",
     quota: "اعتبار یا سهمیهٔ حساب OpenAI تمام شده است.",
     rate_limited: "درخواست‌ها زیاد بود؛ یک دقیقه صبر کن.",
     timeout: "پاسخ دیر آمد؛ دوباره امتحان کن.",
     forbidden_origin: "این آدرس اجازهٔ استفاده ندارد."
   };
-  var KEY = "gms-teacher.v1", mode = "grammar", busy = false, built = false, S;
+  var KEYSTORE = "gms-teacher.key", KEY = "gms-teacher.v1", mode = "grammar", busy = false, built = false, S;
   function load() { try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; } S.h = S.h || {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split("\n").map(function (l) { return '<div dir="auto">' + (l || "&nbsp;") + "</div>"; }).join(""); }
   function level() { try { return (window.GMS_HOST && window.GMS_HOST.level()) || "A2"; } catch (e) { return "A2"; } }
+  function getKey() { try { return localStorage.getItem(KEYSTORE) || ""; } catch (e) { return ""; } }
+  function setKey(k) { try { k ? localStorage.setItem(KEYSTORE, k) : localStorage.removeItem(KEYSTORE); } catch (e) {} }
+  function hdrs() { var h = { "Content-Type": "application/json" }, k = getKey(); if (k) h["x-user-key"] = k; return h; }
   function hist() { return (S.h[mode] = S.h[mode] || []); }
   function speak(t) {
     try { var u = new SpeechSynthesisUtterance(t.replace(/📝[\s\S]*$/, "")); u.lang = "de-DE"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
@@ -44,12 +47,23 @@
   function build() {
     var root = document.getElementById("teacherRoot");
     root.innerHTML =
-      '<div class="tbar"><b>👩‍🏫 معلم هوشمند</b><button type="button" class="tclr" id="tClr">پاک‌کردن گفت‌وگو</button></div>' +
+      '<div class="tbar"><b>👩‍🏫 معلم هوشمند</b><span><button type="button" class="tclr" id="tKeyBtn">🔑 کلید</button> <button type="button" class="tclr" id="tClr">پاک‌کردن</button></span></div>' +
+      '<div class="tkey" id="tKey" hidden><p>کلید OpenAI خودت را اینجا بگذار. فقط روی همین دستگاه ذخیره می‌شود و برای هر پیام مستقیم به OpenAI می‌رسد. کلید را برای کسی نفرست.</p><input id="tKeyIn" type="password" dir="ltr" autocomplete="off" placeholder="sk-..."><div class="trow"><button type="button" class="tsend" id="tKeySave">ذخیره</button><button type="button" class="tclr" id="tKeyDel">حذف کلید</button></div><small id="tKeyMsg"></small></div>' +
       '<div class="ttabs">' + Object.keys(MODES).map(function (k) { return '<button type="button" class="ttab" data-m="' + k + '">' + MODES[k].t + "</button>"; }).join("") + "</div>" +
       '<div class="tlog" id="tLog" aria-live="polite"></div>' +
       '<form class="tform" id="tForm"><textarea id="tIn" rows="2" maxlength="1000" dir="auto"></textarea><button class="tsend" id="tSend" type="submit">ارسال</button></form>' +
       '<p class="tnote">پاسخ‌ها را هوش مصنوعی می‌سازد و ممکن است اشتباه داشته باشد؛ برای آزمون به منبع رسمی هم نگاه کن.</p>';
     root.querySelectorAll(".ttab").forEach(function (b) { b.onclick = function () { if (busy) return; mode = b.dataset.m; S.mode = mode; save(); render(); }; });
+    var kb = document.getElementById("tKey"), ki = document.getElementById("tKeyIn"), km = document.getElementById("tKeyMsg");
+    function keyUI() { km.textContent = getKey() ? "✅ کلید ذخیره شده است." : "کلیدی ذخیره نشده."; }
+    window.__tOpenKey = function () { kb.hidden = false; keyUI(); };
+    document.getElementById("tKeyBtn").onclick = function () { kb.hidden = !kb.hidden; keyUI(); };
+    document.getElementById("tKeySave").onclick = function () {
+      var v = ki.value.trim();
+      if (!/^sk-[A-Za-z0-9_\-]{20,200}$/.test(v)) { km.textContent = "⚠️ شکل کلید درست نیست؛ باید با sk- شروع شود."; return; }
+      setKey(v); ki.value = ""; keyUI(); kb.hidden = true;
+    };
+    document.getElementById("tKeyDel").onclick = function () { setKey(""); ki.value = ""; keyUI(); };
     document.getElementById("tClr").onclick = function () { if (busy) return; S.h[mode] = []; save(); render(); };
     document.getElementById("tForm").onsubmit = function (e) { e.preventDefault(); send(); };
     document.getElementById("tIn").onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
@@ -64,7 +78,7 @@
     var wait = bubble("assistant", "… در حال نوشتن"); wait.classList.add("wait"); log.appendChild(wait); log.scrollTop = log.scrollHeight;
     document.getElementById("tSend").disabled = true;
     var m = mode;
-    fetch("/api/teacher", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: m, level: level(), messages: h.slice(-12) }) })
+    fetch("/api/teacher", { method: "POST", headers: hdrs(), body: JSON.stringify({ mode: m, level: level(), messages: h.slice(-12) }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok || !x.j.reply) throw new Error((x.j && x.j.error) || "upstream");
@@ -74,12 +88,12 @@
         var msg = ERR[e.message] || "ارتباط با معلم برقرار نشد؛ اینترنت را بررسی کن و دوباره بفرست.";
         var a = S.h[m]; if (a && a.length && a[a.length - 1].role === "user") { a.pop(); save(); }
         if (m === mode) { var inp2 = document.getElementById("tIn"); inp2.value = text; }
-        window.__tErr = msg;
+        window.__tErr = msg; window.__tNeedKey = (e.message === "no_key" || e.message === "bad_key");
       })
       .then(function () {
         busy = false; document.getElementById("tSend").disabled = false;
         if (mode === m) render();
-        if (window.__tErr) { var l = document.getElementById("tLog"), d = bubble("assistant", "⚠️ " + window.__tErr); d.classList.add("err"); l.appendChild(d); l.scrollTop = l.scrollHeight; window.__tErr = null; }
+        if (window.__tErr) { var l = document.getElementById("tLog"), d = bubble("assistant", "⚠️ " + window.__tErr); d.classList.add("err"); l.appendChild(d); l.scrollTop = l.scrollHeight; window.__tErr = null; if (window.__tNeedKey && window.__tOpenKey) { window.__tOpenKey(); } }
       });
   }
   window.GMS_TEACHER = {
