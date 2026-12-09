@@ -122,7 +122,8 @@ liveStart.addEventListener("click",async()=>{
   };
   const offer=await livePc.createOffer();
   await livePc.setLocalDescription(offer);
-  const sdpResponse=await fetch("https://api.openai.com/v1/realtime/calls?model=gpt-realtime-2.1",{method:"POST",headers:{"Authorization":"Bearer "+tokenData.token,"Content-Type":"application/sdp"},body:offer.sdp});
+  if(livePc.iceGatheringState!=="complete")await new Promise(resolve=>{const done=()=>{if(livePc&&livePc.iceGatheringState==="complete"){livePc.removeEventListener("icegatheringstatechange",done);resolve()}};livePc.addEventListener("icegatheringstatechange",done);setTimeout(resolve,4000)});
+  const sdpResponse=await fetch("https://api.openai.com/v1/realtime/calls?model=gpt-realtime-2.1",{method:"POST",headers:{"Authorization":"Bearer "+tokenData.token,"Content-Type":"application/sdp"},body:livePc.localDescription.sdp});
   if(!sdpResponse.ok)throw new Error("اتصال صوتی رد شد: "+(await sdpResponse.text()).slice(0,300));
   await livePc.setRemoteDescription({type:"answer",sdp:await sdpResponse.text()});
   liveStop.disabled=false;liveStatus.textContent="متصل شدی؛ آزادانه صحبت کن. معلم پاسخ را با صدا می‌دهد.";
