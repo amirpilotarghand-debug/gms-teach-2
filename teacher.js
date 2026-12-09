@@ -1,0 +1,88 @@
+/* GMS TEACH — AI teacher UI. Talks only to /api/teacher (key stays on the server). */
+(function () {
+  var MODES = {
+    grammar: { t: "توضیح گرامر", ph: "مثلاً: تفاوت Akkusativ و Dativ چیست؟", hello: "هر سؤالی دربارهٔ گرامر آلمانی داری بپرس؛ ساده و با مثال توضیح می‌دهم." },
+    correct: { t: "تصحیح جمله", ph: "یک یا چند جملهٔ آلمانی بنویس…", hello: "جمله‌هایت را به آلمانی بنویس تا خطاها را پیدا و دلیلشان را توضیح بدهم." },
+    chat: { t: "گفت‌وگوی آزاد", ph: "Schreib etwas auf Deutsch…", hello: "Hallo! Wie geht es dir heute? 😊\n📝 به آلمانی جواب بده؛ اشتباهاتت را آرام اصلاح می‌کنم." }
+  };
+  var ERR = {
+    no_key: "کلید ChatGPT هنوز در ورسل تنظیم نشده است (OPENAI_API_KEY).",
+    bad_key: "کلید ChatGPT معتبر نیست؛ آن را در تنظیمات ورسل بررسی کن.",
+    quota: "اعتبار یا سهمیهٔ حساب OpenAI تمام شده است.",
+    rate_limited: "درخواست‌ها زیاد بود؛ یک دقیقه صبر کن.",
+    timeout: "پاسخ دیر آمد؛ دوباره امتحان کن.",
+    forbidden_origin: "این آدرس اجازهٔ استفاده ندارد."
+  };
+  var KEY = "gms-teacher.v1", mode = "grammar", busy = false, built = false, S;
+  function load() { try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { S = {}; } S.h = S.h || {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fmt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split("\n").map(function (l) { return '<div dir="auto">' + (l || "&nbsp;") + "</div>"; }).join(""); }
+  function level() { try { return (window.GMS_HOST && window.GMS_HOST.level()) || "A2"; } catch (e) { return "A2"; } }
+  function hist() { return (S.h[mode] = S.h[mode] || []); }
+  function speak(t) {
+    try { var u = new SpeechSynthesisUtterance(t.replace(/📝[\s\S]*$/, "")); u.lang = "de-DE"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  }
+  function bubble(role, text) {
+    var d = document.createElement("div");
+    d.className = "tb " + (role === "user" ? "u" : "a");
+    d.innerHTML = fmt(text);
+    if (role !== "user" && mode === "chat" && text.indexOf("⚠️") !== 0) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "tspk"; b.textContent = "🔊"; b.setAttribute("aria-label", "پخش");
+      b.onclick = function () { speak(text); }; d.appendChild(b);
+    }
+    return d;
+  }
+  function render() {
+    var log = document.getElementById("tLog"); log.innerHTML = "";
+    log.appendChild(bubble("assistant", MODES[mode].hello));
+    hist().forEach(function (m) { log.appendChild(bubble(m.role, m.content)); });
+    document.getElementById("tIn").placeholder = MODES[mode].ph;
+    document.querySelectorAll("#teacherRoot .ttab").forEach(function (b) { b.classList.toggle("on", b.dataset.m === mode); });
+    log.scrollTop = log.scrollHeight;
+  }
+  function build() {
+    var root = document.getElementById("teacherRoot");
+    root.innerHTML =
+      '<div class="tbar"><b>👩‍🏫 معلم هوشمند</b><button type="button" class="tclr" id="tClr">پاک‌کردن گفت‌وگو</button></div>' +
+      '<div class="ttabs">' + Object.keys(MODES).map(function (k) { return '<button type="button" class="ttab" data-m="' + k + '">' + MODES[k].t + "</button>"; }).join("") + "</div>" +
+      '<div class="tlog" id="tLog" aria-live="polite"></div>' +
+      '<form class="tform" id="tForm"><textarea id="tIn" rows="2" maxlength="1000" dir="auto"></textarea><button class="tsend" id="tSend" type="submit">ارسال</button></form>' +
+      '<p class="tnote">پاسخ‌ها را هوش مصنوعی می‌سازد و ممکن است اشتباه داشته باشد؛ برای آزمون به منبع رسمی هم نگاه کن.</p>';
+    root.querySelectorAll(".ttab").forEach(function (b) { b.onclick = function () { if (busy) return; mode = b.dataset.m; S.mode = mode; save(); render(); }; });
+    document.getElementById("tClr").onclick = function () { if (busy) return; S.h[mode] = []; save(); render(); };
+    document.getElementById("tForm").onsubmit = function (e) { e.preventDefault(); send(); };
+    document.getElementById("tIn").onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
+    built = true;
+  }
+  function send() {
+    var inp = document.getElementById("tIn"), text = inp.value.trim();
+    if (!text || busy) return;
+    busy = true; inp.value = "";
+    var h = hist(); h.push({ role: "user", content: text }); if (h.length > 24) h.splice(0, h.length - 24); save();
+    var log = document.getElementById("tLog"); log.appendChild(bubble("user", text));
+    var wait = bubble("assistant", "… در حال نوشتن"); wait.classList.add("wait"); log.appendChild(wait); log.scrollTop = log.scrollHeight;
+    document.getElementById("tSend").disabled = true;
+    var m = mode;
+    fetch("/api/teacher", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: m, level: level(), messages: h.slice(-12) }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.j.reply) throw new Error((x.j && x.j.error) || "upstream");
+        (S.h[m] = S.h[m] || []).push({ role: "assistant", content: x.j.reply }); save();
+      })
+      .catch(function (e) {
+        var msg = ERR[e.message] || "ارتباط با معلم برقرار نشد؛ اینترنت را بررسی کن و دوباره بفرست.";
+        var a = S.h[m]; if (a && a.length && a[a.length - 1].role === "user") { a.pop(); save(); }
+        if (m === mode) { var inp2 = document.getElementById("tIn"); inp2.value = text; }
+        window.__tErr = msg;
+      })
+      .then(function () {
+        busy = false; document.getElementById("tSend").disabled = false;
+        if (mode === m) render();
+        if (window.__tErr) { var l = document.getElementById("tLog"), d = bubble("assistant", "⚠️ " + window.__tErr); d.classList.add("err"); l.appendChild(d); l.scrollTop = l.scrollHeight; window.__tErr = null; }
+      });
+  }
+  window.GMS_TEACHER = {
+    mount: function () { load(); if (S.mode && MODES[S.mode]) mode = S.mode; if (!built) build(); render(); }
+  };
+})();
