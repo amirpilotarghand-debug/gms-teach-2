@@ -134,6 +134,24 @@ h1,h2,h3,p{margin:0}
 .stack i{display:block;height:100%}
 .stack .k{background:#1fbf7a}.stack .u{background:#e5486b}
 .c-dk{background:#fff;color:#a3203e;box-shadow:var(--soft)}
+.mx{padding:16px 18px}
+.mx h3{font-size:16px;font-weight:900;margin-bottom:8px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr;margin:6px 0 10px}
+.clock div{background:#f7f3ff;border-radius:14px;padding:8px 2px;text-align:center}
+.clock b{display:block;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;color:#1d1a3a}
+.clock small{font-size:11px;color:#6b6290;font-weight:700}
+.minput{height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 12px;width:100%;font:inherit;font-weight:700}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mrow .chip.on{background:var(--grad);color:#fff}
+.plan{background:#f7f3ff;border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700;line-height:2}
+.plan b{color:#6b3fd4}.warn{color:#a3203e}
+.big{font-size:44px;font-weight:900;text-align:center;direction:ltr;font-variant-numeric:tabular-nums;line-height:1}
+.mstat{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#6b6290;margin-top:8px}
+.tick{height:8px;border-radius:99px;background:#eee8fb;overflow:hidden;margin-top:10px}
+.tick i{display:block;height:100%;background:linear-gradient(90deg,#1fbf7a,#f2b93b,#e5486b);width:100%;transition:width .2s linear}
+.phase{display:inline-block;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:800;background:#f1eaff;color:#6b3fd4}
+.phase.h{background:#e6f1ff;color:#1f5fd1}.phase.r{background:#fdecef;color:#a3203e}
+.pace.ok{color:#0d7a52}.pace.bad{color:#a3203e}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#f1eaff;color:#6b3fd4;font-weight:700;font-size:13px}
 /* grammar */
 .gcard{padding:22px 20px;display:flex;flex-direction:column;gap:14px;line-height:1.9;font-size:16px}
@@ -262,6 +280,7 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <div class="title-row"><img class="ava" src="/assets/avatar.png" alt=""><h1 class="h1">تمرین‌ها</h1></div>
 <div class="list">
 <button class="card row" data-quiz="vocab"><span class="ico g-pink"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></span><span class="t"><b>تمرین واژگان</b><small>معنی فارسی واژه را پیدا کن</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button class="card row" data-go="marathon"><span class="ico g-violet"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="t"><b>⏱ ماراتون واژه و Hören</b><small>برنامه‌ریز ثانیه‌ای تا روز امتحان</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="card row" id="exDont"><span class="ico g-gold"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></span><span class="t"><b>دوباره‌خوانی واژه‌هایی که بلد نیستم</b><small id="exDontSub">آزمون فقط از اشتباه‌ها</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="card row" data-go="grammar"><span class="ico g-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></span><span class="t"><b>تمرین گرامر</b><small>نکته‌های کوتاه همراه مثال</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="card row" data-quiz="listen"><span class="ico g-ink"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2" fill="#fff"/><rect x="16" y="14" width="5" height="7" rx="2" fill="#fff"/></svg></span><span class="t"><b>شنیداری</b><small>بشنو و معنی را انتخاب کن</small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -310,6 +329,36 @@ details.card{padding:14px 16px}details summary{font-weight:800;cursor:pointer}
 <div class="stats"><div class="card stat"><b id="pWords">0</b><small>کل واژه‌ها</small></div><div class="card stat"><b id="pScore">0</b><small>امتیاز آزمون</small></div><div class="card stat"><b id="pReviews">0</b><small>مرورها</small></div></div>
 <div class="card wp" id="pWordsBox"></div>
 <div id="pLists" class="list"></div>
+</section>
+
+<!-- ========== MARATHON ========== -->
+<section class="screen" id="marathon">
+<div class="hdr"><img class="logo-s" src="/assets/logo.png" alt="GMS TEACH"><h1 style="font-size:22px;font-weight:900">⏱ ماراتون یادگیری</h1><button class="back" data-back aria-label="بازگشت"></button></div>
+<div id="mSetup">
+<div class="card mx"><h3>⏳ تا امتحان</h3>
+<div class="clock"><div><b id="eD">--</b><small>روز</small></div><div><b id="eH">--</b><small>ساعت</small></div><div><b id="eM">--</b><small>دقیقه</small></div><div><b id="eS">--</b><small>ثانیه</small></div></div>
+<label class="small" for="mExam">زمان امتحان</label><input class="minput" id="mExam" type="datetime-local" dir="ltr">
+<div class="plan" id="mExamPlan" style="margin-top:10px"></div></div>
+<div class="card mx"><h3>🏃 ماراتون امروز</h3>
+<p class="small">چند دقیقه وقت داری؟</p>
+<div class="mrow" id="mMins"></div>
+<input class="minput" id="mMinIn" type="number" min="5" max="240" inputmode="numeric" aria-label="دقیقه">
+<p class="small" style="margin-top:10px">کدام واژه‌ها؟</p>
+<div class="mrow" id="mPool"></div>
+<div class="plan" id="mPlan"></div>
+<button class="btn btn-g" id="mStart" style="margin-top:12px">شروع ماراتون</button></div>
+</div>
+<div id="mRun" class="hide">
+<div class="card mx"><div class="mstat" style="margin-top:0"><span class="phase" id="rPhase"></span><span id="rBatch"></span></div>
+<div class="big" id="rClock" style="margin-top:10px">60:00</div>
+<div class="mstat"><span id="rDone"></span><span class="pace" id="rPace"></span></div></div>
+<div class="card q" id="rCard"><div class="sub" id="rPrompt"></div><div class="word" id="rWord"></div><div class="mean" id="rMean" style="font-size:20px;font-weight:800"></div>
+<div class="big" style="font-size:30px" id="rSec"></div><div class="tick" style="width:100%"><i id="rTick"></i></div></div>
+<div class="opts" id="rOpts"></div>
+<div class="grid2" id="rBtns"><button class="btn c-dk" id="rNo" style="height:50px">بلد نیستم ✗</button><button class="btn btn-l" id="rYes" style="height:50px">بلدم ✓</button></div>
+<div class="grid2" style="margin-top:8px"><button class="btn btn-l" id="rPause" style="height:44px;font-size:14px">⏸ توقف</button><button class="btn btn-l" id="rStop" style="height:44px;font-size:14px">پایان</button></div>
+</div>
+<div id="mEnd" class="hide"><div class="card mx" id="mEndBox"></div></div>
 </section>
 
 <!-- ========== SETTINGS ========== -->
@@ -390,7 +439,7 @@ function wpHtml(full=true){const c=wCounts(),pk=c.n?c.k/c.n*100:0,pu=c.n?c.u/c.n
  +'<div class="stack" style="margin-top:10px"><i class="k" style="width:'+pk+'%"></i><i class="u" style="width:'+pu+'%"></i></div>'
  +(full?'<div class="nums"><div class="k"><b>'+fa(c.k)+'</b><small>بلدم ✓</small></div><div class="u"><b>'+fa(c.u)+'</b><small>بلد نیستم ✗</small></div><div class="r"><b>'+fa(c.r)+'</b><small>مانده ⏳</small></div></div>'
  +'<div class="acts"><button class="btn btn-g" data-study="new">ادامه واژه‌های جدید</button><button class="btn c-dk" data-study="dont">دوباره‌خوانی ✗ ('+fa(c.u)+')</button></div>':'<p class="small" style="margin-top:8px">✓ بلدم: '+fa(c.k)+' · ✗ بلد نیستم: '+fa(c.u)+'</p>')}
-function wLine(){const c=wCounts();return 'خوانده <b>'+fa(c.read)+'</b> از '+fa(c.n)+' · مانده <b>'+fa(c.r)+'</b> · '+(c.u?'<button class="u" data-study="dont">✗ بلد نیستم '+fa(c.u)+' ← مرور</button>':'✗ بلد نیستم ۰')}
+function wLine(){const c=wCounts();return 'خوانده <b>'+fa(c.read)+'</b> از '+fa(c.n)+' · مانده <b>'+fa(c.r)+'</b> · '+(c.u?'<button class="u" data-study="dont">✗ بلد نیستم '+fa(c.u)+' ← مرور</button>':'✗ بلد نیستم ۰')+' <button class="u" style="background:#f1eaff;color:#6b3fd4" data-go="marathon">⏱ ماراتون</button>'}
 function study(kind){const ws=kind==="dont"?unknownWords():newWords();if(!ws.length){toast(kind==="dont"?"واژه‌ای نمانده که بلد نباشی؛ عالیه!":"همه واژه‌ها را خوانده‌ای! 🌟");return}deck={name:kind==="dont"?"بلد نیستم":"جدید",key:kind==="dont"?"hard":"new",words:ws};idx=0;shown=false;go("cards")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-study]");if(b)study(b.dataset.study)});
 
@@ -398,7 +447,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-study]");i
 const NAV={home:"home",lessons:"lessons",lesson:"lessons",vocab:"vocab",progress:"progress",settings:"settings"};
 function go(id,push=true){if(!$(id))return;if(push&&cur!==id)hist.push(cur);cur=id;document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));
  $("nav").classList.toggle("on",!$(id).classList.contains("nonav"));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("act",b.dataset.nav===NAV[id]));
- ({home:renderHome,lessons:renderLessons,cards:renderCard,vocab:renderVocab,progress:renderProgress,grammar:renderGrammar,settings:renderSettings,levels:renderLevels})[id]?.();
+ ({home:renderHome,lessons:renderLessons,cards:renderCard,vocab:renderVocab,progress:renderProgress,grammar:renderGrammar,settings:renderSettings,marathon:renderMarathon,levels:renderLevels})[id]?.();
  window.scrollTo(0,0)}
 function back(){go(hist.pop()||"home",false)}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
@@ -504,6 +553,64 @@ function renderProgress(){const c0=wCounts(),n=c0.n,l=c0.k,p=n?Math.round(l/n*10
  const D=["ی","د","س","چ","پ","ج","ش"],days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push({k:today(d),l:D[d.getDay()]})}const mx=Math.max(1,...days.map(d=>state.days[d.k]||0));
  $("pBars").innerHTML=days.map(d=>'<div title="'+fa(state.days[d.k]||0)+' فعالیت"><i style="height:'+Math.max(4,(state.days[d.k]||0)/mx*100)+'%"></i><span>'+d.l+'</span></div>').join("");
  $("pLists").innerHTML=[["✗ بلد نیستم — باید دوباره بخوانی","u"],["⏳ هنوز نخوانده (مانده)",""],["✓ بلدم","k"]].map(([t,k])=>{const a=state.words.filter(w=>wStat(w)===k);return '<details class="card"><summary>'+t+": "+fa(a.length)+'</summary><div class="list" style="margin-top:10px">'+a.slice(0,200).map(w=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #f1ecfb"><span class="de">'+deHtml(w.word)+'</span><span class="small">'+esc(w.meaning)+'</span></div>').join("")+'</div></details>'}).join("")}
+
+/* ---------- marathon planner ---------- */
+const M={mins:60,pool:"left"};let MR=null,mTimer=null,eTimer=null;
+const pad=n=>String(Math.max(0,Math.floor(n))).padStart(2,"0");
+const mmss=t=>{t=Math.max(0,Math.round(t));return (t>=3600?Math.floor(t/3600)+":":"")+pad(t/60%60)+":"+pad(t%60)};
+const leftWords=()=>state.words.filter(w=>wStat(w)!=="k");
+function mPoolWords(){return M.pool==="dont"?unknownWords():M.pool==="new"?newWords():M.pool==="all"?state.words.slice():leftWords()}
+/* plan: 85% of time for learn+Hören, 15% kept for final review of misses */
+function mPlan(n,mins){const T=mins*60,work=T*.85,avail=n?work/n:0;let sL=Math.max(2,Math.min(8,avail*.55)),sH=Math.max(2.5,Math.min(7,avail*.45));const per=sL+sH,fit=Math.min(n,Math.floor(work/per)),need=Math.ceil(n*per/.85/60);return{T,sL:Math.round(sL*10)/10,sH:Math.round(sH*10)/10,fit,need,n}}
+function renderExamClock(){const t=state.exam?new Date(state.exam).getTime():0,left=leftWords().length;
+ if(!t){["eD","eH","eM","eS"].forEach(i=>$(i).textContent="--");$("mExamPlan").innerHTML="زمان امتحانت را وارد کن تا شمارش معکوس و برنامه روزانه ساخته شود. هنوز <b>"+fa(left)+"</b> واژه نخوانده یا بلد نیستی.";return}
+ let d=(t-Date.now())/1e3;if(d<0)d=0;$("eD").textContent=Math.floor(d/86400);$("eH").textContent=pad(d/3600%24);$("eM").textContent=pad(d/60%60);$("eS").textContent=pad(d%60);
+ const days=Math.max(1,Math.ceil(d/86400)),perDay=Math.ceil(left/days),secs=d>0?d/Math.max(left,1):0;
+ $("mExamPlan").innerHTML=d<=0?"زمان امتحان رسیده! موفق باشی 🌟":"مانده برای امتحان: <b>"+fa(left)+"</b> واژه (نخوانده + بلد نیستم)<br>هدف هر روز: <b>"+fa(perDay)+"</b> واژه · یعنی حدود <b>"+fa(Math.ceil(perDay*4.6/60))+"</b> دقیقه ماراتون در روز<br>امروز خوانده‌ای: <b>"+fa(state.days[today()]||0)+"</b> فعالیت"+(left?"":"<br>همه را بلدی! فقط مرور کن ✓")}
+function renderMarathon(){if(MR)return;$("mSetup").classList.remove("hide");$("mRun").classList.add("hide");$("mEnd").classList.add("hide");
+ $("mExam").value=state.exam||"";renderExamClock();clearInterval(eTimer);eTimer=setInterval(()=>{if(cur==="marathon"&&!MR)renderExamClock();else if(cur!=="marathon")clearInterval(eTimer)},1000);
+ $("mMins").innerHTML=[15,30,60,90,120].map(m=>'<button class="chip '+(M.mins===m?"on":"")+'" data-m="'+m+'">'+fa(m)+' دقیقه</button>').join("");$("mMinIn").value=M.mins;
+ const c=wCounts();$("mPool").innerHTML=[["left","مانده + بلد نیستم",c.r+c.u],["new","فقط جدید",c.r],["dont","فقط بلد نیستم",c.u],["all","همه",c.n]].map(([k,t,n])=>'<button class="chip '+(M.pool===k?"on":"")+'" data-p="'+k+'">'+t+" ("+fa(n)+")</button>").join("");
+ const ws=mPoolWords(),P=mPlan(ws.length,M.mins);
+ $("mPlan").innerHTML=!ws.length?"در این دسته واژه‌ای نیست 🌟":"<b>"+fa(P.fit)+"</b> واژه در <b>"+fa(M.mins)+"</b> دقیقه<br>هر واژه: <b>"+fa(P.sL)+"</b> ثانیه یادگیری + <b>"+fa(P.sH)+"</b> ثانیه Hören<br>دسته‌های ۱۰تایی · اشتباه‌ها آخر هر دسته، هر ۳ دسته و در پایان دوباره می‌آیند"+(P.fit<P.n?'<br><span class="warn">برای همه '+fa(P.n)+" واژه دست‌کم <b>"+fa(P.need)+"</b> دقیقه لازم است؛ بقیه در ماراتون بعدی.</span>":"")+'<br><span class="small">نکته: یک ساعت برای آشنایی و حفظ اولیه است؛ برای ماندگاری، فردا و پس‌فردا «فقط بلد نیستم» را دوباره بزن.</span>';$("mStart").disabled=!ws.length}
+$("mExam").onchange=e=>{state.exam=e.target.value;save();renderExamClock()};
+$("mMins").onclick=e=>{const b=e.target.closest("[data-m]");if(b){M.mins=+b.dataset.m;renderMarathon()}};
+$("mMinIn").onchange=e=>{M.mins=Math.max(5,Math.min(240,+e.target.value||60));renderMarathon()};
+$("mPool").onclick=e=>{const b=e.target.closest("[data-p]");if(b){M.pool=b.dataset.p;renderMarathon()}};
+$("mStart").onclick=()=>{const all=mPoolWords().sort(()=>Math.random()-.5).sort((a,b)=>(wStat(a)==="u"?0:1)-(wStat(b)==="u"?0:1)),P=mPlan(all.length,M.mins),ws=all.slice(0,P.fit);if(!ws.length)return;
+ const q=[],B=10;let batches=0;for(let i=0;i<ws.length;i+=B){const b=ws.slice(i,i+B);batches++;b.forEach(w=>q.push({t:"L",w,b:batches}));b.forEach(w=>q.push({t:"H",w,b:batches}));if(batches%3===0)q.push({t:"R3",b:batches})}q.push({t:"F"});
+ MR={q,i:0,P,ws,start:Date.now(),paused:0,pauseAt:0,end:Date.now()+P.T*1e3,missed:new Set(),ok:0,done:new Set(),batches,planned:0,itemEnd:0,itemLen:0};
+ $("mSetup").classList.add("hide");$("mEnd").classList.add("hide");$("mRun").classList.remove("hide");clearInterval(eTimer);mNext(true)};
+function mExpand(it){if(it.t==="R3"||it.t==="F"){const miss=[...MR.missed].filter(w=>wStat(w)==="u");if(!miss.length)return[];return miss.sort(()=>Math.random()-.5).map(w=>({t:"H",w,b:it.b,rev:it.t}))}return[it]}
+function mNext(first){if(!first){MR.planned+=MR.itemLen||0;MR.i++}while(MR.i<MR.q.length&&(MR.q[MR.i].t==="R3"||MR.q[MR.i].t==="F")){const ex=mExpand(MR.q[MR.i]);MR.q.splice(MR.i,1,...ex);if(ex.length)break}
+ if(MR.i>=MR.q.length||Date.now()>=MR.end){mFinish();return}const it=MR.q[MR.i],len=it.t==="L"?MR.P.sL:MR.P.sH;MR.itemLen=len;MR.itemEnd=Date.now()+len*1e3;MR.answered=false;MR.revealed=false;
+ const w=it.w;$("rPhase").className="phase"+(it.t==="H"?(it.rev?" r":" h"):"");$("rPhase").textContent=it.t==="L"?"📖 یادگیری":it.rev==="F"?"🔁 مرور نهایی اشتباه‌ها":it.rev?"🔁 مرور اشتباه‌ها":it.retry?"🔁 دوباره":"🎧 Hören";
+ $("rBatch").textContent="دسته "+fa(it.b)+" از "+fa(MR.batches);$("rMean").textContent="";$("rOpts").innerHTML="";
+ if(it.t==="L"){$("rPrompt").textContent="معنی را در ذهنت بگو…";$("rWord").innerHTML=deHtml(w.word);$("rWord").dir="ltr";$("rBtns").classList.remove("hide");speak(w.word)}
+ else{$("rPrompt").textContent="گوش کن و معنی را انتخاب کن";$("rWord").innerHTML='<span style="font-size:48px">🎧</span>';$("rBtns").classList.add("hide");
+  const opts=[w,...state.words.filter(x=>x.word!==w.word&&x.meaning!==w.meaning).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  $("rOpts").innerHTML=opts.map(o=>'<button class="opt" data-a="'+esc(o.word)+'">'+esc(o.meaning)+"</button>").join("");setTimeout(()=>speak(w.word),120)}
+ clearInterval(mTimer);mTimer=setInterval(mTick,100);mTick()}
+function mTick(){if(!MR)return;if(cur!=="marathon"&&!MR.pauseAt){mPause();return}if(MR.pauseAt)return;const now=Date.now(),it=MR.q[MR.i];
+ const left=(MR.end-now)/1e3;$("rClock").textContent=mmss(left);if(left<=0){mFinish();return}
+ const il=Math.max(0,(MR.itemEnd-now)/1e3);$("rSec").textContent=il.toFixed(1)+"s";$("rTick").style.width=(il/MR.itemLen*100)+"%";
+ if(it.t==="L"&&!MR.revealed&&il<=MR.itemLen/2){MR.revealed=true;$("rMean").textContent=it.w.meaning;const p=plural(it.w.word);if(p)$("rMean").innerHTML=esc(it.w.meaning)+'<div class="small" dir="ltr">Plural: '+deHtml(p)+"</div>"}
+ const doneW=MR.done.size,el=(now-MR.start-MR.paused)/1e3,plannedEl=MR.planned+(MR.itemLen-Math.max(0,(MR.itemEnd-now)/1e3)),diff=Math.round(plannedEl-el);
+ $("rDone").textContent="✓ "+fa(doneW)+" از "+fa(MR.ws.length)+" واژه · مانده "+fa(MR.ws.length-doneW);$("rPace").className="pace "+(diff>=-5?"ok":"bad");$("rPace").textContent=diff>=0?"جلوتر از برنامه "+fa(diff)+" ث":"عقب‌تر "+fa(-diff)+" ث";
+ if(il<=0&&!MR.answered){MR.answered=true;if(it.t==="L"){mNext()}else mAnswer(null)}}
+function mAnswer(word){const it=MR.q[MR.i],w=it.w,ok=word===w.word;document.querySelectorAll("#rOpts .opt").forEach(x=>{x.disabled=true;if(x.dataset.a===w.word)x.classList.add("ok");if(word&&x.dataset.a===word&&!ok)x.classList.add("no")});
+ setStat(w,ok);activity();state.reviews++;save();if(ok){MR.ok++;MR.done.add(w)}else{MR.missed.add(w);if(!it.retry&&!it.rev){let j=MR.i+1;while(j<MR.q.length&&MR.q[j].b===it.b&&MR.q[j].t!=="R3"&&MR.q[j].t!=="F")j++;MR.q.splice(j,0,{t:"H",w,b:it.b,retry:true})}else MR.done.add(w)}
+ if(!ok){$("rMean").innerHTML='<span style="color:#a3203e">'+esc(w.meaning)+' — <bdi dir="ltr">'+esc(lemma(w.word))+"</bdi></span>";speak(w.word)}
+ clearInterval(mTimer);setTimeout(()=>{if(MR&&!MR.pauseAt){mNext()}},ok?350:1300)}
+$("rOpts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||!MR||MR.answered)return;MR.answered=true;mAnswer(b.dataset.a)});
+$("rYes").onclick=()=>{if(!MR||MR.answered)return;MR.answered=true;mNext()};
+$("rNo").onclick=()=>{if(!MR||MR.answered)return;MR.answered=true;const w=MR.q[MR.i].w;setStat(w,false);MR.missed.add(w);save();mNext()};
+function mPause(){if(!MR)return;if(MR.pauseAt){const d=Date.now()-MR.pauseAt;MR.paused+=d;MR.end+=d;MR.itemEnd+=d;MR.pauseAt=0;$("rPause").textContent="⏸ توقف";clearInterval(mTimer);mTimer=setInterval(mTick,100)}else{MR.pauseAt=Date.now();clearInterval(mTimer);$("rPause").textContent="▶ ادامه"}}
+$("rPause").onclick=mPause;$("rStop").onclick=()=>{if(confirm("ماراتون تمام شود؟"))mFinish()};
+function mFinish(){if(!MR)return;clearInterval(mTimer);const R=MR;MR=null;const el=Math.round((Date.now()-R.start-R.paused-(R.pauseAt?Date.now()-R.pauseAt:0))/1e3),miss=[...R.missed].filter(w=>wStat(w)==="u"),c=wCounts();
+ $("mRun").classList.add("hide");$("mEnd").classList.remove("hide");
+ $("mEndBox").innerHTML='<h3>🏁 ماراتون تمام شد!</h3><div class="plan">زمان: <b dir="ltr">'+mmss(el)+'</b><br>واژه‌های این ماراتون: <b>'+fa(R.done.size)+"</b> از "+fa(R.ws.length)+"<br>پاسخ درست Hören: <b>"+fa(R.ok)+"</b><br>هنوز بلد نیستی: <b>"+fa(miss.length)+"</b><br>کل: خوانده "+fa(c.read)+" از "+fa(c.n)+" · مانده "+fa(c.r)+"</div>"+(miss.length?'<button class="btn c-dk" id="mAgain" style="margin-top:12px">ماراتون فقط برای '+fa(miss.length)+" اشتباه</button>":"")+'<button class="btn btn-g" id="mBack" style="margin-top:10px">برنامه‌ریز</button>';
+ const a=$("mAgain");if(a)a.onclick=()=>{M.pool="dont";M.mins=Math.max(5,Math.ceil(miss.length*6/60));renderMarathon()};$("mBack").onclick=renderMarathon}
 
 /* ---------- settings ---------- */
 function renderSettings(){$("sName").value=state.name||"";$("sRate").value=String(state.rate);
