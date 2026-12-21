@@ -62,7 +62,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 22px)}
 <section id="app" hidden>
 <header><h1>مدیریت محتوای GMS TEACH</h1><button id="logout">خروج</button></header>
 <div class="tabs" role="tablist" id="tabs"></div>
-<div class="card"><div class="bar"><div class="filters" id="filters"></div><button class="main" id="add"></button></div><div id="list" aria-live="polite"></div></div>
+<div class="card"><div class="bar"><div class="filters" id="filters"></div><div class="acts"><button id="photo">درس از روی عکس</button><button class="main" id="add"></button></div></div><div id="list" aria-live="polite"></div></div>
 </section>
 </div>
 <dialog id="editor"><form method="dialog" novalidate><div class="dh"><h2 id="edTitle"></h2></div><div class="db" id="edBody"></div><div class="df" id="edFoot"></div></form></dialog>
@@ -123,7 +123,7 @@ function render(){
  const f=[];
  if(tab==="lessons")f.push(select("دوره",fCourse,[["","همهٔ دوره‌ها"],...data.courses.map(c=>[c.id,fa(c.title)])],v=>{fCourse=v;render()}),select("سطح",fLevel,[["","همهٔ سطح‌ها"],...LEVELS.map(l=>[l,l])],v=>{fLevel=v;render()}));
  if(tab==="exercises")f.push(select("درس",fLesson,[["","همهٔ درس‌ها"],...lessonChoices().map(l=>[l.id,lessonName(l)])],v=>{fLesson=v;render()}));
- $("filters").replaceChildren(...f);$("add").textContent=`${TABS[tab].one} تازه`;
+ $("filters").replaceChildren(...f);$("add").textContent=`${TABS[tab].one} تازه`;$("photo").hidden=tab!=="lessons";
  const rows=visible();
  $("list").replaceChildren(...(rows.length?rows.map(r=>{
   const t=tab,[title,sub,warn]=describe(t,r),s=siblings(t,r),i=s.indexOf(r),ok=n=>n&&(t!=="lessons"||n.level===r.level);
@@ -203,10 +203,39 @@ function edit(t,row){
  const b=(n,c,fn)=>h("button",{type:"button",class:c,onclick:fn},n);
  $("edFoot").replaceChildren(...(r.is_published?[b("ذخیره","main",()=>save(null))]:[b("ذخیره و انتشار","main",()=>save(true)),b("ذخیرهٔ پیش‌نویس","",()=>save(false))]),b("انصراف","",closeEditor));
  dirty=false;$("editor").showModal();$("edBody").scrollTop=0}
+// Lesson from a photo of a book page. The server reads the photo; the result is always saved as a draft.
+const PHOTO_ERRORS={not_admin:"اجازهٔ این کار را نداری. یک بار خارج شو و دوباره وارد شو.",off:"خواندن عکس هنوز روشن نشده است.",image:"این عکس فرستاده نشد. یک عکس دیگر امتحان کن.",unreadable:"متن این عکس خوانده نشد. یک عکس صاف و روشن از یک صفحه بگیر.",credit:"اعتبار حساب OpenAI تمام شده است."};
+async function shrink(file){const img=await createImageBitmap(file),k=Math.min(1,2000/Math.max(img.width,img.height)),c=h("canvas",{width:Math.round(img.width*k),height:Math.round(img.height*k)}),x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);img.close();return c.toDataURL("image/jpeg",.85)}
+function photoLesson(){
+ if(!data.courses.length)return toast("اول یک دوره بساز.");
+ const lv=id=>data.courses.find(c=>c.id===id).levels.map(l=>[l,l]),c0=fCourse||data.courses[0].id;
+ const level=pick("سطح",fLevel,lv(c0)),course=pick("دوره",c0,data.courses.map(c=>[c.id,fa(c.title)]),id=>level.input.replaceChildren(...lv(id).map(([v,n])=>h("option",{value:v},n))));
+ const err=h("p",{class:"err",role:"alert",hidden:true}),st=h("p",{class:"muted",role:"status"}),file=h("input",{type:"file",accept:"image/*"});
+ const say=m=>{err.textContent=m;err.hidden=!m;if(m)err.scrollIntoView({block:"nearest"})};
+ async function make(){if(busy||uploads)return;say("");const f=file.files[0];if(!f)return say("اول عکس صفحه را انتخاب کن.");
+  uploads++;lock();st.textContent="در حال خواندن عکس. ممکن است یک دقیقه طول بکشد...";let row;
+  try{let image;try{image=await shrink(f)}catch(e){console.error(e);return say("این فایل باز نشد. یک عکس JPG یا PNG انتخاب کن.")}
+   const{data:{session}}=await db.auth.getSession(),course_id=course.get(),lvl=level.get();
+   const r=await fetch("/api/photo-lesson",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${session?.access_token}`},body:JSON.stringify({image,level:lvl})}),v=await r.json().catch(()=>({}));
+   if(!r.ok)return say(PHOTO_ERRORS[v.error]||"ساخت درس انجام نشد. کمی بعد دوباره امتحان کن.");
+   const{exercises,...lesson}=v,before=siblings("lessons",{course_id}).filter(x=>LEVELS.indexOf(x.level)<=LEVELS.indexOf(lvl));
+   const{data:n,error}=await db.from("lessons").insert({...lesson,course_id,level:lvl,is_published:false,sort_order:1+Math.max(0,...before.map(x=>x.sort_order))}).select().single();if(error)throw error;
+   data.lessons.push(n);row=n;fLesson=n.id;let msg="پیش‌نویس درس ساخته شد، ولی تمرینی ساخته نشد.";
+   if(exercises.length){const{data:ex,error:e2}=await db.from("exercises").insert(exercises.map((x,i)=>({...x,lesson_id:n.id,is_published:false,sort_order:i+1}))).select();
+    if(e2){console.error(e2);msg="پیش‌نویس درس ساخته شد، ولی تمرین‌ها ذخیره نشدند."}else{data.exercises.push(...ex);msg=`پیش‌نویس درس با ${num(ex.length)} تمرین ساخته شد. قبل از انتشار همه را بخوان.`}}
+   try{await renumber("lessons",siblings("lessons",n))}catch(e){console.error(e)}
+   toast(msg)}
+  catch(e){console.error(e);say(explain(e))}
+  finally{uploads--;st.textContent="";lock();if(row){dirty=false;$("editor").close();render();edit("lessons",row)}}}
+ $("edTitle").textContent="درس از روی عکس";
+ $("edBody").replaceChildren(err,h("p",{class:"muted",style:"margin:0 0 12px"},"از یک صفحهٔ کتاب عکس بگیر. از روی آن یک درس و چند تمرین ساخته می‌شود. همه پیش‌نویس می‌مانند تا خودت آن‌ها را بخوانی و منتشر کنی."),h("label",{class:"field"},h("span",{},"عکس صفحه"),file),course.el,level.el,st);
+ $("edBody").oninput=null;$("edFoot").replaceChildren(h("button",{type:"button",class:"main",onclick:make},"ساختن پیش‌نویس"),h("button",{type:"button",onclick:closeEditor},"انصراف"));
+ dirty=false;$("editor").showModal();$("edBody").scrollTop=0}
 async function closeEditor(){if(busy||uploads)return;if(dirty&&!await ask("تغییرها ذخیره نشده‌اند","اگر ببندی، تغییرهای این فرم از بین می‌رود.","بستن بدون ذخیره"))return;dirty=false;$("editor").close()}
 $("editor").addEventListener("cancel",e=>{if(e.target===$("editor")){e.preventDefault();closeEditor()}});
 $("editor").querySelector("form").addEventListener("submit",e=>e.preventDefault());
 $("add").onclick=()=>edit(tab,null);
+$("photo").onclick=photoLesson;
 addEventListener("beforeunload",e=>{if(dirty||uploads)e.preventDefault()});
 
 function showLogin(msg){$("app").hidden=true;$("login").hidden=false;$("loginErr").hidden=!msg;$("loginErr").textContent=msg||""}
