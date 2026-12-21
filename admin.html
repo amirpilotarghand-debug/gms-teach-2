@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf9ff">
+<title>مدیریت محتوا | GMS TEACH</title>
+<style>
+:root{--bg:#faf9ff;--panel:#fff;--soft:#f4efff;--line:#ded5f2;--text:#142d67;--muted:#5b6785;--accent:#7a1fc4;--ok:#12664c;--ok-bg:#d9f8ed;--draft:#6d4b00;--draft-bg:#fff0c9;--danger:#b3244f;--danger-bg:#ffe5ec}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--text);background:var(--bg);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff}
+button:hover{background:var(--soft)}button:disabled{opacity:.4;cursor:not-allowed}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}button.main:hover{background:#64179f}
+button.danger{color:var(--danger);border-color:#f0c3d0}button.danger.main{background:var(--danger);border-color:var(--danger);color:#fff}
+:focus-visible{outline:3px solid #08aeea;outline-offset:2px}
+input,select,textarea{width:100%;padding:10px 12px;background:#fff;border:1px solid #c9bde4;border-radius:12px}
+textarea{min-height:70px;resize:vertical}input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.wrap{max-width:980px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+h1{font-size:20px;margin:0}h2{font-size:18px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.login{max-width:400px;margin:10vh auto}.login h1{margin-bottom:6px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}.tabs button{white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;flex:1}.filters label{min-width:170px;flex:0 1 240px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}.item strong{display:block;overflow-wrap:anywhere}.item small{color:var(--muted);overflow-wrap:anywhere}
+.move{display:flex;flex-direction:column;gap:4px}.move button{padding:0 10px;min-height:28px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;margin-inline-end:6px;background:var(--soft)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}.tag.draft{background:var(--draft-bg);color:var(--draft)}
+.empty{padding:32px 0;text-align:center;color:var(--muted)}.muted{color:var(--muted);font-size:14px}
+label{display:block}.field{margin:0 0 14px;border:0;padding:0;min-width:0}.field>span,legend{display:block;font-weight:700;margin-bottom:4px;padding:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.three small{color:var(--muted)}
+.check{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.ltr{direction:ltr;text-align:left}
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);color:var(--text)}
+dialog.small{width:min(420px,calc(100vw - 20px))}dialog::backdrop{background:#1b0f3b80}
+dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 22px)}
+.dh,.df{padding:14px 20px;display:flex;gap:10px;align-items:center;justify-content:space-between}.df{border-top:1px solid var(--line);flex-wrap:wrap;justify-content:start}
+.db{padding:6px 20px 14px;overflow:auto}
+.err{background:var(--danger-bg);color:var(--danger);padding:10px 14px;border-radius:12px;margin:0 0 12px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#142d67;color:#fff;padding:10px 18px;border-radius:14px;z-index:9;max-width:90vw}
+@media(max-width:640px){.three{grid-template-columns:1fr}.item{grid-template-columns:auto minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:start}.filters label{flex:1 1 100%}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<noscript>برای استفاده از این صفحه جاوااسکریپت را فعال کن.</noscript>
+<section id="login" class="card login" hidden>
+<h1>مدیریت محتوای GMS TEACH</h1><p class="muted">با ایمیل و رمز مدیر وارد شو.</p>
+<form id="loginForm"><p class="err" id="loginErr" role="alert" hidden></p>
+<label class="field"><span>ایمیل</span><input class="ltr" name="email" type="email" autocomplete="username" required></label>
+<label class="field"><span>رمز</span><input class="ltr" name="password" type="password" autocomplete="current-password" required></label>
+<button class="main">ورود</button></form>
+</section>
+<section id="app" hidden>
+<header><h1>مدیریت محتوای GMS TEACH</h1><button id="logout">خروج</button></header>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="card"><div class="bar"><div class="filters" id="filters"></div><button class="main" id="add"></button></div><div id="list" aria-live="polite"></div></div>
+</section>
+</div>
+<dialog id="editor"><form method="dialog" novalidate><div class="dh"><h2 id="edTitle"></h2></div><div class="db" id="edBody"></div><div class="df" id="edFoot"></div></form></dialog>
+<dialog id="ask" class="small"><form method="dialog"><div class="dh"><h2 id="askTitle"></h2></div><div class="db" id="askText"></div><div class="df"><button class="danger main" value="yes" id="askYes"></button><button value="no" autofocus>انصراف</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/vendor/supabase-js-2.121.0.js"></script>
+<script>
+"use strict";
+// The publishable key is meant to be public. Row level security in Supabase decides who may edit.
+const db=supabase.createClient("https://cjthxjtmqufvqkoxulox.supabase.co","sb_publishable_mepSg2Agg-L0A9QYfAxQKg_7zxZ5-gn");
+const MAX_FILE=50*1024*1024,LEVELS=["A1","A2","B1","B2","C1","C2"],LANGS={fa:"فارسی",en:"انگلیسی",tr:"ترکی"};
+const SKILLS={lesen:"خواندن",hoeren:"شنیدن",schreiben:"نوشتن",sprechen:"صحبت کردن"};
+const TABS={lessons:{name:"درس‌ها",one:"درس"},exercises:{name:"تمرین‌ها",one:"تمرین"},courses:{name:"دوره‌ها",one:"دوره"},learning_languages:{name:"زبان‌ها",one:"زبان"}};
+const key=t=>t==="learning_languages"?"code":"id";
+const data={learning_languages:[],courses:[],lessons:[],exercises:[]};
+let tab="lessons",fCourse="",fLevel="",fLesson="",dirty=false,busy=false;
+const $=id=>document.getElementById(id);
+function h(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k in e&&k!=="list")e[k]=v;else e.setAttribute(k,v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+const fa=o=>typeof o==="string"?o:(o&&(o.fa||o.en||o.tr))||"بدون عنوان";
+const num=n=>Number(n).toLocaleString("fa-IR");
+let toastTimer;function toast(m){$("toast").textContent=m;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3500)}
+function explain(e){const c=e&&e.code,m=(e&&e.message)||"";
+ if(c==="23503")return"این مورد هنوز زیرمجموعه دارد. اول زیرمجموعه‌هایش را پاک کن.";
+ if(c==="23505")return"موردی با همین کد از قبل هست.";
+ if(c==="42501"||/row-level security|JWT/i.test(m))return"اجازهٔ این کار را نداری. یک بار خارج شو و دوباره وارد شو.";
+ if(/fetch|network/i.test(m))return"اتصال اینترنت برقرار نیست. دوباره امتحان کن.";
+ return"انجام نشد: "+m}
+function ask(title,text,yes){return new Promise(r=>{const d=$("ask");$("askTitle").textContent=title;$("askText").textContent=text;$("askYes").textContent=yes;d.returnValue="no";d.onclose=()=>r(d.returnValue==="yes");d.showModal()})}
+
+async function fetchAll(t){const out=[];for(let from=0;;from+=500){const{data:rows,error}=await db.from(t).select("*").order("sort_order").order(key(t)).range(from,from+499);if(error)throw error;out.push(...rows);if(rows.length<500)return out}}
+async function loadAll(){const names=Object.keys(data),r=await Promise.all(names.map(fetchAll));names.forEach((n,i)=>data[n]=r[i])}
+// An update or delete that the rules refuse returns no rows and no error, so check the count.
+async function patch(t,id,values){const{data:r,error}=await db.from(t).update(values).eq(key(t),id).select();if(error)throw error;if(!r.length)throw{code:"42501"};Object.assign(data[t].find(x=>x[key(t)]===id),r[0])}
+
+const levelOf=l=>LEVELS.indexOf(l.level);
+function siblings(t,row){
+ if(t==="lessons")return data.lessons.filter(x=>x.course_id===row.course_id).sort((a,b)=>levelOf(a)-levelOf(b)||a.sort_order-b.sort_order);
+ if(t==="exercises")return data.exercises.filter(x=>x.lesson_id===row.lesson_id).sort((a,b)=>a.sort_order-b.sort_order);
+ return[...data[t]].sort((a,b)=>a.sort_order-b.sort_order)}
+async function renumber(t,rows){for(let i=0;i<rows.length;i++)if(rows[i].sort_order!==i+1)await patch(t,rows[i][key(t)],{sort_order:i+1})}
+async function run(fn){if(busy)return;busy=true;document.body.style.cursor="progress";try{await fn()}catch(e){console.error(e);toast(explain(e))}finally{busy=false;document.body.style.cursor="";render()}}
+function move(t,row,step){return run(async()=>{const s=siblings(t,row),i=s.indexOf(row);[s[i],s[i+step]]=[s[i+step],s[i]];await renumber(t,s)})}
+
+function select(label,value,pairs,on){return h("label",{},h("small",{},label),h("select",{onchange:e=>on(e.target.value)},pairs.map(([v,n])=>h("option",{value:v,selected:v===value},n))))}
+function visible(){
+ if(tab==="lessons")return data.courses.filter(c=>!fCourse||c.id===fCourse).flatMap(c=>siblings("lessons",{course_id:c.id})).filter(l=>!fLevel||l.level===fLevel);
+ if(tab==="exercises")return lessonChoices().filter(l=>!fLesson||l.id===fLesson).flatMap(l=>siblings("exercises",{lesson_id:l.id}));
+ return siblings(tab)}
+const lessonChoices=()=>data.courses.flatMap(c=>siblings("lessons",{course_id:c.id}));
+const lessonName=l=>l?`${l.level} · ${fa(l.title)}`:"";
+function describe(t,r){
+ if(t==="learning_languages")return[`${r.flag||""} ${fa(r.name)}`,r.is_available?"فعال":"به‌زودی",null];
+ if(t==="courses")return[fa(r.title),`${r.levels.join("، ")} · ${r.is_available?"فعال":"به‌زودی"}`,null];
+ if(t==="lessons"){const c=data.courses.find(x=>x.id===r.course_id);return[`${r.level} · ${fa(r.title)}`,`${fa(c&&c.title)} · ${num(data.exercises.filter(x=>x.lesson_id===r.id).length)} تمرین · ${r.video_url?"ویدئو دارد":"بدون ویدئو"}`,c&&!c.is_published?"دوره‌اش پیش‌نویس است":null]}
+ const l=data.lessons.find(x=>x.id===r.lesson_id);return[`${fa(r.prompt)} ${r.german||""}`,`${lessonName(l)} · ${SKILLS[r.skill]}`,l&&!l.is_published?"درسش پیش‌نویس است":null]}
+function render(){
+ $("tabs").replaceChildren(...Object.entries(TABS).map(([k,v])=>h("button",{role:"tab","aria-selected":String(k===tab),onclick:()=>{tab=k;render()}},`${v.name} (${num(data[k].length)})`)));
+ const f=[];
+ if(tab==="lessons")f.push(select("دوره",fCourse,[["","همهٔ دوره‌ها"],...data.courses.map(c=>[c.id,fa(c.title)])],v=>{fCourse=v;render()}),select("سطح",fLevel,[["","همهٔ سطح‌ها"],...LEVELS.map(l=>[l,l])],v=>{fLevel=v;render()}));
+ if(tab==="exercises")f.push(select("درس",fLesson,[["","همهٔ درس‌ها"],...lessonChoices().map(l=>[l.id,lessonName(l)])],v=>{fLesson=v;render()}));
+ $("filters").replaceChildren(...f);$("add").textContent=`${TABS[tab].one} تازه`;
+ const rows=visible();
+ $("list").replaceChildren(...(rows.length?rows.map(r=>{
+  const t=tab,[title,sub,warn]=describe(t,r),s=siblings(t,r),i=s.indexOf(r),ok=n=>n&&(t!=="lessons"||n.level===r.level);
+  return h("div",{class:"item"},
+   h("div",{class:"move"},h("button",{"aria-label":`بالا بردن ${title}`,disabled:!ok(s[i-1]),onclick:()=>move(t,r,-1)},"▲"),h("button",{"aria-label":`پایین بردن ${title}`,disabled:!ok(s[i+1]),onclick:()=>move(t,r,1)},"▼")),
+   h("div",{},h("strong",{},title),h("span",{class:"tag "+(r.is_published?"ok":"draft")},r.is_published?"منتشرشده":"پیش‌نویس"),warn&&h("span",{class:"tag draft"},warn),h("small",{},sub)),
+   h("div",{class:"acts"},h("button",{onclick:()=>edit(t,r)},"ویرایش"),h("button",{onclick:()=>run(async()=>{const p=!r.is_published;await patch(t,r[key(t)],{is_published:p});toast(p?"منتشر شد.":"از برنامه برداشته شد.")})},r.is_published?"لغو انتشار":"انتشار"),h("button",{class:"danger",onclick:()=>remove(t,r,title)},"حذف")))
+ }):[h("p",{class:"empty"},`هنوز ${TABS[tab].one}ی اینجا نیست.`)]))}
+async function remove(t,r,title){if(!await ask(`حذف ${TABS[t].one}`,`«${title}» برای همیشه پاک شود؟ این کار برگشت ندارد.`,"حذف"))return;
+ run(async()=>{const id=r[key(t)],{data:d,error}=await db.from(t).delete().eq(key(t),id).select();if(error)throw error;if(!d.length)throw{code:"42501"};data[t]=data[t].filter(x=>x!==r);toast("حذف شد.")})}
+
+// Form fields: each returns {el, get}
+function text(label,value,o={}){const i=h(o.area?"textarea":"input",{...(o.area?{}:{type:o.type||"text"}),value:value??"",class:o.ltr?"ltr":"",...(o.min?{min:o.min}:{}),disabled:!!o.disabled});return{el:h("label",{class:"field"},h("span",{},label),i),get:()=>i.value.trim(),input:i}}
+function three(label,value){const v=typeof value==="string"?{fa:value,en:value,tr:value}:value||{},ins={};
+ return{el:h("fieldset",{class:"field"},h("legend",{},label),h("div",{class:"three"},Object.entries(LANGS).map(([k,n])=>h("label",{},h("small",{},n),ins[k]=h("input",{value:v[k]||"",dir:k==="fa"?"rtl":"ltr"}))))),
+ get:()=>Object.fromEntries(Object.keys(LANGS).map(k=>[k,ins[k].value.trim()]).filter(x=>x[1]))}}
+function pick(label,value,pairs,on){const s=h("select",{onchange:()=>on&&on(s.value)},pairs.map(([v,n])=>h("option",{value:v,selected:v===value},n)));return{el:h("label",{class:"field"},h("span",{},label),s),get:()=>s.value,input:s}}
+function check(label,value){const i=h("input",{type:"checkbox",checked:!!value});return{el:h("label",{class:"check"},i,label),get:()=>i.checked}}
+function media(label,value,kind,hint){const url=h("input",{class:"ltr",value:value||"",type:"url",placeholder:"https://"}),st=h("small",{class:"muted"},hint);
+ const file=h("input",{type:"file",accept:kind+"/*","aria-label":`انتخاب فایل برای ${label}`,onchange:async()=>{const f=file.files[0];if(!f)return;
+  if(!f.type.startsWith(kind+"/")){st.textContent="نوع این فایل درست نیست.";return}
+  if(f.size>MAX_FILE){st.textContent="این فایل از ۵۰ مگابایت بزرگ‌تر است.";return}
+  uploads++;lock();st.textContent="در حال فرستادن فایل...";
+  try{const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,""),path=`${kind}/${crypto.randomUUID()}.${ext}`;
+   const{error}=await db.storage.from("media").upload(path,f,{contentType:f.type});if(error)throw error;
+   url.value=db.storage.from("media").getPublicUrl(path).data.publicUrl;dirty=true;st.textContent="فایل آماده است. حالا ذخیره کن."}
+  catch(e){console.error(e);st.textContent=explain(e)}finally{uploads--;file.value="";lock()}}});
+ return{el:h("fieldset",{class:"field"},h("legend",{},label),file,h("label",{},h("small",{},"یا لینک مستقیم فایل"),url),st),get:()=>url.value.trim()||null}}
+function options(value,answer){let multi=(value||[]).some(o=>typeof o==="object"),rows=(value&&value.length?value:["",""]).map((o,i)=>({v:o,ok:i===answer})),box=h("div"),tick=h("input",{type:"checkbox",checked:multi,onchange:()=>{pull();multi=tick.checked;rows.forEach(r=>r.v=multi?(typeof r.v==="object"?r.v:{fa:r.v,en:r.v,tr:r.v}):fa(r.v)==="بدون عنوان"?"":fa(r.v));draw()}});
+ function pull(){rows.forEach(r=>{r.v=r.read();r.ok=r.radio.checked})}
+ function draw(){box.replaceChildren(...rows.map((r,i)=>{const rm=h("button",{type:"button",disabled:rows.length<3,"aria-label":`حذف گزینهٔ ${num(i+1)}`,onclick:()=>{pull();rows.splice(i,1);dirty=true;draw()}},"✕");
+  r.radio=h("input",{type:"radio",name:"answer",checked:r.ok,"aria-label":`گزینهٔ ${num(i+1)} درست است`});let mid;
+  if(multi){const f=three(`گزینهٔ ${num(i+1)}`,r.v);r.read=f.get;mid=f.el}else{mid=h("input",{value:r.v,dir:"auto","aria-label":`گزینهٔ ${num(i+1)}`});r.read=()=>mid.value.trim()}
+  return h("div",{class:"opt"},r.radio,mid,rm)}))}
+ draw();
+ return{el:h("fieldset",{class:"field"},h("legend",{},"گزینه‌ها"),h("p",{class:"muted",style:"margin:0 0 8px"},"دایرهٔ کنار پاسخ درست را انتخاب کن."),h("label",{class:"check"},tick,"گزینه‌ها به سه زبان نوشته شوند"),box,h("button",{type:"button",onclick:()=>{pull();rows.push({v:multi?{}:"",ok:false});dirty=true;draw()}},"افزودن گزینه")),
+ get:()=>{pull();return{options:rows.map(r=>r.v),answer_index:rows.findIndex(r=>r.ok)}}}}
+
+let uploads=0;function lock(){$("edFoot").querySelectorAll("button").forEach(b=>b.disabled=uploads>0||busy)}
+function edit(t,row){
+ const isNew=!row,r=row||{},f={};let build;
+ if(t==="learning_languages"){f.name=three("نام زبان",r.name);f.code=text("کد زبان، مثل de",r.code,{ltr:true,disabled:!isNew});f.flag=text("پرچم",r.flag);f.is_available=check("فعال است (اگر نه، «به‌زودی» نشان داده می‌شود)",r.is_available)}
+ if(t==="courses"){
+  if(!data.learning_languages.length)return toast("اول یک زبان بساز.");
+  f.title=three("عنوان دوره",r.title);f.subtitle=three("توضیح کوتاه",r.subtitle);f.target_language=pick("زبان آموزشی",r.target_language,data.learning_languages.map(l=>[l.code,fa(l.name)]));
+  const boxes=LEVELS.map(l=>[l,check(l,isNew||r.levels.includes(l))]);f.levels={el:h("fieldset",{class:"field"},h("legend",{},"سطح‌ها"),h("div",{style:"display:flex;gap:16px;flex-wrap:wrap"},boxes.map(b=>b[1].el))),get:()=>boxes.filter(b=>b[1].get()).map(b=>b[0])};
+  f.art=pick("طرح کنار دوره، وقتی عکس ندارد",r.art||"book",[["book","کتاب"],["gate","دروازه"],["cathedral","کلیسا"],["castle","قلعه"]]);f.image_url=media("عکس دوره",r.image_url,"image","حداکثر ۵۰ مگابایت.");f.is_available=check("فعال است (اگر نه، «به‌زودی» نشان داده می‌شود)",r.is_available)}
+ if(t==="lessons"){
+  if(!data.courses.length)return toast("اول یک دوره بساز.");
+  const lv=id=>{const c=data.courses.find(x=>x.id===id);return LEVELS.filter(l=>c.levels.includes(l)||l===r.level).map(l=>[l,l])},c0=r.course_id||fCourse||data.courses[0].id;
+  f.title=three("عنوان درس",r.title);f.course_id=pick("دوره",c0,data.courses.map(c=>[c.id,fa(c.title)]),id=>{const keep=f.level.get();f.level.input.replaceChildren(...lv(id).map(([v,n])=>h("option",{value:v,selected:v===keep},n)))});f.level=pick("سطح",r.level||fLevel,lv(c0));
+  f.german=text("جملهٔ آلمانی",r.german,{area:true,ltr:true});f.translation=three("ترجمه",r.translation);f.video_url=media("ویدئو",r.video_url,"video","بهترین نوع فایل MP4 است، حداکثر ۵۰ مگابایت. لینک صفحهٔ یوتیوب در برنامه پخش نمی‌شود.");f.duration_minutes=text("مدت به دقیقه",r.duration_minutes,{type:"number",min:"1",ltr:true})}
+ if(t==="exercises"){
+  if(!data.lessons.length)return toast("اول یک درس بساز.");
+  f.lesson_id=pick("درس",r.lesson_id||fLesson,lessonChoices().map(l=>[l.id,lessonName(l)]));f.skill=pick("مهارت",r.skill,Object.entries(SKILLS));f.prompt=three("سؤال",r.prompt);f.german=text("متن آلمانی (اختیاری)",r.german,{ltr:true});f.options=options(r.options,r.answer_index??-1);f.audio_url=media("صدا (اختیاری)",r.audio_url,"audio","حداکثر ۵۰ مگابایت. پخش صدا هنوز باید به برنامهٔ گوشی اضافه شود.")}
+ const err=h("p",{class:"err",role:"alert",hidden:true});
+ function collect(){const v={};for(const[k,x]of Object.entries(f)){if(k==="options")Object.assign(v,x.get());else v[k]=x.get()}
+  const full=o=>Object.keys(LANGS).every(l=>o[l]),main=v.name||v.title||v.prompt;
+  if(!full(main))throw"عنوان یا سؤال را به هر سه زبان بنویس.";
+  if(t==="learning_languages"){if(!/^[a-z]{2,3}$/.test(v.code))throw"کد زبان باید دو یا سه حرف کوچک انگلیسی باشد.";if(!isNew)delete v.code}
+  if(t==="courses"&&!v.levels.length)throw"حداقل یک سطح را انتخاب کن.";
+  if(t==="lessons"){if(!v.level)throw"سطح درس را انتخاب کن.";if(!v.german)throw"جملهٔ آلمانی را بنویس.";if(!full(v.translation))throw"ترجمه را به هر سه زبان بنویس.";const n=Number(v.duration_minutes);if(v.duration_minutes&&!(Number.isInteger(n)&&n>0))throw"مدت باید یک عدد کامل بزرگ‌تر از صفر باشد.";v.duration_minutes=v.duration_minutes?n:null}
+  if(t==="exercises"){if(v.options.some(o=>typeof o==="string"?!o:!full(o)))throw"همهٔ گزینه‌ها را کامل بنویس.";if(v.answer_index<0)throw"پاسخ درست را انتخاب کن.";v.german=v.german||null}
+  for(const k of["video_url","audio_url","image_url"])if(v[k]&&!/^https:\/\/\S+$/.test(v[k]))throw"لینک فایل باید با https:// شروع شود.";
+  return v}
+ async function save(publish){if(busy||uploads)return;err.hidden=true;let v;try{v=collect()}catch(m){if(typeof m!=="string")throw m;err.textContent=m;err.hidden=false;err.scrollIntoView({block:"nearest"});return}
+  if(publish!=null)v.is_published=publish;busy=true;lock();
+  try{
+   if(isNew){v.sort_order=1+Math.max(0,...siblings(t,v).filter(x=>t!=="lessons"||levelOf(x)<=levelOf(v)).map(x=>x.sort_order));const{data:n,error}=await db.from(t).insert(v).select().single();if(error)throw error;data[t].push(n);row=n}
+   else await patch(t,r[key(t)],v);
+   dirty=false;$("editor").close();toast(row.is_published?"ذخیره شد و در برنامه دیده می‌شود.":"پیش‌نویس ذخیره شد.");
+   try{await renumber(t,siblings(t,row))}catch(e){console.error(e);toast("ذخیره شد، ولی ترتیب مرتب نشد.")}
+  }catch(e){console.error(e);err.textContent=explain(e);err.hidden=false;err.scrollIntoView({block:"nearest"})}
+  finally{busy=false;lock();render()}}
+ $("edTitle").textContent=isNew?`${TABS[t].one} تازه`:`ویرایش ${TABS[t].one}`;
+ $("edBody").replaceChildren(err,...Object.values(f).map(x=>x.el));$("edBody").oninput=()=>dirty=true;
+ const b=(n,c,fn)=>h("button",{type:"button",class:c,onclick:fn},n);
+ $("edFoot").replaceChildren(...(r.is_published?[b("ذخیره","main",()=>save(null))]:[b("ذخیره و انتشار","main",()=>save(true)),b("ذخیرهٔ پیش‌نویس","",()=>save(false))]),b("انصراف","",closeEditor));
+ dirty=false;$("editor").showModal();$("edBody").scrollTop=0}
+async function closeEditor(){if(busy||uploads)return;if(dirty&&!await ask("تغییرها ذخیره نشده‌اند","اگر ببندی، تغییرهای این فرم از بین می‌رود.","بستن بدون ذخیره"))return;dirty=false;$("editor").close()}
+$("editor").addEventListener("cancel",e=>{if(e.target===$("editor")){e.preventDefault();closeEditor()}});
+$("editor").querySelector("form").addEventListener("submit",e=>e.preventDefault());
+$("add").onclick=()=>edit(tab,null);
+addEventListener("beforeunload",e=>{if(dirty||uploads)e.preventDefault()});
+
+function showLogin(msg){$("app").hidden=true;$("login").hidden=false;$("loginErr").hidden=!msg;$("loginErr").textContent=msg||""}
+async function enter(){
+ const{data:ok,error}=await db.rpc("am_i_admin");
+ if(error){showLogin(explain(error));return}
+ if(!ok){await db.auth.signOut({scope:"local"});showLogin("این حساب اجازهٔ مدیریت محتوا را ندارد.");return}
+ try{await loadAll()}catch(e){console.error(e);showLogin(explain(e));return}
+ $("login").hidden=true;$("app").hidden=false;render()}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button");b.disabled=true;$("loginErr").hidden=true;
+ try{const{error}=await db.auth.signInWithPassword({email:f.email.value.trim(),password:f.password.value});
+  if(error)showLogin(error.code==="invalid_credentials"?"ایمیل یا رمز درست نیست.":explain(error));else{f.password.value="";await enter()}}finally{b.disabled=false}});
+$("logout").onclick=async()=>{await db.auth.signOut({scope:"local"});showLogin()};
+db.auth.getSession().then(({data:{session}})=>session?enter():showLogin());
+</script>
+</body>
+</html>
