@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b0d33">
+<title>معلم ما شو | GMS TEACH</title>
+<style>
+/* Change these colours to restyle both panels. */
+:root{--bg:#1b0d33;--panel:#29164a;--soft:#38215f;--line:#553b82;--field:#1f1039;--text:#f8f3ff;--muted:#c6b6e2;--gold:#f0c456;--on-gold:#2a1600;--ok:#8fe6bd;--warn:#ffd27a;--bad:#ff9db4;--info:#a9ccff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--text);background:var(--bg);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+button:hover{border-color:var(--gold)}button:disabled{opacity:.5;cursor:not-allowed}
+button.main{background:var(--gold);border-color:var(--gold);color:var(--on-gold);font-weight:700}
+button.bad{color:var(--bad)}button.link{background:none;border:0;padding:8px;text-decoration:underline}
+main:focus{outline:0}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;background:var(--field);border:1px solid var(--line);border-radius:10px}
+textarea{min-height:88px;resize:vertical}input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--gold)}
+a{color:var(--gold)}h1,h2,h3,p{margin:0}h1{font-size:24px}h2{font-size:19px}h3{font-size:16px}
+.wrap{max-width:960px;margin:auto;padding:16px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.brand{font-weight:700;color:var(--gold);text-decoration:none;font-size:18px}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav button[aria-current=page]{border-color:var(--gold);color:var(--gold)}
+.stack{display:grid;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.stack{gap:12px}.narrow{max-width:460px;margin-inline:auto}
+.hero{padding:28px 0 8px;display:grid;gap:12px}.hero h1{font-size:34px;color:var(--gold)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.steps b{color:var(--gold);display:block}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.counts button{display:grid;padding:14px;text-align:start}.counts strong{font-size:28px;color:var(--gold);line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
+.item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.item:first-child{border-top:0}
+.item>div:first-child{min-width:0;flex:1 1 220px;overflow-wrap:anywhere}
+.muted{color:var(--muted);font-size:14px}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{padding:2px 12px;border-radius:99px;font-size:13px;border:1px solid;white-space:nowrap}
+.tag.draft{color:var(--muted)}.tag.in_review,.tag.pending{color:var(--info)}.tag.needs_changes{color:var(--warn)}.tag.approved,.tag.published{color:var(--ok)}.tag.rejected{color:var(--bad)}
+.note{border:1px solid var(--warn);border-radius:12px;padding:12px 14px}.err{border:1px solid var(--bad);color:var(--bad);border-radius:12px;padding:10px 14px}
+label.f{display:grid;gap:4px}label.f>span,legend{font-weight:700}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+fieldset{border:0;padding:0;margin:0;min-width:0}.check{display:flex;gap:10px;align-items:center;min-height:44px}
+.word{display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line)}.word .wide{grid-column:1/-1;display:flex;gap:8px}
+.ltr{direction:ltr;text-align:left}.ltr::placeholder{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:24px 0}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--on-gold);padding:10px 18px;border-radius:12px;z-index:9;width:max-content;max-width:90vw}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(420px,calc(100vw - 24px));padding:20px}dialog::backdrop{background:#0009}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.counts,.two{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.word{grid-template-columns:90px 1fr}.word .meaning{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="#home">GMS TEACH</a><nav id="nav" aria-label="بخش‌ها"></nav></header>
+<main id="main" tabindex="-1"><p class="empty">در حال باز شدن…</p></main>
+</div>
+<dialog id="ask"><form method="dialog" class="stack"><h2 id="askTitle"></h2><p id="askText"></p><div class="row"><button class="main" value="yes" id="askYes"></button><button value="no">انصراف</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/vendor/supabase-js-2.121.0.js"></script>
+<script>
+"use strict";
+// The publishable key is meant to be public. Row security and triggers in Supabase decide who may do what.
+const SB_URL="https://cjthxjtmqufvqkoxulox.supabase.co",SB_KEY="sb_publishable_mepSg2Agg-L0A9QYfAxQKg_7zxZ5-gn";
+const db=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce"}});
+
+// Temporary text until the teaching method is written down.
+const GUIDE=["هر درس فقط یک موضوع داشته باشد.","لغت‌ها را با آرتیکل و یک جملهٔ نمونه بنویس.","ویدیو باید صدای واضح داشته باشد و موسیقی یا تصویر دیگران در آن نباشد.","این راهنما موقت است و کامل‌تر می‌شود."];
+const LEVELS=["A1","A2","B1","B2","C1"],LANGS={fa:"فارسی",en:"انگلیسی",tr:"ترکی"};
+const GERMAN={A2:"A2",B1:"B1",B2:"B2",C1:"C1",C2:"C2",native:"زبان مادری"};
+const STATUS={draft:"پیش‌نویس",in_review:"در حال بررسی",needs_changes:"نیاز به اصلاح",approved:"تأییدشده",published:"منتشرشده",rejected:"ردشده"};
+const APP_STATUS={pending:"در انتظار",approved:"قبول‌شده",rejected:"ردشده"};
+const CHECKS={german:"آلمانی درست است",sound:"صدا واضح است",method:"مطابق الگوی ماست",rights:"موسیقی یا تصویر دیگران ندارد"};
+const EDITABLE=["draft","needs_changes"];
+
+let user=null,isAdmin=false,application=null,settings=null,dirty=false,busy=false,view=0;
+const $=id=>document.getElementById(id);
+function h(tag,props={},...kids){const e=document.createElement(tag);
+ for(const[k,v]of Object.entries(props)){if(v==null)continue;if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k in e&&k!=="list")e[k]=v;else e.setAttribute(k,v)}
+ e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+const num=n=>Number(n).toLocaleString("fa-IR");
+const day=d=>d?new Date(d).toLocaleDateString("fa-IR"):"";
+const tag=(s,names)=>h("span",{class:"tag "+s},names[s]);
+let toastTimer;function toast(m){$("toast").textContent=m;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,4000)}
+function ask(title,text,yes){return new Promise(r=>{const d=$("ask");$("askTitle").textContent=title;$("askText").textContent=text;$("askYes").textContent=yes;d.returnValue="no";d.onclose=()=>r(d.returnValue==="yes");d.showModal()})}
+function explain(e){const c=e&&e.code,m=(e&&e.message)||"";
+ if(c==="invalid_credentials")return"ایمیل یا رمز درست نیست.";
+ if(c==="email_not_confirmed")return"اول روی لینکی که به ایمیلت فرستاده شده بزن.";
+ if(c==="weak_password")return"رمز ضعیف است. یک رمز بلندتر انتخاب کن.";
+ if(c==="signup_disabled")return"ثبت‌نام فعلاً بسته است.";
+ if(c==="user_already_exists"||c==="email_exists")return"با این ایمیل قبلاً حساب ساخته شده. وارد شو.";
+ if(c==="over_email_send_rate_limit"||c==="over_request_rate_limit")return"تعداد تلاش‌ها زیاد شد. کمی بعد دوباره امتحان کن.";
+ if(c==="email_address_not_authorized")return"فعلاً نمی‌توانیم به این ایمیل پیام بفرستیم. ثبت‌نام معلم‌ها هنوز باز نشده است.";
+ if(c==="42501")return"اجازهٔ این کار را نداری، یا وضعیت آن عوض شده. صفحه را تازه کن.";
+ if(c==="23514")return"اطلاعات کامل یا درست نیست. خانه‌ها را دوباره ببین.";
+ if(/fetch|network/i.test(m))return"اتصال اینترنت برقرار نیست. دوباره امتحان کن.";
+ return"انجام نشد. دوباره امتحان کن."}
+async function run(fn){if(busy)return;busy=true;document.body.style.cursor="progress";
+ try{await fn()}catch(e){console.error(e);toast(explain(e))}finally{busy=false;document.body.style.cursor=""}}
+async function q(p){const{data,error}=await p;if(error)throw error;return data}
+// An update that the rules hide returns no rows and no error, so check the count.
+async function save(table,key,id,values){const r=await q(db.from(table).update(values).eq(key,id).select());if(!r.length)throw{code:"42501"};return r[0]}
+const goodUrl=u=>{try{return new URL(u).protocol==="https:"&&!/\s/.test(u)}catch{return false}};
+const extLink=(u,text)=>goodUrl(u)?h("a",{href:u,target:"_blank",rel:"noopener noreferrer"},text):h("span",{class:"muted"},"لینک ندارد");
+const go=r=>{if(location.hash==="#"+r)route();else location.hash=r};
+
+function field(label,control,hint){return h("label",{class:"f"},h("span",{},label),control,hint&&h("small",{class:"muted"},hint))}
+function options(pairs,value){return pairs.map(([v,n])=>h("option",{value:v,selected:v===value},n))}
+function errorBox(){return h("p",{class:"err",role:"alert",hidden:true})}
+function showError(box,text){box.textContent=text;box.hidden=!text;if(text)box.scrollIntoView({block:"center"})}
+
+async function loadMe(){const{data:{session}}=await db.auth.getSession();user=session?session.user:null;isAdmin=false;application=null;
+ if(user){const[admin,app]=await Promise.all([q(db.rpc("am_i_admin")),q(db.from("teacher_applications").select("*").eq("user_id",user.id).maybeSingle())]);isAdmin=admin===true;application=app}}
+function nav(page){const b=(r,t)=>h("button",{"aria-current":page===r?"page":null,onclick:()=>go(r)},t);
+ $("nav").replaceChildren(...[b("home","معرفی"),user&&b("teacher","پنل معلم"),isAdmin&&b("admin","پنل مدیریت"),
+  user?h("button",{onclick:async()=>{if(dirty&&!await ask("خروج","تغییرهای ذخیره‌نشده از بین می‌روند.","خارج شو"))return;dirty=false;await db.auth.signOut({scope:"local"});go("home")}},"خروج"):b("login","ورود")].filter(Boolean))}
+
+/* Public pages */
+function homePage(){return h("div",{class:"stack"},
+ h("section",{class:"hero"},h("h1",{},"معلم ما شو"),h("p",{},"با ما آلمانی درس بده. تو درس را می‌سازی، ما بررسی می‌کنیم و ویدیوی تأییدشده را در کانال یوتیوب GMS TEACH می‌گذاریم."),h("div",{class:"row"},h("button",{class:"main",onclick:()=>go("teacher")},"درخواست همکاری"))),
+ h("section",{class:"steps"},[["درخواست بده","فرم کوتاه را پر کن و یک ویدیوی نمونه بفرست."],["درس بساز","لغت، گرامر و لینک ویدیو را وارد کن."],["منتشر می‌شود","بعد از تأیید، ویدیو در یوتیوب ما می‌آید."]].map(([a,b])=>h("div",{class:"card"},h("b",{},a),b))),
+ h("section",{class:"card stack"},h("h2",{},"سؤال‌های رایج"),
+  h("div",{},h("h3",{},"چه کسی می‌تواند معلم شود؟"),h("p",{class:"muted"},"کسی که آلمانی خوب بلد است و می‌تواند آن را به فارسی، انگلیسی یا ترکی توضیح دهد.")),
+  h("div",{},h("h3",{},"ویدیو را چطور بفرستم؟"),h("p",{class:"muted"},"ویدیو را در Google Drive یا جای مشابه بگذار و لینکش را در فرم درس وارد کن.")),
+  h("div",{},h("h3",{},"شرایط همکاری چیست؟"),h("p",{class:"muted"},"شرایط همکاری پیش از شروع کار اعلام می‌شود."))))}
+
+function loginPage(){let signup=false;const box=h("section",{class:"card stack narrow"});
+ function draw(){const err=errorBox();const form=h("form",{class:"stack",novalidate:true,onsubmit:e=>{e.preventDefault();showError(err,"");
+   const email=form.email.value.trim(),password=form.password.value;
+   if(!/^\S+@\S+\.\S+$/.test(email))return showError(err,"ایمیل را درست وارد کن.");
+   if(!password||(signup&&password.length<8))return showError(err,signup?"رمز باید حداقل ۸ حرف باشد.":"رمز را وارد کن.");
+   run(async()=>{try{
+     if(signup){const{data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/teacher.html"}});if(error)throw error;
+      if(!data.session){box.replaceChildren(h("h1",{},"ایمیلت را ببین"),h("p",{},"اگر این ایمیل قبلاً حساب نداشته، یک لینک تأیید به آن می‌آید. روی لینک بزن و بعد وارد شو."),h("button",{onclick:()=>{signup=false;draw()}},"رفتن به ورود"));return}}
+     else{const{error}=await db.auth.signInWithPassword({email,password});if(error)throw error}
+     await loadMe();go(isAdmin?"admin":"teacher")}catch(x){showError(err,explain(x))}})}},
+   err,field("ایمیل",h("input",{class:"ltr",name:"email",type:"email",autocomplete:"username"})),field("رمز",h("input",{class:"ltr",name:"password",type:"password",autocomplete:signup?"new-password":"current-password"}),signup?"حداقل ۸ حرف":null),
+   h("button",{class:"main"},signup?"ساخت حساب":"ورود"));
+  const google=settings&&settings.external&&settings.external.google&&h("button",{onclick:()=>run(async()=>{const{error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/teacher.html"}});if(error)throw error})},"ورود با Google");
+  box.replaceChildren(...[h("h1",{},signup?"ساخت حساب معلم":"ورود"),google,form,!(settings&&settings.disable_signup)&&h("button",{class:"link",onclick:()=>{signup=!signup;draw()}},signup?"حساب دارم، می‌خواهم وارد شوم":"حساب ندارم، می‌خواهم ثبت‌نام کنم")].filter(Boolean))}
+ draw();return box}
+
+function applyPage(){const a=application||{full_name:"",country:"",german_level:"B2",experience:"",explain_languages:["fa"],sample_video_url:""},err=errorBox();
+ const form=h("form",{class:"card stack",novalidate:true,oninput:()=>dirty=true,onsubmit:e=>{e.preventDefault();showError(err,"");
+  const v={full_name:form.full_name.value.trim(),country:form.country.value.trim(),german_level:form.german_level.value,experience:form.experience.value.trim(),explain_languages:[...form.querySelectorAll("[name=lang]:checked")].map(x=>x.value),sample_video_url:form.sample_video_url.value.trim()};
+  if(v.full_name.length<2)return showError(err,"نامت را وارد کن.");
+  if(v.country.length<2)return showError(err,"کشور را وارد کن.");
+  if(!v.explain_languages.length)return showError(err,"حداقل یک زبان توضیح را انتخاب کن.");
+  if(!goodUrl(v.sample_video_url))return showError(err,"لینک ویدیوی نمونه درست نیست. لینک باید با https شروع شود.");
+  run(async()=>{application=application?await save("teacher_applications","user_id",user.id,{...v,status:"pending"}):(await q(db.from("teacher_applications").insert(v).select()))[0];dirty=false;toast("درخواستت فرستاده شد.");go("teacher")})}},
+  h("h1",{},"درخواست همکاری"),application&&application.status==="rejected"&&application.admin_note&&h("div",{class:"note pre"},h("b",{},"یادداشت مدیر: "),application.admin_note),err,
+  h("div",{class:"two"},field("نام",h("input",{name:"full_name",value:a.full_name,maxLength:120,autocomplete:"name"})),field("کشور",h("input",{name:"country",value:a.country,maxLength:80,autocomplete:"country-name"}))),
+  field("سطح آلمانی",h("select",{name:"german_level"},options(Object.entries(GERMAN),a.german_level))),
+  h("fieldset",{},h("legend",{},"به چه زبانی توضیح می‌دهی؟"),h("div",{class:"row"},Object.entries(LANGS).map(([k,n])=>h("label",{class:"check"},h("input",{type:"checkbox",name:"lang",value:k,checked:a.explain_languages.includes(k)}),n)))),
+  field("سابقهٔ تدریس",h("textarea",{name:"experience",value:a.experience,maxLength:2000}),"اگر سابقه نداری، خالی بگذار."),
+  field("لینک ویدیوی نمونه",h("input",{class:"ltr",name:"sample_video_url",type:"url",value:a.sample_video_url,maxLength:500,placeholder:"https://"}),"یک ویدیوی کوتاه از تدریس خودت. لینک باید برای همه باز شود."),
+  h("div",{},h("button",{class:"main"},"فرستادن درخواست")));return form}
+
+/* Teacher panel */
+async function teacherPage(){
+ if(!application)return applyPage();
+ if(application.status==="pending")return h("section",{class:"card stack"},h("div",{class:"row between"},h("h1",{},"درخواستت رسید"),tag("pending",APP_STATUS)),h("p",{},"مدیر آن را بررسی می‌کند. بعد از قبول شدن، همین‌جا می‌توانی درس بسازی."));
+ if(application.status==="rejected")return h("section",{class:"card stack"},h("div",{class:"row between"},h("h1",{},"درخواستت قبول نشد"),tag("rejected",APP_STATUS)),application.admin_note&&h("div",{class:"note pre"},application.admin_note),h("div",{},h("button",{class:"main",onclick:()=>go("apply")},"اصلاح و درخواست دوباره")));
+ const rows=await q(db.from("teacher_lessons").select("id,title,level,topic,status,views,updated_at").eq("teacher_id",user.id).order("updated_at",{ascending:false}).limit(500));
+ return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},"درس‌های من"),h("button",{class:"main",onclick:()=>go("lesson/new")},"درس جدید")),
+  h("section",{class:"card"},rows.length?rows.map(l=>h("div",{class:"item"},h("div",{},h("b",{},l.title),h("div",{class:"muted"},[l.level,l.topic,l.status==="published"?`${num(l.views)} بازدید`:"",day(l.updated_at)].filter(Boolean).join(" · "))),h("div",{class:"row"},tag(l.status,STATUS),h("button",{onclick:()=>go("lesson/"+l.id)},EDITABLE.includes(l.status)?"ویرایش":"دیدن")))):h("p",{class:"empty"},"هنوز درسی نساخته‌ای. با «درس جدید» شروع کن.")))}
+
+function lessonView(l){const g=l.grammar||{};return[
+ h("section",{class:"card stack"},h("h2",{},"ویدیو"),h("p",{},extLink(l.video_url,"باز کردن ویدیو")),h("p",{class:"muted"},l.own_work?"معلم تأیید کرده که ویدیو کار خودش است و جای دیگری منتشر نشده.":"معلم هنوز تأیید نکرده که ویدیو کار خودش است.")),
+ h("section",{class:"card"},h("h2",{},`لغت‌ها (${num(l.words.length)})`),l.words.length?l.words.map(w=>h("div",{class:"item"},h("div",{},h("bdi",{lang:"de"},h("b",{},[w.article,w.de].filter(Boolean).join(" "))),w.example&&h("div",{class:"muted"},h("bdi",{lang:"de"},w.example))),h("span",{},w.meaning||""))):h("p",{class:"empty"},"لغتی ندارد.")),
+ h("section",{class:"card stack"},h("h2",{},"گرامر"),g.title||g.explanation||g.examples?[h("h3",{},g.title||""),h("p",{class:"pre"},g.explanation||""),g.examples&&h("p",{class:"pre ltr",lang:"de"},g.examples)]:h("p",{class:"empty"},"گرامری ندارد."))]}
+
+async function lessonPage(id){
+ if(!application||application.status!=="approved"){go("teacher");return null}
+ let l=id==="new"?{title:"",level:"A1",topic:"",explain_language:application.explain_languages[0],words:[],grammar:{},video_url:"",own_work:false,status:"draft",admin_note:""}:await q(db.from("teacher_lessons").select("*").eq("id",id).eq("teacher_id",user.id).maybeSingle());
+ if(!l)return h("p",{class:"card empty"},"این درس پیدا نشد.");
+ const head=h("div",{class:"row between"},h("h1",{},id==="new"?"درس جدید":l.title),h("div",{class:"row"},tag(l.status,STATUS),h("button",{onclick:()=>go("teacher")},"برگشت")));
+ const note=l.admin_note&&h("div",{class:"note pre"},h("b",{},"یادداشت مدیر: "),l.admin_note);
+ if(!EDITABLE.includes(l.status))return h("div",{class:"stack"},head,note,l.status==="published"&&h("section",{class:"card"},extLink(l.youtube_url,"دیدن در یوتیوب"),` · ${num(l.views)} بازدید`),lessonView(l));
+ const err=errorBox(),words=h("div",{}),g=l.grammar||{};
+ const addWord=(w={})=>{const row=h("div",{class:"word"},h("select",{class:"ltr","aria-label":"آرتیکل","data-k":"article"},options([["","–"],["der","der"],["die","die"],["das","das"]],w.article||"")),h("input",{class:"ltr",lang:"de","aria-label":"کلمهٔ آلمانی",placeholder:"Haus","data-k":"de",value:w.de||"",maxLength:120}),h("input",{class:"meaning",dir:"auto","aria-label":"معنی",placeholder:"معنی","data-k":"meaning",value:w.meaning||"",maxLength:200}),
+   h("div",{class:"wide"},h("input",{class:"ltr",lang:"de","aria-label":"جملهٔ نمونه",placeholder:"Das Haus ist groß.","data-k":"example",value:w.example||"",maxLength:300}),h("button",{type:"button",class:"bad",onclick:()=>{row.remove();dirty=true}},"حذف")));words.append(row);return row};
+ (l.words.length?l.words:[{}]).forEach(addWord);
+ const form=h("form",{class:"stack",novalidate:true,oninput:()=>dirty=true,onsubmit:e=>{e.preventDefault();store(true)}},err,
+  h("section",{class:"card stack"},field("عنوان درس",h("input",{name:"title",value:l.title,maxLength:200,dir:"auto"})),h("div",{class:"two"},field("سطح",h("select",{name:"level"},options(LEVELS.map(x=>[x,x]),l.level))),field("زبان توضیح",h("select",{name:"explain_language"},options(Object.entries(LANGS),l.explain_language)))),field("موضوع",h("input",{name:"topic",value:l.topic,maxLength:200,dir:"auto",placeholder:"مثلاً خانه و خانواده"}))),
+  h("section",{class:"card stack"},h("h2",{},"لغت‌ها"),words,h("div",{},h("button",{type:"button",onclick:()=>{addWord().querySelector("select").focus();dirty=true}},"اضافه کردن لغت"))),
+  h("section",{class:"card stack"},h("h2",{},"گرامر"),field("عنوان",h("input",{name:"g_title",value:g.title||"",maxLength:200,dir:"auto"})),field("توضیح",h("textarea",{name:"g_explanation",value:g.explanation||"",maxLength:8000,dir:"auto"})),field("مثال‌ها",h("textarea",{class:"ltr",lang:"de",name:"g_examples",value:g.examples||"",maxLength:4000}),"هر مثال در یک خط.")),
+  h("section",{class:"card stack"},h("h2",{},"ویدیو"),field("لینک ویدیو",h("input",{class:"ltr",name:"video_url",type:"url",value:l.video_url,maxLength:500,placeholder:"https://drive.google.com/…"}),"ویدیو را در Google Drive بگذار و دسترسی لینک را برای همه باز کن."),h("label",{class:"check"},h("input",{type:"checkbox",name:"own_work",checked:l.own_work}),"این ویدیو کار خودم است و جای دیگری منتشر نشده.")),
+  h("div",{class:"row"},h("button",{class:"main"},"فرستادن برای بررسی"),h("button",{type:"button",onclick:()=>store(false)},"ذخیرهٔ پیش‌نویس"),id!=="new"&&l.status==="draft"&&h("button",{type:"button",class:"bad",onclick:async()=>{if(await ask("حذف درس","این پیش‌نویس برای همیشه پاک می‌شود.","حذف کن"))run(async()=>{const r=await q(db.from("teacher_lessons").delete().eq("id",id).select("id"));if(!r.length)throw{code:"42501"};dirty=false;toast("درس حذف شد.");go("teacher")})}},"حذف درس")));
+ function read(){const t=n=>form[n].value.trim();return{title:t("title"),level:form.level.value,topic:t("topic"),explain_language:form.explain_language.value,video_url:t("video_url"),own_work:form.own_work.checked,grammar:{title:t("g_title"),explanation:t("g_explanation"),examples:t("g_examples")},
+  words:[...words.children].map(r=>Object.fromEntries([...r.querySelectorAll("[data-k]")].map(x=>[x.dataset.k,x.value.trim()]))).filter(w=>w.de||w.meaning||w.example)}}
+ function store(send){showError(err,"");const v=read();
+  if(!v.title)return showError(err,"عنوان درس را بنویس.");
+  if(v.video_url&&!goodUrl(v.video_url))return showError(err,"لینک ویدیو درست نیست. لینک باید با https شروع شود.");
+  if(send){if(v.words.some(w=>!w.de||!w.meaning))return showError(err,"برای هر لغت، هم کلمهٔ آلمانی و هم معنی را بنویس.");
+   if(!v.words.length&&!v.grammar.title)return showError(err,"حداقل یک لغت یا یک بخش گرامر لازم است.");
+   if(!v.video_url)return showError(err,"لینک ویدیو را وارد کن.");
+   if(!v.own_work)return showError(err,"تأیید کن که ویدیو کار خودت است.");
+   v.status="in_review"}
+  run(async()=>{const r=id==="new"?(await q(db.from("teacher_lessons").insert(v).select()))[0]:await save("teacher_lessons","id",id,v);dirty=false;toast(send?"درس برای بررسی فرستاده شد.":"ذخیره شد.");
+   if(send)go("teacher");else if(id==="new")location.replace("#lesson/"+r.id)})}
+ return h("div",{class:"stack"},head,note,h("section",{class:"card"},h("h2",{},"راهنمای ساخت درس"),h("ul",{class:"muted"},GUIDE.map(x=>h("li",{},x)))),form)}
+
+/* Management panel */
+const count=async(t,s)=>{const{count:c,error}=await db.from(t).select("*",{count:"exact",head:true}).eq("status",s);if(error)throw error;return c};
+function lessonRows(rows,empty){return rows.length?rows.map(l=>h("div",{class:"item"},h("div",{},h("b",{},l.title),h("div",{class:"muted"},[l.teacher_applications&&l.teacher_applications.full_name,l.level,l.status==="published"?`${num(l.views)} بازدید`:"",day(l.submitted_at)].filter(Boolean).join(" · "))),h("div",{class:"row"},tag(l.status,STATUS),h("button",{onclick:()=>go("review/"+l.id)},l.status==="in_review"?"بررسی":"باز کردن")))):h("p",{class:"empty"},empty)}
+const lessonList=(s,n)=>q(db.from("teacher_lessons").select("id,title,level,status,views,submitted_at,teacher_applications(full_name)").eq("status",s).order("submitted_at",{ascending:s==="in_review"}).limit(n));
+async function adminPage(){const[a,b,c,d,rows]=await Promise.all([count("teacher_applications","pending"),count("teacher_lessons","in_review"),count("teacher_lessons","approved"),count("teacher_applications","approved"),lessonList("in_review",5)]);
+ const box=(n,t,r)=>h("button",{onclick:()=>go(r)},h("strong",{},num(n)),t);
+ return h("div",{class:"stack"},h("h1",{},"پنل مدیریت"),h("section",{class:"counts"},box(a,"درخواست جدید","applications/pending"),box(b,"درس منتظر بررسی","lessons/in_review"),box(c,"آمادهٔ انتشار","lessons/approved"),box(d,"معلم","applications/approved")),
+  h("section",{class:"card"},h("div",{class:"row between"},h("h2",{},"منتظر بررسی"),h("button",{onclick:()=>go("lessons/in_review")},"همهٔ درس‌ها")),lessonRows(rows,"درسی منتظر بررسی نیست.")))}
+const filters=(base,names,now)=>h("div",{class:"row"},Object.entries(names).map(([k,n])=>h("button",{"aria-pressed":String(k===now),class:k===now?"main":"",onclick:()=>go(base+"/"+k)},n)));
+async function lessonsPage(s){const{draft,...names}=STATUS;if(!names[s])s="in_review";const rows=await lessonList(s,200);
+ return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},"درس‌های معلم‌ها"),h("button",{onclick:()=>go("admin")},"برگشت")),filters("lessons",names,s),h("section",{class:"card"},lessonRows(rows,"در این بخش درسی نیست.")))}
+async function applicationsPage(s){if(!APP_STATUS[s])s="pending";const rows=await q(db.from("teacher_applications").select("*").eq("status",s).order("created_at").limit(200));
+ const decide=(a,status,note)=>run(async()=>{await save("teacher_applications","user_id",a.user_id,{status,admin_note:note});if(a.user_id===user.id)await loadMe();toast(status==="approved"?"معلم قبول شد.":"ثبت شد.");await route()});
+ return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},"درخواست معلم‌ها"),h("button",{onclick:()=>go("admin")},"برگشت")),filters("applications",APP_STATUS,s),
+  rows.length?rows.map(a=>{const note=h("textarea",{value:a.admin_note,maxLength:2000});return h("section",{class:"card stack"},h("div",{class:"row between"},h("h2",{},a.full_name),tag(a.status,APP_STATUS)),
+   h("p",{class:"muted"},[a.country,"آلمانی: "+GERMAN[a.german_level],"توضیح به "+a.explain_languages.map(x=>LANGS[x]).join("، "),day(a.created_at)].join(" · ")),a.email&&h("p",{},h("bdi",{},a.email)),a.experience&&h("p",{class:"pre"},a.experience),h("p",{},extLink(a.sample_video_url,"دیدن ویدیوی نمونه")),
+   field("یادداشت برای معلم",note),h("div",{class:"row"},a.status!=="approved"&&h("button",{class:"main",onclick:()=>decide(a,"approved",note.value.trim())},"قبول"),a.status==="pending"&&h("button",{class:"bad",onclick:()=>decide(a,"rejected",note.value.trim())},"رد"),
+    a.status==="approved"&&h("button",{class:"bad",onclick:async()=>{if(await ask("لغو همکاری",`${a.full_name} دیگر نمی‌تواند درس بسازد. درس‌هایش می‌مانند.`,"لغو کن"))decide(a,"rejected",note.value.trim())}},"لغو همکاری")))}):h("p",{class:"card empty"},"در این بخش درخواستی نیست."))}
+async function reviewPage(id){const l=await q(db.from("teacher_lessons").select("*,teacher_applications(full_name,email)").eq("id",id).maybeSingle());
+ if(!l)return h("p",{class:"card empty"},"این درس پیدا نشد.");
+ const t=l.teacher_applications||{},err=errorBox(),note=h("textarea",{value:l.admin_note,maxLength:2000}),boxes=Object.entries(CHECKS).map(([k,n])=>h("label",{class:"check"},h("input",{type:"checkbox",value:k,checked:l.checks.includes(k)}),n));
+ const act=(values,msg)=>run(async()=>{try{await save("teacher_lessons","id",id,values);toast(msg);await route()}catch(e){showError(err,explain(e))}});
+ const checks=()=>boxes.map(b=>b.firstChild).filter(b=>b.checked).map(b=>b.value);
+ const sendBack=h("button",{onclick:()=>{const n=note.value.trim();if(!n)return showError(err,"برای معلم بنویس چه چیزی را اصلاح کند.");act({status:"needs_changes",admin_note:n,checks:checks()},"برای اصلاح به معلم برگشت.")}},"نیاز به اصلاح");
+ let panel=null;
+ if(l.status==="in_review")panel=[h("h2",{},"نتیجهٔ بررسی"),err,h("div",{},boxes),field("یادداشت برای معلم",note),h("div",{class:"row"},
+   h("button",{class:"main",onclick:()=>{const c=checks();if(c.length<boxes.length)return showError(err,"برای تأیید، همهٔ موردهای چک‌لیست باید تیک داشته باشند.");act({status:"approved",checks:c,admin_note:note.value.trim()},"درس تأیید شد.")}},"تأیید"),sendBack,
+   h("button",{class:"bad",onclick:async()=>{if(await ask("رد درس","معلم دیگر نمی‌تواند این درس را تغییر دهد.","رد کن"))act({status:"rejected",checks:checks(),admin_note:note.value.trim()},"درس رد شد.")}},"رد"))];
+ else if(l.status==="approved"||l.status==="published"){const live=l.status==="published",yt=h("input",{class:"ltr",type:"url",value:l.youtube_url,placeholder:"https://youtu.be/…"}),views=h("input",{class:"ltr",type:"number",min:0,step:1,value:l.views});
+  panel=[h("h2",{},live?"منتشر شده در یوتیوب":"انتشار در یوتیوب"),err,!live&&h("p",{class:"muted"},"ویدیو را خودت در یوتیوب بگذار و لینکش را اینجا ثبت کن."),field("لینک یوتیوب",yt),field("تعداد بازدید",views),h("div",{class:"row"},h("button",{class:"main",onclick:()=>{const u=yt.value.trim(),n=Number(views.value);
+    if(!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/.test(u))return showError(err,"لینک یوتیوب درست نیست.");if(views.value===""||!Number.isInteger(n)||n<0||n>2000000000)return showError(err,"تعداد بازدید باید یک عدد باشد.");act({status:"published",youtube_url:u,views:n},live?"ذخیره شد.":"درس منتشرشده ثبت شد.")}},live?"ذخیره":"ثبت انتشار"),
+    live&&h("button",{onclick:()=>act({status:"approved"},"از حالت منتشرشده بیرون آمد.")},"برگشت به تأییدشده")),!live&&[field("یادداشت برای معلم",note),h("div",{},sendBack)]]}
+ else if(l.status==="rejected")panel=[h("h2",{},"این درس رد شده"),err,field("یادداشت برای معلم",note),h("div",{},sendBack)];
+ else panel=[h("h2",{},"منتظر معلم"),h("p",{class:"muted pre"},l.admin_note||"معلم هنوز این درس را نفرستاده.")];
+ return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},l.title),h("div",{class:"row"},tag(l.status,STATUS),h("button",{onclick:()=>go("lessons/"+(l.status==="draft"?"in_review":l.status))},"برگشت"))),
+  h("p",{class:"muted"},[t.full_name,l.level,l.topic,"توضیح به "+LANGS[l.explain_language]].filter(Boolean).join(" · ")),lessonView(l),h("section",{class:"card stack"},panel.flat()))}
+
+/* Routing */
+const PAGES={home:[homePage,"home"],login:[loginPage,"login"],teacher:[teacherPage,"teacher","user"],apply:[applyPage,"teacher","user"],lesson:[lessonPage,"teacher","user"],admin:[adminPage,"admin","admin"],lessons:[lessonsPage,"admin","admin"],applications:[applicationsPage,"admin","admin"],review:[reviewPage,"admin","admin"]};
+let current="";
+async function route(){const hash=location.hash.slice(1)||"home";
+ if(dirty&&hash!==current){if(!await ask("تغییرها ذخیره نشده","اگر بروی، نوشته‌های این صفحه از بین می‌روند.","برو")){history.replaceState(null,"","#"+current);return}dirty=false}
+ const[name,arg]=hash.split("/"),[page,section,need]=PAGES[name]||PAGES.home,mine=++view;current=hash;
+ try{if(need&&!user){location.replace("#login");return}
+  if(name==="login"&&user){location.replace(isAdmin?"#admin":"#teacher");return}
+  if(name==="apply"&&application&&application.status!=="rejected"){location.replace("#teacher");return}
+  if(need==="admin"&&!isAdmin){nav("");$("main").replaceChildren(h("p",{class:"card empty"},"این بخش فقط برای مدیر است."));return}
+  if(name==="teacher"&&user)application=await q(db.from("teacher_applications").select("*").eq("user_id",user.id).maybeSingle());
+  const content=await page(arg);if(mine!==view||!content)return;nav(section);$("main").replaceChildren(content);window.scrollTo(0,0);$("main").focus({preventScroll:true})}
+ catch(e){console.error(e);if(mine===view){nav(section);$("main").replaceChildren(h("section",{class:"card stack"},h("p",{},explain(e)),h("div",{},h("button",{class:"main",onclick:route},"دوباره امتحان کن"))))}}}
+addEventListener("hashchange",route);
+addEventListener("beforeunload",e=>{if(dirty)e.preventDefault()});
+// Supabase holds a lock while it runs this callback, so other calls must wait until it returns.
+db.auth.onAuthStateChange((event,session)=>{const id=session?session.user.id:null;if(event==="INITIAL_SESSION"||id===(user&&user.id))return;setTimeout(async()=>{try{await loadMe()}catch(e){console.error(e)}route()})});
+(async()=>{try{[settings]=await Promise.all([fetch(SB_URL+"/auth/v1/settings",{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():null).catch(()=>null),loadMe()])}catch(e){console.error(e);toast(explain(e))}route()})();
+</script>
+</body>
+</html>
