@@ -73,12 +73,12 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 22px)}
 "use strict";
 // The publishable key is meant to be public. Row level security in Supabase decides who may edit.
 const db=supabase.createClient("https://cjthxjtmqufvqkoxulox.supabase.co","sb_publishable_mepSg2Agg-L0A9QYfAxQKg_7zxZ5-gn");
-const MAX_FILE=50*1024*1024,LEVELS=["A1","A2","B1","B2","C1","C2"],LANGS={fa:"فارسی",en:"انگلیسی",tr:"ترکی"};
+const PAGE=50,MAX_FILE=50*1024*1024,LEVELS=["A1","A2","B1","B2","C1","C2"],LANGS={fa:"فارسی",en:"انگلیسی",tr:"ترکی"};
 const SKILLS={lesen:"خواندن",hoeren:"شنیدن",schreiben:"نوشتن",sprechen:"صحبت کردن"};
-const TABS={lessons:{name:"درس‌ها",one:"درس"},exercises:{name:"تمرین‌ها",one:"تمرین"},courses:{name:"دوره‌ها",one:"دوره"},learning_languages:{name:"زبان‌ها",one:"زبان"}};
+const TABS={lessons:{name:"درس‌ها",one:"درس"},exercises:{name:"تمرین‌ها",one:"تمرین"},flashcards:{name:"واژه‌ها",one:"واژه"},courses:{name:"دوره‌ها",one:"دوره"},learning_languages:{name:"زبان‌ها",one:"زبان"}};
 const key=t=>t==="learning_languages"?"code":"id";
-const data={learning_languages:[],courses:[],lessons:[],exercises:[]};
-let tab="lessons",fCourse="",fLevel="",fLesson="",dirty=false,busy=false;
+const data={learning_languages:[],courses:[],lessons:[],exercises:[],flashcards:[]};
+let tab="lessons",fCourse="",fLevel="",fLesson="",fPack="",fUnit="",fWord="",shown=PAGE,dirty=false,busy=false;
 const $=id=>document.getElementById(id);
 function h(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k in e&&k!=="list")e[k]=v;else e.setAttribute(k,v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
 const fa=o=>typeof o==="string"?o:(o&&(o.fa||o.en||o.tr))||"بدون عنوان";
@@ -101,6 +101,7 @@ const levelOf=l=>LEVELS.indexOf(l.level);
 function siblings(t,row){
  if(t==="lessons")return data.lessons.filter(x=>x.course_id===row.course_id).sort((a,b)=>levelOf(a)-levelOf(b)||a.sort_order-b.sort_order);
  if(t==="exercises")return data.exercises.filter(x=>x.lesson_id===row.lesson_id).sort((a,b)=>a.sort_order-b.sort_order);
+ if(t==="flashcards")return data.flashcards.filter(x=>x.target_language===row.target_language).sort((a,b)=>a.sort_order-b.sort_order);
  return[...data[t]].sort((a,b)=>a.sort_order-b.sort_order)}
 async function renumber(t,rows){for(let i=0;i<rows.length;i++)if(rows[i].sort_order!==i+1)await patch(t,rows[i][key(t)],{sort_order:i+1})}
 async function run(fn){if(busy)return;busy=true;document.body.style.cursor="progress";try{await fn()}catch(e){console.error(e);toast(explain(e))}finally{busy=false;document.body.style.cursor="";render()}}
@@ -110,28 +111,38 @@ function select(label,value,pairs,on){return h("label",{},h("small",{},label),h(
 function visible(){
  if(tab==="lessons")return data.courses.filter(c=>!fCourse||c.id===fCourse).flatMap(c=>siblings("lessons",{course_id:c.id})).filter(l=>!fLevel||l.level===fLevel);
  if(tab==="exercises")return lessonChoices().filter(l=>!fLesson||l.id===fLesson).flatMap(l=>siblings("exercises",{lesson_id:l.id}));
+ if(tab==="flashcards"){const q=plain(fWord);return[...data.flashcards].sort((a,b)=>a.sort_order-b.sort_order).filter(w=>(!fPack||w.pack===fPack)&&(!fLevel||w.level===fLevel)&&(!fUnit||String(w.lesson)===fUnit)&&(!q||plain([w.german,...Object.values(w.meaning)].join(" ")).includes(q)))}
  return siblings(tab)}
+// Arabic and Persian keyboards type different letters for the same word.
+const plain=x=>x.toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").trim();
+const uniq=a=>[...new Set(a)];
 const lessonChoices=()=>data.courses.flatMap(c=>siblings("lessons",{course_id:c.id}));
 const lessonName=l=>l?`${l.level} · ${fa(l.title)}`:"";
 function describe(t,r){
  if(t==="learning_languages")return[`${r.flag||""} ${fa(r.name)}`,r.is_available?"فعال":"به‌زودی",null];
  if(t==="courses")return[fa(r.title),`${r.levels.join("، ")} · ${r.is_available?"فعال":"به‌زودی"}`,null];
+ if(t==="flashcards")return[`${r.emoji||""} ${r.german}`,`${fa(r.meaning)} · ${r.level}${r.pack?" · "+r.pack:""}${r.lesson?` · بخش ${num(r.lesson)}`:""}`,null];
  if(t==="lessons"){const c=data.courses.find(x=>x.id===r.course_id);return[`${r.level} · ${fa(r.title)}`,`${fa(c&&c.title)} · ${num(data.exercises.filter(x=>x.lesson_id===r.id).length)} تمرین · ${r.video_url?"ویدئو دارد":"بدون ویدئو"}`,c&&!c.is_published?"دوره‌اش پیش‌نویس است":null]}
  const l=data.lessons.find(x=>x.id===r.lesson_id);return[`${fa(r.prompt)} ${r.german||""}`,`${lessonName(l)} · ${SKILLS[r.skill]}`,l&&!l.is_published?"درسش پیش‌نویس است":null]}
 function render(){
- $("tabs").replaceChildren(...Object.entries(TABS).map(([k,v])=>h("button",{role:"tab","aria-selected":String(k===tab),onclick:()=>{tab=k;render()}},`${v.name} (${num(data[k].length)})`)));
+ $("tabs").replaceChildren(...Object.entries(TABS).map(([k,v])=>h("button",{role:"tab","aria-selected":String(k===tab),onclick:()=>{tab=k;shown=PAGE;render()}},`${v.name} (${num(data[k].length)})`)));
  const f=[];
  if(tab==="lessons")f.push(select("دوره",fCourse,[["","همهٔ دوره‌ها"],...data.courses.map(c=>[c.id,fa(c.title)])],v=>{fCourse=v;render()}),select("سطح",fLevel,[["","همهٔ سطح‌ها"],...LEVELS.map(l=>[l,l])],v=>{fLevel=v;render()}));
  if(tab==="exercises")f.push(select("درس",fLesson,[["","همهٔ درس‌ها"],...lessonChoices().map(l=>[l.id,lessonName(l)])],v=>{fLesson=v;render()}));
+ if(tab==="flashcards"){const set=fn=>v=>{fn(v);shown=PAGE;render()},units=uniq(data.flashcards.filter(w=>w.lesson&&(!fPack||w.pack===fPack)).map(w=>w.lesson)).sort((a,b)=>a-b);
+  f.push(h("label",{},h("small",{},"جستجو"),h("input",{type:"search",value:fWord,dir:"auto",placeholder:"آلمانی یا فارسی",oninput:e=>{fWord=e.target.value;shown=PAGE;renderList()}})),
+  select("بسته",fPack,[["","همهٔ بسته‌ها"],...uniq(data.flashcards.map(w=>w.pack)).filter(Boolean).map(x=>[x,x])],set(v=>{fPack=v;fUnit=""})),select("سطح",fLevel,[["","همهٔ سطح‌ها"],...LEVELS.map(l=>[l,l])],set(v=>fLevel=v)),select("بخش",fUnit,[["","همهٔ بخش‌ها"],...units.map(u=>[String(u),num(u)])],set(v=>fUnit=v)))}
  $("filters").replaceChildren(...f);$("add").textContent=`${TABS[tab].one} تازه`;$("photo").hidden=tab!=="lessons";
- const rows=visible();
- $("list").replaceChildren(...(rows.length?rows.map(r=>{
+ renderList()}
+function renderList(){
+ const all=visible(),words=tab==="flashcards",rows=words?all.slice(0,shown):all;
+ $("list").replaceChildren(...(words&&all.length?[h("p",{class:"muted",style:"margin:0"},`${num(all.length)} واژه`)]:[]),...(rows.length?rows.map(r=>{
   const t=tab,[title,sub,warn]=describe(t,r),s=siblings(t,r),i=s.indexOf(r),ok=n=>n&&(t!=="lessons"||n.level===r.level);
   return h("div",{class:"item"},
-   h("div",{class:"move"},h("button",{"aria-label":`بالا بردن ${title}`,disabled:!ok(s[i-1]),onclick:()=>move(t,r,-1)},"▲"),h("button",{"aria-label":`پایین بردن ${title}`,disabled:!ok(s[i+1]),onclick:()=>move(t,r,1)},"▼")),
+   t==="flashcards"?h("div"):h("div",{class:"move"},h("button",{"aria-label":`بالا بردن ${title}`,disabled:!ok(s[i-1]),onclick:()=>move(t,r,-1)},"▲"),h("button",{"aria-label":`پایین بردن ${title}`,disabled:!ok(s[i+1]),onclick:()=>move(t,r,1)},"▼")),
    h("div",{},h("strong",{},title),h("span",{class:"tag "+(r.is_published?"ok":"draft")},r.is_published?"منتشرشده":"پیش‌نویس"),warn&&h("span",{class:"tag draft"},warn),h("small",{},sub)),
    h("div",{class:"acts"},h("button",{onclick:()=>edit(t,r)},"ویرایش"),h("button",{onclick:()=>run(async()=>{const p=!r.is_published;await patch(t,r[key(t)],{is_published:p});toast(p?"منتشر شد.":"از برنامه برداشته شد.")})},r.is_published?"لغو انتشار":"انتشار"),h("button",{class:"danger",onclick:()=>remove(t,r,title)},"حذف")))
- }):[h("p",{class:"empty"},`هنوز ${TABS[tab].one}ی اینجا نیست.`)]))}
+ }):[h("p",{class:"empty"},words&&data.flashcards.length?"واژه‌ای با این مشخصات پیدا نشد.":`هنوز ${TABS[tab].one}ی اینجا نیست.`)]),...(all.length>rows.length?[h("p",{class:"empty"},h("button",{onclick:()=>{shown+=PAGE;renderList()}},`نمایش واژه‌های بیشتر (${num(all.length-rows.length)} مانده)`))]:[]))}
 async function remove(t,r,title){if(!await ask(`حذف ${TABS[t].one}`,`«${title}» برای همیشه پاک شود؟ این کار برگشت ندارد.`,"حذف"))return;
  run(async()=>{const id=r[key(t)],{data:d,error}=await db.from(t).delete().eq(key(t),id).select();if(error)throw error;if(!d.length)throw{code:"42501"};data[t]=data[t].filter(x=>x!==r);toast("حذف شد.")})}
 
@@ -179,14 +190,19 @@ function edit(t,row){
  if(t==="exercises"){
   if(!data.lessons.length)return toast("اول یک درس بساز.");
   f.lesson_id=pick("درس",r.lesson_id||fLesson,lessonChoices().map(l=>[l.id,lessonName(l)]));f.skill=pick("مهارت",r.skill,Object.entries(SKILLS));f.prompt=three("سؤال",r.prompt);f.german=text("متن آلمانی (اختیاری)",r.german,{ltr:true});f.options=options(r.options,r.answer_index??-1);f.audio_url=media("صدا (اختیاری)",r.audio_url,"audio","حداکثر ۵۰ مگابایت. پخش صدا هنوز باید به برنامهٔ گوشی اضافه شود.")}
+ if(t==="flashcards"){
+  if(!data.learning_languages.length)return toast("اول یک زبان بساز.");
+  f.german=text("واژهٔ آلمانی، مثل die App, die Apps",r.german,{ltr:true});f.article=pick("حرف تعریف",r.article||"",[["","ندارد"],["der","der"],["die","die"],["das","das"]]);f.meaning=three("معنی (فارسی لازم است)",r.meaning);f.emoji=text("ایموجی (اختیاری)",r.emoji);
+  f.target_language=pick("زبان آموزشی",r.target_language||"de",data.learning_languages.map(l=>[l.code,fa(l.name)]));f.level=pick("سطح",r.level||fLevel||"A2",LEVELS.map(l=>[l,l]));f.pack=text("نام بسته",r.pack??fPack);f.lesson=text("شمارهٔ بخش (اختیاری)",r.lesson??fUnit,{type:"number",min:"1",ltr:true})}
  const err=h("p",{class:"err",role:"alert",hidden:true});
  function collect(){const v={};for(const[k,x]of Object.entries(f)){if(k==="options")Object.assign(v,x.get());else v[k]=x.get()}
   const full=o=>Object.keys(LANGS).every(l=>o[l]),main=v.name||v.title||v.prompt;
-  if(!full(main))throw"عنوان یا سؤال را به هر سه زبان بنویس.";
+  if(main&&!full(main))throw"عنوان یا سؤال را به هر سه زبان بنویس.";
   if(t==="learning_languages"){if(!/^[a-z]{2,3}$/.test(v.code))throw"کد زبان باید دو یا سه حرف کوچک انگلیسی باشد.";if(!isNew)delete v.code}
   if(t==="courses"&&!v.levels.length)throw"حداقل یک سطح را انتخاب کن.";
   if(t==="lessons"){if(!v.level)throw"سطح درس را انتخاب کن.";if(!v.german)throw"جملهٔ آلمانی را بنویس.";if(!full(v.translation))throw"ترجمه را به هر سه زبان بنویس.";const n=Number(v.duration_minutes);if(v.duration_minutes&&!(Number.isInteger(n)&&n>0))throw"مدت باید یک عدد کامل بزرگ‌تر از صفر باشد.";v.duration_minutes=v.duration_minutes?n:null}
   if(t==="exercises"){if(v.options.some(o=>typeof o==="string"?!o:!full(o)))throw"همهٔ گزینه‌ها را کامل بنویس.";if(v.answer_index<0)throw"پاسخ درست را انتخاب کن.";v.german=v.german||null}
+  if(t==="flashcards"){if(!v.german)throw"واژهٔ آلمانی را بنویس.";if(!v.meaning.fa)throw"معنی فارسی را بنویس.";const n=Number(v.lesson);if(v.lesson&&!(Number.isInteger(n)&&n>0))throw"شمارهٔ بخش باید یک عدد کامل بزرگ‌تر از صفر باشد.";v.lesson=v.lesson?n:null;v.article=v.article||null;v.emoji=v.emoji||null}
   for(const k of["video_url","audio_url","image_url"])if(v[k]&&!/^https:\/\/\S+$/.test(v[k]))throw"لینک فایل باید با https:// شروع شود.";
   return v}
  async function save(publish){if(busy||uploads)return;err.hidden=true;let v;try{v=collect()}catch(m){if(typeof m!=="string")throw m;err.textContent=m;err.hidden=false;err.scrollIntoView({block:"nearest"});return}
@@ -195,7 +211,7 @@ function edit(t,row){
    if(isNew){v.sort_order=1+Math.max(0,...siblings(t,v).filter(x=>t!=="lessons"||levelOf(x)<=levelOf(v)).map(x=>x.sort_order));const{data:n,error}=await db.from(t).insert(v).select().single();if(error)throw error;data[t].push(n);row=n}
    else await patch(t,r[key(t)],v);
    dirty=false;$("editor").close();toast(row.is_published?"ذخیره شد و در برنامه دیده می‌شود.":"پیش‌نویس ذخیره شد.");
-   try{await renumber(t,siblings(t,row))}catch(e){console.error(e);toast("ذخیره شد، ولی ترتیب مرتب نشد.")}
+   if(t!=="flashcards")try{await renumber(t,siblings(t,row))}catch(e){console.error(e);toast("ذخیره شد، ولی ترتیب مرتب نشد.")}
   }catch(e){console.error(e);err.textContent=explain(e);err.hidden=false;err.scrollIntoView({block:"nearest"})}
   finally{busy=false;lock();render()}}
  $("edTitle").textContent=isNew?`${TABS[t].one} تازه`:`ویرایش ${TABS[t].one}`;
