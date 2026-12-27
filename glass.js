@@ -36,9 +36,11 @@ const sizes=new ResizeObserver(list=>list.forEach(e=>fit(e.target)));
 const watch=root=>{if(root.matches?.(".bar-float"))sizes.observe(root);root.querySelectorAll?.(".bar-float").forEach(e=>sizes.observe(e))};
 watch(document.body);
 new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(watch))).observe(document.body,{childList:true,subtree:true});
-// If scrolling is slow on this phone, drop the lens and the blur of the panels.
+// If scrolling is slow on this phone, drop the lens and the blur of the panels. coin-bg.js can ask for it too.
+function goLite(){lite=true;document.documentElement.classList.add("lite");try{sessionStorage.setItem(LITE,"1")}catch(e){}document.querySelectorAll(".bar-float").forEach(fit)}
+addEventListener("glass-lite",goLite);
 let last=0,times=[],running=false;
 function tick(t){if(last)times.push(t-last);last=t;if(times.length<45){requestAnimationFrame(tick);return}
- running=false;last=0;times.sort((a,b)=>a-b);if(times[22]>30){lite=true;document.documentElement.classList.add("lite");try{sessionStorage.setItem(LITE,"1")}catch(e){}document.querySelectorAll(".bar-float").forEach(fit)}times=[]}
+ running=false;last=0;times.sort((a,b)=>a-b);if(times[22]>30)goLite();times=[]}
 addEventListener("scroll",()=>{if(!running&&!lite){running=true;requestAnimationFrame(tick)}},{passive:true});
 })();
