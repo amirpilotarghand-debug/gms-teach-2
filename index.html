@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,8 +17,7 @@
 .top.glass{position:sticky;top:12px;z-index:15;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;padding:10px 14px}
 .top.glass{border-radius:99px;view-transition-name:top}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;flex:none;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-content:center;justify-items:center;line-height:1;font-size:17px}
-.logo span{font-size:9px;font-weight:600;letter-spacing:1px;margin-top:2px}
+.logo{width:52px;height:52px;flex:none;filter:drop-shadow(0 0 8px rgba(255,190,80,.35))}
 .brand h1{font-size:19px;letter-spacing:1.5px;margin:0;width:max-content}.brand p{margin:0;color:var(--gold-soft);font-size:12px}
 .level{padding:8px 16px;border-radius:99px;min-height:42px}
 .layout{display:grid;grid-template-columns:216px minmax(0,1fr);gap:16px}
@@ -26,15 +26,15 @@
 .nav button{display:flex;align-items:center;gap:11px;text-align:right;background:none;border-color:transparent;box-shadow:none}
 .nav button:hover{background:rgba(255,255,255,.09)}
 .nav button.active{background:var(--cream);color:var(--ink);font-weight:500}
-main{min-width:0;view-transition-name:page}.panel{padding:24px;margin-bottom:16px}.panel h2{margin:0 0 6px;font-size:25px}.panel h3{margin:0;font-size:18px}.panel>p{margin-top:0}
-.hero.glass{display:flex;align-items:center;justify-content:space-between;direction:ltr;min-height:248px;padding:0 28px 0 0;margin-top:26px}.hero>div{direction:rtl;flex:none}
+main{min-width:0}.panel{padding:24px;margin-bottom:16px}.panel h2{margin:0 0 6px;font-size:25px}.panel h3{margin:0;font-size:18px}.panel>p{margin-top:0}
+.hero.glass{display:flex;align-items:center;justify-content:space-between;direction:ltr;min-height:300px;padding:0 28px 0 0;margin-top:26px}.hero>div{direction:rtl;flex:none}
 .hero h2{font-size:clamp(26px,4.4vw,50px);line-height:1.35}.hero p{margin:8px 0 20px}
-.letters{width:min(46%,380px);height:auto;margin:-34px 0 -24px;animation:pop 1.1s cubic-bezier(.2,1.3,.4,1) both,float 3.4s ease-in-out 1.3s infinite alternate}
+.coin{width:min(34%,260px);height:auto;margin:0 0 0 34px;cursor:pointer;filter:drop-shadow(0 18px 22px rgba(0,0,0,.7)) drop-shadow(0 0 26px rgba(255,180,70,.28));animation:pop 1.1s cubic-bezier(.2,1.3,.4,1) both}
 /* Magnifying glass over a line of German words. Decoration only. */
 .lens-panel.glass{padding:0}.loupe{position:relative;direction:ltr;height:150px;overflow:hidden;border-radius:30px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .loupe-words{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 24px;white-space:nowrap;font-size:19px;font-weight:200;line-height:1.75;color:var(--gold-soft)}
 .loupe-words i{font-style:normal}.loupe-words span{display:flex;gap:26px}
-.loupe-lens{position:absolute;top:0;left:0;width:124px;height:124px;border-radius:50%;overflow:hidden;background:#2b2622;will-change:transform}
+.loupe-lens{position:absolute;top:0;left:0;width:124px;height:124px;border-radius:50%;overflow:hidden;background:#17161a;will-change:transform}
 .loupe-lens .loupe-words{inset:auto;top:0;left:0;height:150px;color:var(--gold);font-weight:300;transform-origin:0 0;will-change:transform}
 .loupe-lens::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 18%,rgba(255,255,255,.3),transparent 34%),radial-gradient(circle,transparent 58%,rgba(255,255,255,.17) 100%);box-shadow:inset 0 0 14px rgba(255,255,255,.22)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
@@ -66,7 +66,9 @@ main{min-width:0;view-transition-name:page}.panel{padding:24px;margin-bottom:16p
 /* Page changes: the old page sinks back, the tapped 3D picture flies to the top, the new panels swing up. */
 .art{display:block;width:200px;height:auto;margin:-14px auto -34px;position:relative;z-index:1;pointer-events:none;view-transition-name:art;animation:float 3.4s ease-in-out .8s infinite alternate}.focus .art{display:none}
 .page>.art+.panel{padding-top:44px}.focus .page>.art+.panel{padding-top:24px}
-.page>.panel,.page>.stats,.page>div{animation:rise .8s var(--rise) both}.page>:nth-child(2){animation-delay:.08s}.page>:nth-child(3){animation-delay:.16s}.page>:nth-child(4){animation-delay:.24s}.page>:nth-child(n+5){animation-delay:.32s}
+.page>.panel,.page>.stats,.page>div{animation:rise .8s var(--rise) backwards}.page>:nth-child(2){animation-delay:.08s}.page>:nth-child(3){animation-delay:.16s}.page>:nth-child(4){animation-delay:.24s}.page>:nth-child(n+5){animation-delay:.32s}
+/* Named only while the page changes: a named element would stop the panels in it from blurring the stars. */
+.changing main{view-transition-name:page}
 ::view-transition-old(page){animation:sink .28s ease-in both}::view-transition-new(page){animation:none}::view-transition-group(page){animation:none}
 ::view-transition-group(art){animation-duration:.7s;animation-timing-function:cubic-bezier(.2,1.1,.3,1);z-index:3}::view-transition-group(top),::view-transition-group(menu){z-index:2;border-radius:30px;overflow:clip}::view-transition-group(top){border-radius:99px}
 @keyframes sink{to{opacity:0;transform:scale(.88);filter:blur(10px)}}
@@ -88,9 +90,9 @@ main{min-width:0;view-transition-name:page}.panel{padding:24px;margin-bottom:16p
 .day.now{box-shadow:inset 0 0 0 1.5px var(--cream),0 8px 20px -8px rgba(0,0,0,.6)}.dot{width:24px;height:24px;flex:none;border:1.5px solid var(--gold-soft);border-radius:50%;display:grid;place-items:center}.dot.ok{background:var(--cream);border-color:var(--cream);color:var(--ink)}
 @media(max-width:760px){
 /* On phones these open from the home page, so the bottom bar keeps one row. */
-.nav .nav-extra{display:none}.features,.skills{gap:12px;margin-bottom:12px}.skills{grid-template-columns:1fr 1fr}.feature.glass{padding:0 16px 16px}.feature .i3{width:108px}.skill.glass{padding-right:14px}.skill .i3{width:78px;margin-left:-4px}.skill b{font-size:15.5px}.more{gap:8px}.more button{font-size:13px;padding:8px 6px;gap:6px}.hero.glass{min-height:228px;padding-right:20px}.letters{width:57%;margin-inline:-14px -34px}.art{width:168px}.run-word{min-height:190px}
+.nav .nav-extra{display:none}.features,.skills{gap:12px;margin-bottom:12px}.skills{grid-template-columns:1fr 1fr}.feature.glass{padding:0 16px 16px}.feature .i3{width:108px}.skill.glass{padding-right:14px}.skill .i3{width:78px;margin-left:-4px}.skill b{font-size:15.5px}.more{gap:8px}.more button{font-size:13px;padding:8px 6px;gap:6px}.hero.glass{min-height:228px;padding-right:20px}.coin{width:42%;margin:0 0 0 14px}.art{width:168px}.run-word{min-height:190px}
 .focus .sidebar,.focus .top,.focus footer{display:none!important}.focus .app{padding-bottom:20px}
-.app{padding:10px 10px 150px}.top.glass{top:8px;margin-bottom:12px;padding:7px 9px}.brand h1{font-size:16px}.brand p{font-size:11px}.logo{width:42px;height:42px}
+.app{padding:10px 10px 150px}.top.glass{top:8px;margin-bottom:12px;padding:7px 9px}.brand h1{font-size:16px}.brand p{font-size:11px}.logo{width:46px;height:46px}
 .layout{grid-template-columns:minmax(0,1fr)}
 .sidebar.glass{position:fixed;z-index:20;top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;padding:6px}
 .nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}.nav button{flex-direction:column;justify-content:center;gap:1px;font-size:11px;text-align:center;padding:6px 1px;border-radius:20px;white-space:nowrap;min-height:52px;line-height:1.5}
@@ -105,14 +107,14 @@ main{min-width:0;view-transition-name:page}.panel{padding:24px;margin-bottom:16p
 <body>
 <svg style="display:none"><symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-words" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-telc" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-cards" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-grammar" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="m15 5 4 4" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-review" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-progress" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-teacher" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-speak" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-marathon" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></symbol><symbol id="i-plan" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol><symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5" /> <path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /> <path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" /> <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" /> <path d="M18 18a4 4 0 0 0 2-7.465" /> <path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-equal" viewBox="0 0 24 24"><line x1="5" x2="19" y1="9" y2="9" /> <line x1="5" x2="19" y1="15" y2="15" /></symbol></svg><!-- Icons: Lucide 1.96.0, ISC licence, lucide.dev/license -->
 <div class="app">
-<header class="top glass bar-float"><div class="brand"><div class="logo" aria-label="GMS TEACH">✦<span>GMS</span></div><div><h1>GMS TEACH</h1><p>معلم هوشمند یادگیری زبان</p></div></div><select id="level" class="level" aria-label="انتخاب سطح"><option>A1</option><option selected>A2</option><option>B1</option></select></header>
+<header class="top glass bar-float"><div class="brand"><img class="logo" src="/coin.webp" alt="GMS TEACH" width="256" height="256"><div><h1>GMS TEACH</h1><p>معلم هوشمند یادگیری زبان</p></div></div><select id="level" class="level" aria-label="انتخاب سطح"><option>A1</option><option selected>A2</option><option>B1</option></select></header>
 <div class="layout">
 <aside class="sidebar glass bar-float"><nav class="nav" id="nav">
 <button class="active" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>خانه</button><button class="nav-extra" data-page="marathon"><svg class="ico" aria-hidden="true"><use href="#i-marathon"/></svg>ماراتون لغات</button><button class="nav-extra" data-page="plan"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg>برنامهٔ ۷ روزه</button><button data-page="words"><svg class="ico" aria-hidden="true"><use href="#i-words"/></svg>واژگان</button><button class="nav-extra" data-page="telc"><svg class="ico" aria-hidden="true"><use href="#i-telc"/></svg>بستهٔ TELC</button><button class="nav-extra" data-page="cards"><svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg>فلش‌کارت</button><button data-page="quiz"><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg>آزمون</button><button class="nav-extra" data-page="grammar"><svg class="ico" aria-hidden="true"><use href="#i-grammar"/></svg>گرامر</button><button class="nav-extra" data-page="review"><svg class="ico" aria-hidden="true"><use href="#i-review"/></svg>مرور</button><button class="nav-extra" data-page="import"><svg class="ico" aria-hidden="true"><use href="#i-import"/></svg>ورود لغات</button><button data-page="progress"><svg class="ico" aria-hidden="true"><use href="#i-progress"/></svg>پیشرفت</button><button data-page="teacher"><svg class="ico" aria-hidden="true"><use href="#i-teacher"/></svg>معلم هوشمند</button>
 </nav></aside>
 <main>
 <section id="home" class="page">
-<div class="panel glass hero"><img class="letters" src="/icons-3d/letters.webp" alt="" width="720" height="720"><div><h2>آلمانی را<br>زنده یاد بگیر</h2><p>هر روز چند واژه، قدم به قدم</p><button class="main" onclick="go('cards')">ادامهٔ یادگیری</button></div></div>
+<div class="panel glass hero"><canvas class="coin" id="coin" width="288" height="288" aria-hidden="true"></canvas><div><h2>آلمانی را<br>زنده یاد بگیر</h2><p>هر روز چند واژه، قدم به قدم</p><button class="main" onclick="go('cards')">ادامهٔ یادگیری</button></div></div>
 <div class="features"><button class="feature glass" onclick="go('marathon',this)"><img class="i3" src="/icons-3d/timer.webp" alt="" width="360" height="360"><b class="shine">ماراتون لغات</b><small>واژه‌های زیاد، زمان کم</small></button><button class="feature glass" onclick="go('plan',this)"><img class="i3" src="/icons-3d/calendar.webp" alt="" width="360" height="360"><b class="shine">برنامهٔ ۷ روزه</b><small>هر روز یک قدم</small></button></div>
 <div class="skills"><button class="skill glass" onclick="go('cards',this)"><img class="i3" src="/icons-3d/cards.webp" alt="" width="360" height="360"><span><b class="shine">فلش‌کارت</b><small>ببین و به خاطر بسپار</small></span></button><button class="skill glass" onclick="go('quiz',this)"><img class="i3" src="/icons-3d/target.webp" alt="" width="360" height="360"><span><b class="shine">آزمون</b><small>خودت را بسنج</small></span></button><button class="skill glass" onclick="go('review',this)"><img class="i3" src="/icons-3d/book.webp" alt="" width="360" height="360"><span><b class="shine">مرور</b><small>واژه‌هایی که مانده</small></span></button><button class="skill glass" onclick="go('teacher',this)"><img class="i3" src="/icons-3d/chat.webp" alt="" width="360" height="360"><span><b class="shine">معلم هوشمند</b><small>بنویس یا حرف بزن</small></span></button></div>
 <div class="stats"><div class="stat glass">کل لغات<b id="total">0</b></div><div class="stat glass">یادگرفته‌شده<b id="learned">0</b></div><div class="stat glass">امتیاز آزمون<b id="score">0</b></div><div class="stat glass">مرورهای امروز<b id="reviews">0</b></div></div>
@@ -143,11 +145,14 @@ function load(){try{const old=JSON.parse(localStorage.getItem(STORE))||JSON.pars
 function save(){localStorage.setItem(STORE,JSON.stringify(state));renderStats()}
 function currentWord(){return state.words[idx%Math.max(state.words.length,1)]}
 // "from" is the tapped tile: its 3D picture flies to the top of the page that opens.
+let changing=null;
 function go(page,from){
  const pic=from?.querySelector(".i3"),same=!document.getElementById(page).classList.contains("hide");
  if(same||!document.startViewTransition||document.hidden||matchMedia("(prefers-reduced-motion: reduce)").matches)return openPage(page);
  if(pic)pic.style.viewTransitionName="art";
- document.startViewTransition(()=>{if(pic)pic.style.viewTransitionName="";openPage(page)}).finished.catch(()=>{});
+ const root=document.documentElement;root.classList.add("changing");
+ const now=document.startViewTransition(()=>{if(pic)pic.style.viewTransitionName="";openPage(page)});changing=now;
+ now.finished.catch(()=>{}).finally(()=>{if(changing===now)root.classList.remove("changing")});
 }
 function openPage(page){document.querySelectorAll(".page").forEach(x=>x.classList.add("hide"));document.getElementById(page).classList.remove("hide");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));document.querySelectorAll("#"+page+" .list").forEach(x=>x._shown=0);if(page==="words")renderWords();if(page==="telc")renderTelc();if(page==="cards")renderCard();if(page==="review")renderReview();if(page==="progress")renderProgress();if(page==="quiz"&&!quizItems.length)startQuiz();window.pageChanged?.(page);window.scrollTo(0,0)}
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
@@ -258,6 +263,15 @@ function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"ap
 function resetProgress(){if(confirm("فقط پیشرفت و لغات واردشده پاک شود و برنامه به حالت اولیه برگردد؟")){state={words:seed,learned:[],reviews:0,score:0};save();renderProgress()}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 renderStats();renderCard();loadTelc();
+// The coin on the home page: 36 pictures from the logo film, front to back. It turns over now and then, or on a tap.
+(()=>{const c=document.getElementById("coin"),g=c.getContext("2d"),S=288,LAST=35,still=matchMedia("(prefers-reduced-motion: reduce)").matches,sheet=new Image,front=new Image;
+let at=0,goal=0,from=0,t0=0,wait=0,busy=false;
+const draw=n=>{if(n===at&&n)return;at=n;g.clearRect(0,0,S,S);g.drawImage(sheet,n%6*S,Math.floor(n/6)*S,S,S,0,0,S,S)};
+const step=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1900),e=k*k*(3-2*k);draw(Math.round(from+(goal-from)*e));if(k<1)requestAnimationFrame(step);else{busy=false;plan()}};
+function turn(){clearTimeout(wait);if(busy)return;if(document.hidden||!c.offsetWidth||scrollY>c.offsetHeight*1.5)return plan();busy=true;from=at;goal=at?0:LAST;t0=0;requestAnimationFrame(step)}
+function plan(){clearTimeout(wait);if(!still)wait=setTimeout(turn,at?2200:3800)}
+front.onload=()=>{if(!sheet.naturalWidth||!at)g.drawImage(front,0,0,S,S)};front.src="/coin.webp";
+sheet.onload=()=>{plan();c.onclick=turn};addEventListener("load",()=>sheet.src="/coin-turn.webp")})();
 // The magnifying glass on the home page: drifts by itself and follows a finger or mouse.
 (()=>{const box=document.getElementById("loupe"),lens=box.querySelector(".loupe-lens"),copy=lens.firstElementChild,ZOOM=1.8,R=62;
 let w=0,h=0,x=0,y=0,held=0,visible=false,frame=0;

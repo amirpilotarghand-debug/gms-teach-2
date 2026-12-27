@@ -6,6 +6,7 @@
 if(!/Chrome\/\d/.test(navigator.userAgent)||matchMedia("(prefers-reduced-transparency: reduce)").matches)return;
 const NS="http://www.w3.org/2000/svg",LITE="gms-glass-lite";
 let lite=false,count=0;try{lite=sessionStorage.getItem(LITE)==="1"}catch(e){}
+document.documentElement.classList.toggle("lite",lite);
 const svg=document.createElementNS(NS,"svg");svg.setAttribute("style","position:absolute;width:0;height:0");svg.setAttribute("aria-hidden","true");document.body.append(svg);
 const make=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
 // Red and green store how far left/right and up/down each point looks. 128 means straight through.
@@ -35,9 +36,9 @@ const sizes=new ResizeObserver(list=>list.forEach(e=>fit(e.target)));
 const watch=root=>{if(root.matches?.(".bar-float"))sizes.observe(root);root.querySelectorAll?.(".bar-float").forEach(e=>sizes.observe(e))};
 watch(document.body);
 new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(watch))).observe(document.body,{childList:true,subtree:true});
-// If scrolling is slow on this phone, drop the lens.
+// If scrolling is slow on this phone, drop the lens and the blur of the panels.
 let last=0,times=[],running=false;
 function tick(t){if(last)times.push(t-last);last=t;if(times.length<45){requestAnimationFrame(tick);return}
- running=false;last=0;times.sort((a,b)=>a-b);if(times[22]>30){lite=true;try{sessionStorage.setItem(LITE,"1")}catch(e){}document.querySelectorAll(".bar-float").forEach(fit)}times=[]}
+ running=false;last=0;times.sort((a,b)=>a-b);if(times[22]>30){lite=true;document.documentElement.classList.add("lite");try{sessionStorage.setItem(LITE,"1")}catch(e){}document.querySelectorAll(".bar-float").forEach(fit)}times=[]}
 addEventListener("scroll",()=>{if(!running&&!lite){running=true;requestAnimationFrame(tick)}},{passive:true});
 })();
