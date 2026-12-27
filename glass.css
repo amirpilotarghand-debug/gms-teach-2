@@ -1,9 +1,10 @@
-/* GMS TEACH look: dark space with gold light behind smoked glass, shining gold headings, cream for what is selected.
+/* GMS TEACH look: the gold coin in dark space behind smoked glass, shining gold headings, cream for what is selected.
    Shared by the learner site, the admin page and the teacher panels. */
 @font-face{font-family:Vazirmatn;src:url(/vendor/vazirmatn-33.0.3.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--gold:#ecd3a0;--gold-soft:#d3c6aa;--cream:#fdf8e6;--ink:#1c1912;--rim:rgba(255,255,255,.2);--line:rgba(255,255,255,.13);--ok:#a9e6c0;--ok-bg:rgba(76,190,128,.2);--bad:#ffb3bd;--bad-bg:rgba(230,80,105,.2);
 /* The dark layer keeps gold text readable where the light behind the glass is brightest. */
- --glass:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.045) min(42%,170px),rgba(255,255,255,.04) max(58%,100% - 170px),rgba(255,255,255,.12)),rgba(22,18,15,.66);
+ --smoke:rgba(22,18,15,.68);
+ --glass:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.045) min(42%,170px),rgba(255,255,255,.04) max(58%,100% - 170px),rgba(255,255,255,.12)),var(--smoke);
  --glass-inner:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.045) min(50%,110px),rgba(255,255,255,.07));
  --rim-light:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 35%,rgba(255,255,255,.1) 65%,rgba(255,255,255,.6));
  --edge:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -12px 24px -14px rgba(255,255,255,.35);
@@ -11,12 +12,14 @@
  --rise:cubic-bezier(.2,.9,.25,1.1)}
 *{box-sizing:border-box}
 html{background:#07070b}
+/* Slow phones get no blur, so the coin behind the text is kept darker there. */
+html.lite{--smoke:rgba(22,18,15,.78);--glass:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.045) min(42%,170px),rgba(255,255,255,.04) max(58%,100% - 170px),rgba(255,255,255,.12)),var(--smoke)}
 body{margin:0;min-height:100vh;color:var(--gold);font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-weight:300;line-height:1.7}
-/* The space behind the glass is a ready-made picture, so panels need only a small live blur. */
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:#07070b url(/space-tall.webp) center/cover}
-@media(min-aspect-ratio:1/1){body::before{background-image:url(/space-wide.webp)}}
+/* The coin behind the glass is a ready-made picture, so panels need only a small live blur. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#07070b url(/coin-tall.webp) center/cover}
+@media(min-aspect-ratio:1/1){body::before{background-image:url(/coin-wide.webp)}}
 /* A few stars that twinkle. */
-body::after{content:"";position:fixed;z-index:-1;left:0;top:0;width:2px;height:2px;border-radius:50%;color:#fff;box-shadow:12vw 9vh,81vw 17vh #ffe2b2,46vw 31vh #cfe0ff,93vw 44vh,7vw 58vh #ffe2b2,63vw 69vh,28vw 83vh #cfe0ff,87vw 91vh;animation:twinkle 3.2s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;z-index:-1;left:0;top:0;width:2px;height:2px;border-radius:50%;color:#fff;box-shadow:12vw 9vh,81vw 17vh #ffe2b2,38vw 10vh #cfe0ff,96vw 56vh,4vw 60vh #ffe2b2,63vw 69vh,28vw 83vh #cfe0ff,87vw 91vh;animation:twinkle 3.2s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.15}}
 h1,h2,h3{font-weight:300;line-height:1.4}b,strong{font-weight:500}
 /* Shining gold: a band of light sweeps over the words, then they keep a soft glow. */
