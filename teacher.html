@@ -10,6 +10,8 @@
 <style>
 /* Colours, font, buttons and glass come from /glass.css, shared with the site. */
 [hidden]{display:none!important}
+/* Titles here lie straight on the background, so the light behind them is calmer. */
+body::before{opacity:.42}
 :root{--warn:#f5cf8a;--info:#b5d0f5}
 button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button.bad{color:var(--bad)}button.link{background:none;border:0;box-shadow:none;padding:8px;text-decoration:underline}
@@ -43,7 +45,7 @@ ul{margin:8px 0;padding-inline-start:22px}li+li{margin-top:6px}
 .found{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:2px 16px}
 .empty{text-align:center;color:var(--gold-soft);padding:24px 0}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:10px 20px;border-radius:99px;z-index:9;width:max-content;max-width:90vw}
-dialog{background:#191919;color:var(--gold);border:1px solid var(--rim);box-shadow:var(--edge);border-radius:28px;width:min(420px,calc(100vw - 24px));padding:22px}dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog{background:linear-gradient(150deg,#4a4541,#2a2623 170px,#231f1c);color:var(--gold);border:1px solid var(--rim);box-shadow:var(--edge);border-radius:28px;width:min(420px,calc(100vw - 24px));padding:22px}dialog::backdrop{background:rgba(0,0,0,.65)}
 @media(max-width:640px){.steps{grid-template-columns:1fr}.counts{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.word{grid-template-columns:90px 1fr}.word .meaning{grid-column:1/-1}
 html{scroll-padding-bottom:110px}.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}#toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 nav.glass{position:fixed;z-index:5;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100vw - 20px);border-radius:30px}nav button{flex-direction:column;gap:0;min-width:76px;padding:6px 10px;border-radius:25px;font-size:12px;white-space:nowrap}}

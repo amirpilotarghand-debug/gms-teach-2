@@ -1,5 +1,6 @@
-// Real lens for .glass elements: the edge bends what is behind it and the middle magnifies it slightly.
-// Only Chromium can use an SVG filter on a backdrop. Other browsers keep the plain glass from glass.css.
+// Real lens for the bars (.bar-float) that content scrolls under: the edge bends what is behind it and the
+// middle magnifies it slightly. Panels lie on a soft blurred light, where a lens would show nothing.
+// Only Chromium can use an SVG filter on a backdrop. Other browsers keep the blurred bars from glass.css.
 (()=>{
 "use strict";
 if(!/Chrome\/\d/.test(navigator.userAgent)||matchMedia("(prefers-reduced-transparency: reduce)").matches)return;
@@ -7,7 +8,6 @@ const NS="http://www.w3.org/2000/svg",LITE="gms-glass-lite";
 let lite=false,count=0;try{lite=sessionStorage.getItem(LITE)==="1"}catch(e){}
 const svg=document.createElementNS(NS,"svg");svg.setAttribute("style","position:absolute;width:0;height:0");svg.setAttribute("aria-hidden","true");document.body.append(svg);
 const make=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
-const isBar=el=>el.classList.contains("bar-float");
 // Red and green store how far left/right and up/down each point looks. 128 means straight through.
 function lensMap(w,h,radius,bezel,push,zoom,scale){
  const W=Math.ceil(w/2),H=Math.ceil(h/2),c=document.createElement("canvas");c.width=W;c.height=H;
@@ -22,23 +22,22 @@ function lensMap(w,h,radius,bezel,push,zoom,scale){
   d[i]=128+dx/scale*255;d[i+1]=128+dy/scale*255;d[i+2]=128;d[i+3]=255}
  g.putImageData(img,0,0);return c.toDataURL()}
 function fit(el){
- const w=el.offsetWidth,h=el.offsetHeight,bar=isBar(el),old=el._lens;
- if(old&&old.w===w&&old.h===h&&!(lite&&!bar))return;
- // Very tall panels, and all panels on slow phones, keep the plain glass.
- if(!w||!h||h>innerHeight*1.4||(lite&&!bar)){if(old&&w){old.node.remove();el._lens=null;el.classList.remove("lens")}return}
- const radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,bezel=Math.min(bar?28:32,h/2),push=bar?40:30,zoom=bar?.05:.03;
+ const w=el.offsetWidth,h=el.offsetHeight,old=el._lens;
+ if(lite){if(old){old.node.remove();el._lens=null;el.classList.remove("lens")}return}
+ if(!w||!h||old&&old.w===w&&old.h===h)return;
+ const radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,bezel=Math.min(28,h/2),push=40,zoom=.05;
  const scale=2*(push+Math.max(w,h)/2*zoom),id="lens-"+ ++count;
  const f=make("filter",{id,filterUnits:"userSpaceOnUse",primitiveUnits:"userSpaceOnUse",x:0,y:0,width:w,height:h,"color-interpolation-filters":"sRGB"});
  const map=make("feImage",{href:lensMap(w,h,radius,bezel,push,zoom,scale),x:0,y:0,width:w,height:h,preserveAspectRatio:"none",result:"map"});
- f.append(make("feGaussianBlur",{in:"SourceGraphic",stdDeviation:bar?2.6:.6,result:"soft"}),map,make("feDisplacementMap",{in:"soft",in2:"map",scale,xChannelSelector:"R",yChannelSelector:"G"}));
+ f.append(make("feGaussianBlur",{in:"SourceGraphic",stdDeviation:2.6,result:"soft"}),map,make("feDisplacementMap",{in:"soft",in2:"map",scale,xChannelSelector:"R",yChannelSelector:"G"}));
  svg.append(f);el.style.setProperty("--lens",`url(#${id})`);el.classList.add("lens");if(old)old.node.remove();el._lens={w,h,node:f}}
 const sizes=new ResizeObserver(list=>list.forEach(e=>fit(e.target)));
-const watch=root=>{if(root.matches?.(".glass"))sizes.observe(root);root.querySelectorAll?.(".glass").forEach(e=>sizes.observe(e))};
+const watch=root=>{if(root.matches?.(".bar-float"))sizes.observe(root);root.querySelectorAll?.(".bar-float").forEach(e=>sizes.observe(e))};
 watch(document.body);
 new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(watch))).observe(document.body,{childList:true,subtree:true});
-// If scrolling is slow on this phone, keep the lens on the bars only.
+// If scrolling is slow on this phone, drop the lens.
 let last=0,times=[],running=false;
 function tick(t){if(last)times.push(t-last);last=t;if(times.length<45){requestAnimationFrame(tick);return}
- running=false;last=0;times.sort((a,b)=>a-b);if(times[22]>30){lite=true;try{sessionStorage.setItem(LITE,"1")}catch(e){}document.querySelectorAll(".glass").forEach(fit)}times=[]}
+ running=false;last=0;times.sort((a,b)=>a-b);if(times[22]>30){lite=true;try{sessionStorage.setItem(LITE,"1")}catch(e){}document.querySelectorAll(".bar-float").forEach(fit)}times=[]}
 addEventListener("scroll",()=>{if(!running&&!lite){running=true;requestAnimationFrame(tick)}},{passive:true});
 })();
