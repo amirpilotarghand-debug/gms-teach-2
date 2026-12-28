@@ -1,5 +1,5 @@
 const CACHE_NAME = "gms-teach-shell-v11";
-const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/glass.css", "/glass.js", "/marathon.js?v=2", "/courses.js?v=1", "/account.js?v=1", "/i18n.js?v=1", "/coin.webp", "/icons-3d/letters.webp?2", "/icons-3d/timer.webp?2", "/icons-3d/calendar.webp?2", "/icons-3d/cards.webp?2", "/icons-3d/target.webp?2", "/icons-3d/book.webp?2", "/icons-3d/chat.webp?2", "/a2-telc.json"];
+const APP_SHELL = ["/", "/index.html", "/manifest.webmanifest", "/glass.css", "/glass.js", "/marathon.js?v=2", "/courses.js?v=2", "/account.js?v=1", "/i18n.js?v=1", "/coin.webp", "/icons-3d/letters.webp?2", "/icons-3d/timer.webp?2", "/icons-3d/calendar.webp?2", "/icons-3d/cards.webp?2", "/icons-3d/target.webp?2", "/icons-3d/book.webp?2", "/icons-3d/chat.webp?2", "/a2-telc.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).catch(() => {}));
   self.skipWaiting();

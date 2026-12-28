@@ -116,6 +116,7 @@ main{min-width:0}.panel{padding:24px;margin-bottom:16px}.panel h2{margin:0 0 6px
 .vrow{grid-template-columns:auto minmax(0,1fr)}.vrow>button{justify-self:start}.vrow>:first-child{grid-column:1/-1}.vrow .word-with-sticker{grid-column:1/-1}.vrow>.tag{margin:0}.word{font-size:32px}}
 @media(max-width:760px) and (max-height:740px){.focus .clock-row{margin:6px 0}.focus .clock{width:118px;height:118px}.focus .run-word{min-height:150px;margin:10px 0}.focus .stats.three{margin:10px 0}}
 @media(min-width:761px){.carousel{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;overflow:visible}.slide .i3{width:92px}.slide.glass{padding:18px}.slide h2{font-size:19px}.dots{display:none}.features{margin-top:14px}.feature.glass{flex-direction:row;align-items:center;gap:18px}.feature .i3{margin:0}.rows{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}.sub .page,.cta{max-width:760px;margin-inline:auto}#course,#level,#telc,#words{max-width:none!important}#profile{max-width:760px;margin:auto}#progress .stats{grid-template-columns:repeat(4,1fr)}#progress .stats.three{grid-template-columns:repeat(3,1fr)}}
+.topic{margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.3)}.topic small{display:block}.topic bdi{display:block;font-size:20px;color:var(--cream)}.wide{width:100%;margin-top:12px}
 /* English and Turkish run from left to right: arrows point the other way. */
 [dir=ltr] :is(.ico:has([href="#i-left"]),.ico:has([href="#i-right"]),.ico:has([href="#i-back"])){transform:scaleX(-1)}[dir=ltr] select{background-position:right 14px center;padding-left:14px!important;padding-right:40px!important}[dir=ltr] .vrow strong,[dir=ltr] .line small[dir=ltr],[dir=ltr] .line b[dir=ltr]{text-align:left}[dir=ltr] #question{direction:ltr!important}
 </style>
@@ -162,7 +163,7 @@ main{min-width:0}.panel{padding:24px;margin-bottom:16px}.panel h2{margin:0 0 6px
 <section id="review" class="page hide"><img class="art" src="/icons-3d/book.webp?2" alt="" width="400" height="400" loading="lazy"><div class="panel glass"><p class="muted">لغات علامت‌گذاری‌شده یا یادنگرفته را دوباره تمرین کن.</p><div id="reviewList" class="list"></div><button class="main" style="margin-top:14px" onclick="startReview()">شروع مرور با فلش‌کارت</button></div></section>
 <section id="import" class="page hide"><div class="panel glass"><p class="muted">فایل CSV یا TXT با هر خط به شکل «واژه آلمانی; معنی فارسی; ایموجی» انتخاب کن. برای PDF هم می‌توانی متن استخراج‌شده را در کادر وارد کنی.</p><input id="fileInput" class="field" type="file" accept=".txt,.csv,.pdf"><textarea id="importText" class="field" rows="7" placeholder="der Apfel;سیب;🍎"></textarea><button class="main" onclick="importWords()">افزودن لغات</button><p id="importStatus" class="muted" aria-live="polite"></p></div></section>
 <section id="progress" class="page hide"><div id="lessonProgress"></div><h2 class="lead">واژه‌ها</h2><div class="stats"><div class="stat glass">کل لغات<b id="total">0</b></div><div class="stat glass">یادگرفته‌شده<b id="learned">0</b></div><div class="stat glass">پاسخ درست<b id="score">0</b></div><div class="stat glass">مرورها<b id="reviews">0</b></div></div><div class="panel glass"><div class="between"><h3>پیشرفت واژه‌ها</h3><span id="percent" class="tag">۰٪</span></div><div class="progress"><span id="bar2"></span></div><div id="progressDetails"></div></div></section>
-<section id="teacher" class="page hide"><img class="art" src="/icons-3d/chat.webp?2" alt="" width="400" height="400" loading="lazy"><div class="panel glass"><div class="between"><div><p class="muted">تمرین آلمانی، تصحیح جمله و توضیح فارسی</p></div><select id="levelPick" class="level" aria-label="انتخاب سطح"><option>A1</option><option selected>A2</option><option>B1</option></select></div><div class="tile glass-card" style="margin:14px 0"><h3>مکالمه صوتی زنده</h3><p class="muted">بدون تایپ و بدون ارسال جداگانه؛ صحبت کن و پاسخ معلم را بشنو.</p><div class="row"><button class="main" id="liveStart" type="button">شروع مکالمه زنده</button><button id="liveStop" type="button" class="ghost" disabled>پایان مکالمه</button></div><small id="liveStatus" class="muted" aria-live="polite">برای شروع، اجازه استفاده از میکروفون را بده.</small><audio id="liveAudio" autoplay playsinline></audio></div><div id="teacherMessages" class="list chat" aria-live="polite"><div class="tile glass-card">سلام! من معلم آلمانی تو هستم. می‌خواهی امروز چه چیزی تمرین کنیم؟</div></div><label for="teacherInput">پیامت را بنویس یا با میکروفون صحبت کن</label><textarea id="teacherInput" class="field" rows="3" maxlength="4000" placeholder="مثلاً: تفاوت weil و dass را توضیح بده..."></textarea><div class="between" style="gap:8px;flex-wrap:wrap"><select id="teacherSpeechLang" class="field" aria-label="زبان تشخیص صدا" style="max-width:150px"><option value="de-DE">Deutsch</option><option value="fa-IR">فارسی</option><option value="tr-TR">Türkçe</option><option value="en-US">English</option></select><button id="teacherMic" class="secondary" type="button">شروع ضبط</button><button class="main" id="teacherSend" type="button">ارسال پیام</button></div><small id="teacherStatus" class="muted">برای صحبت، زبان را انتخاب و میکروفون را بزن.</small></div></section>
+<section id="teacher" class="page hide"><img class="art" src="/icons-3d/chat.webp?2" alt="" width="400" height="400" loading="lazy"><div class="panel glass"><div class="between"><div><p class="muted">تمرین آلمانی، تصحیح جمله و توضیح فارسی</p></div><select id="levelPick" class="level" aria-label="انتخاب سطح"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>C2</option></select></div><div class="tile glass-card" style="margin:14px 0"><h3>مکالمه صوتی زنده</h3><p class="muted">بدون تایپ و بدون ارسال جداگانه؛ صحبت کن و پاسخ معلم را بشنو.</p><p id="liveTopic" class="topic hide"><small>تمرین Sprechen</small><bdi lang="de" dir="ltr"></bdi></p><div class="row"><button class="main" id="liveStart" type="button">شروع مکالمه زنده</button><button id="liveStop" type="button" class="ghost" disabled>پایان مکالمه</button></div><small id="liveStatus" class="muted" aria-live="polite">برای شروع، اجازه استفاده از میکروفون را بده.</small><audio id="liveAudio" autoplay playsinline></audio></div><div id="teacherMessages" class="list chat" aria-live="polite"><div class="tile glass-card">سلام! من معلم آلمانی تو هستم. می‌خواهی امروز چه چیزی تمرین کنیم؟</div></div><label for="teacherInput">پیامت را بنویس یا با میکروفون صحبت کن</label><textarea id="teacherInput" class="field" rows="3" maxlength="4000" placeholder="مثلاً: تفاوت weil و dass را توضیح بده..."></textarea><div class="between" style="gap:8px;flex-wrap:wrap"><select id="teacherSpeechLang" class="field" aria-label="زبان تشخیص صدا" style="max-width:150px"><option value="de-DE">Deutsch</option><option value="fa-IR">فارسی</option><option value="tr-TR">Türkçe</option><option value="en-US">English</option></select><button id="teacherMic" class="secondary" type="button">شروع ضبط</button><button class="main" id="teacherSend" type="button">ارسال پیام</button></div><small id="teacherStatus" class="muted">برای صحبت، زبان را انتخاب و میکروفون را بزن.</small></div></section>
 </main></div><footer>GMS TEACH · <span id="storageNote"></span></footer>
 </div>
 <script>
@@ -196,15 +197,27 @@ document.getElementById("tools").innerHTML=TOOLS.map(([p,b,small,i])=>`<button c
 const TITLES={...Object.fromEntries(TOOLS),courses:"دوره‌های آموزشی",progress:"پیشرفت",profile:"پروفایل",marathon:"ماراتون لغات",plan:"برنامه شخصی شما"},TABS=["home","courses","progress","profile"];
 function setTitle(text){document.getElementById("barTitle").textContent=text}
 document.getElementById("bell").onclick=()=>{const b=document.getElementById("toast");b.textContent="فعلاً اعلانی نداری.";b.classList.remove("hide");clearTimeout(b.t);b.t=setTimeout(()=>b.classList.add("hide"),2200)};
-function openPage(page,arg){document.body.classList.toggle("sub",!TABS.includes(page));document.getElementById("bar").classList.toggle("hide",page==="home");document.getElementById("back").classList.toggle("hide",TABS.includes(page));setTitle(TITLES[page]||"");window.coursePage?.(page,arg);document.querySelectorAll(".page").forEach(x=>x.classList.add("hide"));document.getElementById(page).classList.remove("hide");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));document.querySelectorAll("#"+page+" .list").forEach(x=>x._shown=0);if(page==="words")renderWords();if(page==="telc")renderTelc();if(page==="cards")renderCard();if(page==="review")renderReview();if(page==="progress")renderProgress();if(page==="quiz"&&!quizItems.length)startQuiz();window.pageChanged?.(page);window.scrollTo(0,0)}
+function openPage(page,arg){document.body.classList.toggle("sub",!TABS.includes(page));document.getElementById("bar").classList.toggle("hide",page==="home");document.getElementById("back").classList.toggle("hide",TABS.includes(page));setTitle(TITLES[page]||"");window.coursePage?.(page,arg);if(page==="teacher")setLiveExercise(arg);else if(livePc)liveStop.click();document.querySelectorAll(".page").forEach(x=>x.classList.add("hide"));document.getElementById(page).classList.remove("hide");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));document.querySelectorAll("#"+page+" .list").forEach(x=>x._shown=0);if(page==="words")renderWords();if(page==="telc")renderTelc();if(page==="cards")renderCard();if(page==="review")renderReview();if(page==="progress")renderProgress();if(page==="quiz"&&!quizItems.length)startQuiz();window.pageChanged?.(page);window.scrollTo(0,0)}
 document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
 
 const liveStart=document.getElementById("liveStart");
 const liveStop=document.getElementById("liveStop");
 const liveStatus=document.getElementById("liveStatus");
 const liveAudio=document.getElementById("liveAudio");
-let livePc=null,liveStream=null,liveChannel=null;
+// Opened from a speaking exercise, the talk stays on that sentence and level.
+let liveExercise=null;
+function setLiveExercise(id){const pick=document.getElementById("levelPick"),box=document.getElementById("liveTopic");liveExercise=id&&window.speakingExercise?.(id)||null;box.classList.toggle("hide",!liveExercise);pick.disabled=!!liveExercise;if(liveExercise){pick.value=liveExercise.level;box.querySelector("bdi").textContent=liveExercise.german}}
+let livePc=null,liveStream=null,liveChannel=null,liveTimer=0;
+// The smart teacher costs money, so the server wants a signed-in learner and keeps a daily limit.
+const REFUSED={signin:"برای صحبت با معلم، اول وارد حسابت شو.",limit:"سهم امروزت از معلم هوشمند تمام شد. فردا دوباره بیا.",busy:"معلم هوشمند امروز دیگر جا ندارد. فردا دوباره بیا.",credit:"معلم هوشمند فعلاً در دسترس نیست.",off:"معلم هوشمند فعلاً در دسترس نیست.",long:"پیامت خیلی بلند است. کوتاه‌ترش کن."};
+async function askTeacher(path,body){
+ const token=await account.token();if(!token)throw Object.assign(new Error(REFUSED.signin),{code:"signin"});
+ const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({...body,level:document.getElementById("levelPick").value,language:i18n.lang})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw Object.assign(new Error(REFUSED[data.error]||"معلم جواب نداد. چند لحظه بعد دوباره امتحان کن."),{code:data.error});
+ return data}
 function closeLiveSession(){
+ clearTimeout(liveTimer);
  if(liveChannel){try{liveChannel.close()}catch(e){}liveChannel=null}
  if(livePc){try{livePc.close()}catch(e){}livePc=null}
  if(liveStream){liveStream.getTracks().forEach(t=>t.stop());liveStream=null}
@@ -213,12 +226,10 @@ function closeLiveSession(){
 liveStop.addEventListener("click",()=>{closeLiveSession();liveStatus.textContent="مکالمه پایان یافت."});
 liveStart.addEventListener("click",async()=>{
  if(livePc)return;
+ if(!await account.token()){liveStatus.textContent=REFUSED.signin;go("profile");return}
  liveStart.disabled=true;liveStatus.textContent="در حال اتصال به معلم صوتی...";
  try{
   liveStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const tokenResponse=await fetch("/api/realtime-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:document.getElementById("levelPick").value,language:i18n.lang})});
-  const tokenData=await tokenResponse.json();
-  if(!tokenResponse.ok||!tokenData.token)throw new Error(tokenData.error||"ساخت توکن صوتی ناموفق بود");
   livePc=new RTCPeerConnection();
   livePc.ontrack=e=>{liveAudio.srcObject=e.streams[0];liveAudio.play().catch(()=>{liveStatus.textContent="برای شنیدن صدای معلم، پخش صدا را در مرورگر فعال کن."})};
   liveStream.getTracks().forEach(track=>livePc.addTrack(track,liveStream));
@@ -233,12 +244,13 @@ liveStart.addEventListener("click",async()=>{
   const offer=await livePc.createOffer();
   await livePc.setLocalDescription(offer);
   if(livePc.iceGatheringState!=="complete")await new Promise(resolve=>{const done=()=>{if(livePc&&livePc.iceGatheringState==="complete"){livePc.removeEventListener("icegatheringstatechange",done);resolve()}};livePc.addEventListener("icegatheringstatechange",done);setTimeout(resolve,4000)});
-  const sdpResponse=await fetch("https://api.openai.com/v1/realtime/calls?model=gpt-realtime-2.1-mini",{method:"POST",headers:{"Authorization":"Bearer "+tokenData.token,"Content-Type":"application/sdp"},body:livePc.localDescription.sdp});
-  if(!sdpResponse.ok)throw new Error("اتصال صوتی رد شد: "+(await sdpResponse.text()).slice(0,300));
-  await livePc.setRemoteDescription({type:"answer",sdp:await sdpResponse.text()});
+  const talk=await askTeacher("/api/voice",{sdp:livePc.localDescription.sdp,exercise:liveExercise?.id});
+  if(!livePc)return;
+  await livePc.setRemoteDescription({type:"answer",sdp:talk.sdp});
+  liveTimer=setTimeout(()=>{closeLiveSession();liveStatus.textContent="زمان این مکالمه تمام شد."},talk.seconds*1000);
   liveStop.disabled=false;liveStatus.textContent="متصل شدی؛ آزادانه صحبت کن. معلم پاسخ را با صدا می‌دهد.";
   livePc.onconnectionstatechange=()=>{if(livePc&&["failed","disconnected","closed"].includes(livePc.connectionState)){liveStatus.textContent="اتصال قطع شد. می‌توانی دوباره شروع کنی.";closeLiveSession()}};
- }catch(err){closeLiveSession();liveStatus.textContent="اتصال برقرار نشد: "+err.message;console.error("GMS realtime error",err)}
+ }catch(err){closeLiveSession();liveStatus.textContent=err.code?err.message:err.name==="NotAllowedError"?"اجازه میکروفون داده نشد؛ دسترسی Microphone را در مرورگر فعال کن.":"اتصال برقرار نشد. دوباره امتحان کن.";console.error("GMS realtime error",err)}
 });
 
 const teacherMessages=document.getElementById("teacherMessages");
@@ -261,7 +273,16 @@ else{
 }
 
 function addTeacherMessage(text,who){const item=document.createElement("div");item.className=who==="user"?"tile mine":"tile glass-card";item.style.whiteSpace="pre-wrap";item.style.lineHeight="1.9";item.style.maxWidth="92%";item.style.marginInlineStart=who==="user"?"auto":"0";const label=document.createElement("strong");label.textContent=who==="user"?"تو":"معلم GMS";const body=document.createElement("div");body.textContent=text;body.dir="auto";item.append(label,body);teacherMessages.appendChild(item);teacherMessages.scrollTop=teacherMessages.scrollHeight}
-async function sendTeacherMessage(){const message=teacherInput.value.trim();if(!message)return;const level=document.getElementById("levelPick").value;addTeacherMessage(message,"user");teacherInput.value="";teacherSend.disabled=true;document.getElementById("teacherStatus").textContent="معلم در حال پاسخ‌دادن است...";try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,level,language:i18n.lang})});const data=await response.json();if(!response.ok)throw new Error(data.error||"خطا در دریافت پاسخ");if(!data.answer)throw new Error("پاسخ خالی از سرور دریافت شد");addTeacherMessage(data.answer,"teacher");document.getElementById("teacherStatus").textContent="پاسخ دریافت شد · سطح "+level}catch(error){addTeacherMessage("متأسفم، پاسخ دریافت نشد: "+error.message,"teacher");document.getElementById("teacherStatus").textContent="ارسال ناموفق بود؛ دوباره تلاش کن"}finally{teacherSend.disabled=false;teacherInput.focus()}}
+async function sendTeacherMessage(){
+ const message=teacherInput.value.trim(),status=document.getElementById("teacherStatus");if(!message||teacherSend.disabled)return;
+ teacherSend.disabled=true;
+ try{
+  if(!await account.token()){status.textContent=REFUSED.signin;go("profile");return}
+  addTeacherMessage(message,"user");teacherInput.value="";status.textContent="معلم در حال پاسخ‌دادن است...";
+  const data=await askTeacher("/api/chat",{message});
+  addTeacherMessage(data.answer,"teacher");status.textContent="امروز "+data.left+" پیام دیگر داری."}
+ catch(error){teacherInput.value=teacherInput.value||message;status.textContent=error.code?error.message:"ارسال ناموفق بود؛ دوباره تلاش کن"}
+ finally{teacherSend.disabled=false;teacherInput.focus({preventScroll:true})}}
 teacherSend.addEventListener("click",sendTeacherMessage);
 teacherInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendTeacherMessage()}});
 function renderStats(){let n=state.words.length,l=state.learned.length,p=n?Math.round(l/n*100):0;document.getElementById("total").textContent=n;document.getElementById("learned").textContent=l;document.getElementById("score").textContent=state.score;document.getElementById("reviews").textContent=state.reviews;document.getElementById("percent").textContent=p+"٪";document.getElementById("bar2").style.width=p+"%"}
@@ -308,7 +329,7 @@ renderStats();renderCard();const wordsReady=loadTelc();
 </script>
 <!-- Raise the number when a file changes: sw.js keeps old copies. -->
 <script src="/marathon.js?v=2"></script>
-<script src="/courses.js?v=1"></script>
+<script src="/courses.js?v=2"></script>
 <script src="/account.js?v=1"></script>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(err => console.warn("Offline mode registration failed", err))); }</script>
 <div id="toast" class="hide" role="status"></div>

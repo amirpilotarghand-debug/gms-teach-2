@@ -109,6 +109,17 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 ورود لغات|Add words|Kelime ekle
 واژه‌های خودت|Your own words|Kendi kelimelerin
 دوره‌های آموزشی|Courses|Kurslar
+برای صحبت با معلم، اول وارد حسابت شو.|Sign in first to talk to the teacher.|Öğretmenle konuşmak için önce giriş yap.
+سهم امروزت از معلم هوشمند تمام شد. فردا دوباره بیا.|You have used today's share of the smart teacher. Come back tomorrow.|Akıllı öğretmen için bugünkü hakkın bitti. Yarın tekrar gel.
+معلم هوشمند امروز دیگر جا ندارد. فردا دوباره بیا.|The smart teacher is full for today. Come back tomorrow.|Akıllı öğretmen bugün dolu. Yarın tekrar gel.
+معلم هوشمند فعلاً در دسترس نیست.|The smart teacher is not available right now.|Akıllı öğretmen şu anda kullanılamıyor.
+پیامت خیلی بلند است. کوتاه‌ترش کن.|Your message is too long. Make it shorter.|Mesajın çok uzun. Kısalt.
+معلم جواب نداد. چند لحظه بعد دوباره امتحان کن.|The teacher did not answer. Try again in a moment.|Öğretmen cevap vermedi. Biraz sonra tekrar dene.
+تمرین با معلم هوشمند|Practise with the smart teacher|Akıllı öğretmenle çalış
+تمرین Sprechen|Sprechen exercise|Sprechen alıştırması
+زمان این مکالمه تمام شد.|The time for this talk is over.|Bu konuşmanın süresi bitti.
+امروز {} پیام دیگر داری.|You have {} messages left today.|Bugün {} mesaj hakkın kaldı.
+اتصال برقرار نشد. دوباره امتحان کن.|Could not connect. Try again.|Bağlanılamadı. Tekrar dene.
 مکالمه پایان یافت.|The talk has ended.|Konuşma bitti.
 در حال اتصال به معلم صوتی...|Connecting to the teacher...|Öğretmene bağlanıyor...
 برای شنیدن صدای معلم، پخش صدا را در مرورگر فعال کن.|Allow sound in the browser to hear the teacher.|Öğretmeni duymak için tarayıcıda sese izin ver.
@@ -116,9 +127,6 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 خطای ناشناخته|unknown error|bilinmeyen hata
 متصل شدی؛ آزادانه صحبت کن. معلم پاسخ را با صدا می‌دهد.|Connected. Speak freely, the teacher answers aloud.|Bağlandın. Rahatça konuş, öğretmen sesli cevap verir.
 اتصال قطع شد. می‌توانی دوباره شروع کنی.|The connection was lost. You can start again.|Bağlantı koptu. Yeniden başlayabilirsin.
-اتصال برقرار نشد: {*}|Could not connect: {*}|Bağlanılamadı: {*}
-ساخت توکن صوتی ناموفق بود|the voice service did not answer|ses hizmeti cevap vermedi
-اتصال صوتی رد شد: {*}|the voice service refused: {*}|ses hizmeti reddetti: {*}
 میکروفون پشتیبانی نمی‌شود|Microphone not supported|Mikrofon desteklenmiyor
 تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از Chrome استفاده کن.|This browser cannot turn speech into text. Use Chrome.|Bu tarayıcı konuşmayı yazıya çeviremiyor. Chrome kullan.
 دارم گوش می‌دهم... صحبت کن.|Listening... speak now.|Dinliyorum... konuş.
@@ -130,10 +138,6 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 تو|You|Sen
 معلم GMS|GMS teacher|GMS öğretmeni
 معلم در حال پاسخ‌دادن است...|The teacher is answering...|Öğretmen cevaplıyor...
-خطا در دریافت پاسخ|No answer received|Cevap alınamadı
-پاسخ خالی از سرور دریافت شد|The answer was empty|Cevap boş geldi
-پاسخ دریافت شد · سطح {*}|Answered · level {*}|Cevaplandı · seviye {*}
-متأسفم، پاسخ دریافت نشد: {*}|Sorry, no answer: {*}|Üzgünüm, cevap alınamadı: {*}
 ارسال ناموفق بود؛ دوباره تلاش کن|Sending failed. Try again|Gönderilemedi. Tekrar dene
 ✓ بلدم|✓ I know it|✓ Biliyorum
 + یادگیری|+ Learned|+ Öğrendim

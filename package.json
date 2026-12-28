@@ -1,0 +1,6 @@
+{
+  "name": "gms-teach-2",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "dependencies": { "@vercel/functions": "4.0.8" }
+}

@@ -157,4 +157,6 @@ async function start(){
 start();
 // The interface language. A signed-in learner takes it along to other devices.
 async function language(code){if(user)try{await q(db.from("profiles").update({ui_language:code}).eq("user_id",user.id))}catch(e){console.error("Language not saved in the account",e)}i18n.set(code)}
-return{changed,reset,language}})();
+// The access token for the smart teacher, renewed when it is old. Null for a visitor.
+async function token(){if(!user)return null;try{const{data}=await db.auth.getSession();return data.session?.access_token||null}catch(e){console.error(e);return null}}
+return{changed,reset,language,token}})();

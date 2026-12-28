@@ -8,7 +8,7 @@ const SKILLS={lesen:["Lesen","خواندن","متن و درک مطلب","book"],
 const ART={gate:"letters",cathedral:"cap",castle:"cards"};
 const $=id=>document.getElementById(id),t=i18n.pick,ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const img=(n,big)=>`<img class="i3" src="/icons-3d/${n}.webp?2" alt="" width="400" height="400"${big?"":' loading="lazy"'}>`;
-let data={languages:[],courses:[],lessons:[],exercises:[]},failed=false,language="",quiz=null;
+let data={languages:[],courses:[],lessons:[],exercises:[]},failed=false,language="",quiz=null,left=null;
 try{data=JSON.parse(localStorage.getItem(CACHE))||data}catch(e){}
 
 async function rows(path){const all=[];for(;;){const r=await fetch(API+path+"&limit=1000&offset="+all.length,{headers:{apikey:KEY},cache:"no-store",signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error("HTTP "+r.status);const page=await r.json();all.push(...page);if(page.length<1000)return all}}
@@ -60,7 +60,7 @@ function ask(){
  const e=quiz.items[quiz.i],answered=quiz.picked!=null;
  $(quiz.box).innerHTML=`<div class="panel glass"><div class="between"><span class="tag">سؤال ${quiz.i+1} از ${quiz.items.length}</span><button class="round" data-do="say" aria-label="پخش صدا">${ico("speak")}</button></div>${bar((quiz.i+answered)/quiz.items.length*100)}
 <bdi class="word" lang="de" dir="ltr">${esc(e.german||"")}</bdi><p class="meaning">${esc(t(e.prompt))}</p>${e.audio_url&&/^https:/.test(e.audio_url)?`<audio controls src="${esc(e.audio_url)}"></audio>`:""}
-<div class="options">${quiz.order.map(i=>`<button data-pick="${i}" dir="auto" class="${answered&&i===e.answer_index?"correct":answered&&i===quiz.picked?"wrong":""}" ${answered?"disabled":""}>${esc(t(e.options[i]))}</button>`).join("")}</div><p class="meaning small" aria-live="polite">${answered?quiz.picked===e.answer_index?"آفرین! درست است.":"پاسخ درست: "+esc(t(e.options[e.answer_index])):""}</p></div>${answered?`<div class="cta"><button class="main" data-do="next">${quiz.i+1<quiz.items.length?"سؤال بعدی":"دیدن نتیجه"}</button></div>`:""}`}
+<div class="options">${quiz.order.map(i=>`<button data-pick="${i}" dir="auto" class="${answered&&i===e.answer_index?"correct":answered&&i===quiz.picked?"wrong":""}" ${answered?"disabled":""}>${esc(t(e.options[i]))}</button>`).join("")}</div><p class="meaning small" aria-live="polite">${answered?quiz.picked===e.answer_index?"آفرین! درست است.":"پاسخ درست: "+esc(t(e.options[e.answer_index])):""}</p>${e.skill==="sprechen"?`<button class="secondary wide" data-do="talk">${ico("mic")} تمرین با معلم هوشمند</button>`:""}</div>${answered?`<div class="cta"><button class="main" data-do="next">${quiz.i+1<quiz.items.length?"سؤال بعدی":"دیدن نتیجه"}</button></div>`:""}`}
 function step(){
  quiz.i++;quiz.picked=null;if(quiz.i>=quiz.items.length)return finish();
  quiz.order=quiz.items[quiz.i].options.map((o,i)=>i);for(let i=quiz.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quiz.order[i],quiz.order[j]]=[quiz.order[j],quiz.order[i]]}
@@ -82,7 +82,13 @@ function profile(){
 
 const pages={courses,course,level,lesson,skill,progress,profile};
 let here="home",arg="";
-window.coursePage=(page,a)=>{quiz=null;here=page;arg=a||"";pages[page]?.(arg)};
+window.coursePage=(page,a)=>{
+ quiz=null;here=page;arg=a||"";pages[page]?.(arg);
+ // Coming back from the smart teacher: go on with the same question.
+ if(left&&left.page===page&&left.arg===arg){quiz=left.quiz;ask()}
+ if(page!=="teacher")left=null};
+// A speaking exercise the live talk can stay on.
+window.speakingExercise=id=>{const e=data.exercises.find(x=>x.id===id&&x.skill==="sprechen"),l=e&&data.lessons.find(x=>x.id===e.lesson_id);return l?{id,german:e.german||l.german,level:l.level}:null};
 const refresh=()=>pages[here]?.(arg);
 document.querySelector("main").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
@@ -92,6 +98,7 @@ document.querySelector("main").addEventListener("click",e=>{
  if(!quiz||!b.closest("#lesson,#skill"))return;
  if(d.pick!=null){quiz.picked=+d.pick;if(quiz.picked===quiz.items[quiz.i].answer_index)quiz.good++;ask()}
  if(d.do==="say")speak(quiz.i<0?quiz.lesson.german:quiz.items[quiz.i].german);
+ if(d.do==="talk"){left={page:here,arg,quiz};return go("teacher",b,quiz.items[quiz.i].id)}
  if(d.do==="next")step();if(d.do==="finish")finish();if(d.do==="back")history.back()});
 
 // Search over lessons, courses, tools and words.
