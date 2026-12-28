@@ -1,4 +1,4 @@
-/* GMS TEACH look: a gold coin turning on black behind smoked glass, shining gold headings, cream for what is selected.
+/* GMS TEACH look: smoked glass on plain black, shining gold headings, cream for what is selected.
    Shared by the learner site, the admin page and the teacher panels. */
 @font-face{font-family:Vazirmatn;src:url(/vendor/vazirmatn-33.0.3.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--gold:#ecd3a0;--gold-soft:#d3c6aa;--cream:#fdf8e6;--ink:#1c1912;--rim:rgba(255,255,255,.2);--line:rgba(255,255,255,.13);--ok:#a9e6c0;--ok-bg:rgba(76,190,128,.2);--bad:#ffb3bd;--bad-bg:rgba(230,80,105,.2);
@@ -12,13 +12,7 @@
  --rise:cubic-bezier(.2,.9,.25,1.1)}
 *{box-sizing:border-box}
 html{background:#000}
-/* Slow phones get no blur, so the coin behind the text is kept darker there. */
-html.lite{--smoke:rgba(22,18,15,.81);--glass:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.045) min(42%,170px),rgba(255,255,255,.04) max(58%,100% - 170px),rgba(255,255,255,.12)),var(--smoke)}
 body{margin:0;min-height:100vh;color:var(--gold);font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-weight:300;line-height:1.7}
-/* The turning coin, drawn by coin-bg.js. The still picture shows until it starts, or if it cannot. */
-.coin-bg{position:fixed;z-index:-1;left:50%;top:34.5vh;width:min(104vw,64vh);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:url(/coin-front.webp) center/92% no-repeat;filter:brightness(.8)}
-.coin-bg.on{background:radial-gradient(closest-side,rgba(255,160,70,.2) 40%,transparent);filter:none}
-@media(min-aspect-ratio:1/1){.coin-bg{left:42%;top:46vh;width:min(84vw,94vh)}}
 h1,h2,h3{font-weight:300;line-height:1.4}b,strong{font-weight:500}
 /* Shining gold: a band of light sweeps over the words, then they keep a soft glow. */
 h1,h2,.shine{font-weight:600;color:transparent;background:var(--shine) 50% 0/260% 100%;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 9px rgba(255,222,150,.42));animation:shine 2.4s ease-in-out .5s 2 both}
@@ -41,7 +35,6 @@ option{background:#1b1b1b;color:var(--gold)}
 input[type=file]::file-selector-button{font:inherit;color:var(--ink);background:var(--cream);border:0;border-radius:99px;padding:5px 14px;margin-inline-end:12px}
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px}
 /* Three layers, back to front: .glass panel, .glass-card on it, then outlined pills and cream buttons. */
-/* The small blur turns the coin soft, so its lines do not mix with the letters. glass.js switches it off on slow phones. */
 .glass{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:0;border-radius:30px;box-shadow:var(--edge),0 26px 44px -16px rgba(0,0,0,.75)}
 .glass-card{background:var(--glass-inner);border:0;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.34),0 8px 20px -8px rgba(0,0,0,.6)}
 /* Rim of light: a hairline that is brightest at two opposite corners, as on a real glass edge. */
@@ -58,3 +51,9 @@ input[type=file]::file-selector-button{font:inherit;color:var(--ink);background:
 html.lite .glass:not(.bar-float){-webkit-backdrop-filter:none;backdrop-filter:none}
 .glass.bar-float.lens{backdrop-filter:var(--lens)}
 @media(prefers-reduced-transparency:reduce){.glass,.glass.bar-float{background:#26221f;backdrop-filter:none}}
+/* The lens that opens over the icon of a pressed button (glass.js). */
+.press-lens{position:fixed;z-index:60;display:grid;place-items:center;overflow:hidden;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.45);transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .26s;background:radial-gradient(circle at 34% 22%,rgba(255,255,255,.34),transparent 38%),#1a1613;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 14px 34px rgba(0,0,0,.7)}
+.press-lens.on{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform .3s cubic-bezier(.2,1.5,.4,1),opacity .12s}
+.press-lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 60%,rgba(255,255,255,.22));box-shadow:inset 0 0 16px rgba(255,255,255,.3)}
+.press-lens>div{display:grid;place-items:center}.press-lens>div>*{width:100%!important;height:100%!important;margin:0!important;animation:none!important;view-transition-name:none!important}
+button,a.glass{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}

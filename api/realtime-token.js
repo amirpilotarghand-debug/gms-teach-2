@@ -3,7 +3,8 @@ module.exports = async (req, res) => {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) return res.status(500).json({ error: "OPENAI_API_KEY is missing" });
   const level = ["A1", "A2", "B1"].includes(req.body?.level) ? req.body.level : "A2";
-  const instructions = `You are GMS TEACH 2, a warm, professional German language teacher. Teach at CEFR level ${level}. The learner speaks Persian and is studying German. Speak naturally and keep turns concise. Use German for practice, explain corrections in Persian, adapt to the learner's level, ask one question at a time, and encourage the learner to speak. If the learner speaks Persian, answer in Persian; during German practice, use clear, slow German.`;
+  const own = { en: "English", tr: "Turkish" }[req.body?.language] || "Persian";
+  const instructions = `You are GMS TEACH 2, a warm, professional German language teacher. Teach at CEFR level ${level}. The learner speaks ${own} and is studying German. Speak naturally and keep turns concise. Use German for practice, explain corrections in ${own}, adapt to the learner's level, ask one question at a time, and encourage the learner to speak. If the learner speaks ${own}, answer in ${own}; during German practice, use clear, slow German.`;
   try {
     const response = await fetch("https://api.openai.com/v1/realtime/client_secrets", {
       method: "POST",

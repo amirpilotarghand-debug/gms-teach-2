@@ -33,7 +33,7 @@ const total=()=>state.words.length;
 function setup(){
  focus(false,false);const n=total();count=Math.max(Math.min(count,n),Math.min(10,n));
  const chip=(kind,v,on,label)=>`<button class="chip" data-${kind}="${v}" aria-pressed="${on}">${label}</button>`;
- box.innerHTML=`<h2>ماراتون لغات</h2><p class="muted">یادگیری فشردهٔ تعداد زیادی لغت در کمترین زمان</p>
+ box.innerHTML=`<p class="muted">یادگیری فشردهٔ تعداد زیادی لغت در کمترین زمان</p>
 <h3>تعداد واژه‌ها</h3><div class="stepper glass-card"><button data-add="-10" aria-label="ده تا کمتر" ${count<=10?"disabled":""}>${ico("minus")}</button><b aria-live="polite">${count}</b><button data-add="10" aria-label="ده تا بیشتر" ${count>=n?"disabled":""}>${ico("plus")}</button></div>
 <div class="row chips">${[20,50,100,200].filter(x=>x<n).map(x=>chip("count",x,x===count,x)).join("")}${chip("count",n,count===n,"همه ("+n+")")}</div>
 <h3>زمان هدف</h3><div class="row chips">${TIMES.map(x=>chip("minutes",x,x===minutes,x+" دقیقه")).join("")}</div>
@@ -84,7 +84,7 @@ box.addEventListener("click",e=>{
   const sel=d.add?`[data-add="${d.add}"]`:d.count?`[data-count="${d.count}"]`:d.minutes?`[data-minutes="${d.minutes}"]`:`[data-mode="${d.mode}"]`;
   setup();box.querySelector(sel)?.focus({preventScroll:true});return}
  if(d.do==="start")start(ordered(state.words,mode).slice(0,count),{mode,minutes});
- if(d.do==="quit"){if(!run.done&&!run.missed.size||confirm("از این ماراتون خارج می‌شوی؟ واژه‌هایی که جواب داده‌ای ذخیره شده‌اند."))close()}
+ if(d.do==="quit"){if(!run.done&&!run.missed.size||confirm(i18n.tr("از این ماراتون خارج می‌شوی؟ واژه‌هایی که جواب داده‌ای ذخیره شده‌اند.")))close()}
  if(d.do==="pause")pause(!run.paused);
  if(d.do==="less"){run.left=Math.max(0,run.left-10);drawClock()}
  if(d.do==="more"){run.left+=10;run.goal=Math.max(run.goal,run.left);drawClock()}
@@ -106,8 +106,8 @@ const partName=(day,part)=>({words:plan().per_day+" واژه",listen:"شنیدا
 const partIcon={words:"words",listen:"headphones",quiz:"quiz",review:"review",test:"telc"};
 function drawPlan(){
  quiz=null;focus(false,false);const next=nextPart(),n=planWords().length;
- if(n<PER_DAY[0]*5){planBox.innerHTML=`<h2>برنامهٔ ۷ روزه</h2><p class="muted">واژه‌ها هنوز بارگیری نشده‌اند. اینترنت را بررسی کن و صفحه را تازه کن.</p>`;return}
- planBox.innerHTML=`<h2>برنامهٔ ۷ روزه</h2><p class="muted">هر روز چند واژهٔ تازه، با تمرین، شنیداری و مرور. روزها به تقویم وابسته نیستند؛ با سرعت خودت جلو برو.</p>
+ if(n<PER_DAY[0]*5){planBox.innerHTML=`<p class="muted">واژه‌ها هنوز بارگیری نشده‌اند. اینترنت را بررسی کن و صفحه را تازه کن.</p>`;return}
+ planBox.innerHTML=`<p class="muted">هر روز چند واژهٔ تازه، با تمرین، شنیداری و مرور. روزها به تقویم وابسته نیستند؛ با سرعت خودت جلو برو.</p>
 <h3>چند واژه در روز؟</h3><div class="row chips">${PER_DAY.filter(x=>x*5<=n).map(x=>`<button class="chip" data-per="${x}" aria-pressed="${x===plan().per_day}">${x}</button>`).join("")}</div>
 <div class="list days">${DAYS.map((parts,d)=>{const ok=parts.every(p=>isDone(d,p));return`<div class="day glass-card${next&&next[0]===d?" now":""}"><span class="dot${ok?" ok":""}">${ok?ico("check"):""}</span><b>روز ${d+1}</b><div class="row">${parts.map(p=>`<button data-part="${d}-${p}" aria-label="روز ${d+1}، ${partName(d,p)}${isDone(d,p)?"، انجام شده":""}">${ico(isDone(d,p)?"check":partIcon[p])} ${partName(d,p)}</button>`).join("")}</div></div>`}).join("")}</div>
 ${next?`<button class="main wide" data-do="next">${ico("play")} ${plan().done.length?"ادامهٔ":"شروع"} روز ${next[0]+1}</button>`:`<p class="meaning">آفرین! برنامهٔ ۷ روزه تمام شد.</p>`}
@@ -115,7 +115,7 @@ ${plan().done.length?`<button class="ghost wide" data-do="restart">شروع دو
 function open(day,part){
  const size=plan().per_day,past=planWords().slice(0,Math.min(day+1,5)*size);
  if(part==="words"||part==="review"){
-  if(run&&!run.over&&run.done&&!confirm("یک ماراتون نیمه‌کاره داری. رها شود؟"))return;
+  if(run&&!run.over&&run.done&&!confirm(i18n.tr("یک ماراتون نیمه‌کاره داری. رها شود؟")))return;
   const words=part==="words"?block(day):past.map(w=>({w,s:progress(w)?.[0]??0})).sort((a,b)=>a.s-b.s).map(x=>x.w).slice(0,size*(day===5?3:1));
   start(words,{mode:part==="words"?"speed":"srs",minutes:Math.ceil(words.length/4),part:[day,part],title:`روز ${day+1} · ${partName(day,part)}`});go("marathon");return}
  quiz={day,part,items:shuffle(part==="test"?past:block(day)).slice(0,part==="test"?30:20),i:0,good:0,chosen:null};
@@ -142,9 +142,9 @@ planBox.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.part){const[day,part]=d.part.split("-");return open(+day,part)}
  if(d.pick!=null){quiz.chosen=+d.pick;if(quiz.options[quiz.chosen]===quiz.items[quiz.i])quiz.good++;drawQuiz();planBox.querySelector("[data-do=on]").focus({preventScroll:true});return}
- if(d.per){const v=+d.per;if(v===plan().per_day)return;if(plan().done.length&&!confirm("با عوض کردن تعداد، تیک روزهای برنامه پاک می‌شود. واژه‌های یادگرفته‌شده می‌مانند."))return;state.plan={per_day:v,done:[]};save();drawPlan()}
+ if(d.per){const v=+d.per;if(v===plan().per_day)return;if(plan().done.length&&!confirm(i18n.tr("با عوض کردن تعداد، تیک روزهای برنامه پاک می‌شود. واژه‌های یادگرفته‌شده می‌مانند.")))return;state.plan={per_day:v,done:[]};save();drawPlan()}
  if(d.do==="next")open(...nextPart());
- if(d.do==="restart"&&confirm("تیک روزهای برنامه پاک می‌شود. واژه‌های یادگرفته‌شده می‌مانند.")){plan().done=[];save();drawPlan()}
+ if(d.do==="restart"&&confirm(i18n.tr("تیک روزهای برنامه پاک می‌شود. واژه‌های یادگرفته‌شده می‌مانند."))){plan().done=[];save();drawPlan()}
  if(d.do==="say")speak(quiz.items[quiz.i].word);
  if(d.do==="on"){quiz.i++;if(quiz.i<quiz.items.length)question();else quizEnd()}
  if(d.do==="back")drawPlan()});

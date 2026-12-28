@@ -36,11 +36,29 @@ const sizes=new ResizeObserver(list=>list.forEach(e=>fit(e.target)));
 const watch=root=>{if(root.matches?.(".bar-float"))sizes.observe(root);root.querySelectorAll?.(".bar-float").forEach(e=>sizes.observe(e))};
 watch(document.body);
 new MutationObserver(list=>list.forEach(m=>m.addedNodes.forEach(watch))).observe(document.body,{childList:true,subtree:true});
-// If scrolling is slow on this phone, drop the lens and the blur of the panels. coin-bg.js can ask for it too.
+// If scrolling is slow on this phone, drop the lens and the blur of the panels.
 function goLite(){lite=true;document.documentElement.classList.add("lite");try{sessionStorage.setItem(LITE,"1")}catch(e){}document.querySelectorAll(".bar-float").forEach(fit)}
-addEventListener("glass-lite",goLite);
 let last=0,times=[],running=false;
 function tick(t){if(last)times.push(t-last);last=t;if(times.length<45){requestAnimationFrame(tick);return}
  running=false;last=0;times.sort((a,b)=>a-b);if(times[22]>30)goLite();times=[]}
 addEventListener("scroll",()=>{if(!running&&!lite){running=true;requestAnimationFrame(tick)}},{passive:true});
+})();
+// Magnifying press: while a finger is on a button, its icon swells under a round lens, and shrinks back on release.
+// Only transform and opacity move, so it stays smooth on slow phones.
+(()=>{
+"use strict";
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const lens=document.createElement("div");lens.className="press-lens";lens.setAttribute("aria-hidden","true");document.body.append(lens);
+let icon=null,timer=0,shown=false;
+function show(){
+ const r=icon.getBoundingClientRect();if(!r.width)return;shown=true;
+ const small=r.width<40,zoom=small?2.1:1.35,size=r.width*(small?3.1:1.6),copy=icon.cloneNode(true),box=document.createElement("div");
+ copy.removeAttribute("id");box.append(copy);Object.assign(box.style,{width:r.width+"px",height:r.height+"px",color:small?"var(--cream)":"",transform:`scale(${zoom})`});
+ lens.replaceChildren(box);Object.assign(lens.style,{width:size+"px",height:size+"px",left:Math.min(Math.max(r.left+r.width/2,size/2+4),innerWidth-size/2-4)+"px",top:Math.max(r.top+r.height/2-(small?8:0),size/2+4)+"px"});
+ lens.offsetWidth;lens.classList.add("on")}
+const hide=()=>{clearTimeout(timer);lens.classList.remove("on");shown=false;icon=null};
+addEventListener("pointerdown",e=>{hide();const b=e.target.closest?.("button,a.glass");if(!b||b.disabled)return;icon=b.querySelector(".i3,.ico,.logo img,:scope>img");if(icon)timer=setTimeout(show,70)},{passive:true});
+// A quick tap still shows the lens for a moment.
+addEventListener("pointerup",()=>{if(!icon)return;clearTimeout(timer);if(!shown)show();timer=setTimeout(hide,150)},{passive:true});
+addEventListener("pointercancel",hide,{passive:true});
 })();

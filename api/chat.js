@@ -14,13 +14,15 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { message, level = "A2" } = req.body || {};
+    const { message, level = "A2", language } = req.body || {};
 
     if (typeof message !== "string" || !message.trim()) {
       return res.status(400).json({
         error: "Message is required"
       });
     }
+
+    const explain = { en: "English", tr: "Turkish" }[language] || "Persian";
 
     const response = await fetch(
       "https://api.openai.com/v1/responses",
@@ -34,7 +36,7 @@ module.exports = async (req, res) => {
           model: "gpt-6.2-astra",
           instructions: `You are GMS TEACH 2, a professional German teacher.
 Teach German at level ${level}.
-Explain in Persian.
+Explain in ${explain}.
 Correct German mistakes and explain why.
 Give examples and exercises.
 Be patient and encouraging.`,
