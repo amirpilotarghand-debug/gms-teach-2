@@ -1,5 +1,6 @@
 // Shared by chat.js and voice.js. Every use costs OpenAI credit, so only signed-in learners get in,
 // and the database counts each use against the daily limits in private.ai_limits.
+// Switched off unless SMART_TEACHER_ENABLED is "1" in Vercel; index.html hides it with SMART_TEACHER.
 // The app can call the same addresses: send "Authorization: Bearer <Supabase access token>".
 const SUPABASE_URL = "https://cjthxjtmqufvqkoxulox.supabase.co";
 const SUPABASE_KEY = "sb_publishable_mepSg2Agg-L0A9QYfAxQKg_7zxZ5-gn";
@@ -39,7 +40,7 @@ const endpoint = run => async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   try {
     if (req.method !== "POST") throw refusal("method", 405);
-    if (!process.env.OPENAI_API_KEY) throw refusal("off", 503);
+    if (process.env.SMART_TEACHER_ENABLED !== "1" || !process.env.OPENAI_API_KEY) throw refusal("off", 503);
     await run(req, res);
   } catch (error) {
     if (!error.status) console.error("Smart teacher failed:", error);

@@ -192,7 +192,9 @@ function go(page,from,arg="",back){
 history.replaceState({page:"home",arg:""},"",location.href);
 addEventListener("popstate",e=>go(e.state?.page||"home",null,e.state?.arg,true));
 document.getElementById("back").onclick=()=>history.back();
-const TOOLS=[["teacher","معلم هوشمند","مکالمهٔ زنده و گفت‌وگو","chat"],["cards","فلش‌کارت","ببین و به خاطر بسپار","cards"],["quiz","آزمون","خودت را بسنج","target"],["review","مرور هوشمند","واژه‌هایی که مانده","calendar"],["words","واژگان","جستجو و تلفظ","book"],["telc","بستهٔ TELC","واژه‌های ۱۲ درس","cap"],["grammar","گرامر","نکته‌های کوتاه","pencil"],["import","ورود لغات","واژه‌های خودت","letters"]];
+// Off for now. To bring it back: true here, and SMART_TEACHER_ENABLED=1 in Vercel.
+const SMART_TEACHER=false;
+const TOOLS=[["teacher","معلم هوشمند","مکالمهٔ زنده و گفت‌وگو","chat"],["cards","فلش‌کارت","ببین و به خاطر بسپار","cards"],["quiz","آزمون","خودت را بسنج","target"],["review","مرور هوشمند","واژه‌هایی که مانده","calendar"],["words","واژگان","جستجو و تلفظ","book"],["telc","بستهٔ TELC","واژه‌های ۱۲ درس","cap"],["grammar","گرامر","نکته‌های کوتاه","pencil"],["import","ورود لغات","واژه‌های خودت","letters"]].filter(x=>SMART_TEACHER||x[0]!=="teacher");
 document.getElementById("tools").innerHTML=TOOLS.map(([p,b,small,i])=>`<button class="skill glass" data-go="${p}"><img class="i3" src="/icons-3d/${i}.webp?2" alt="" width="400" height="400" loading="lazy"><span><b class="shine">${b}</b><small>${small}</small></span></button>`).join("");
 const TITLES={...Object.fromEntries(TOOLS),courses:"دوره‌های آموزشی",progress:"پیشرفت",profile:"پروفایل",marathon:"ماراتون لغات",plan:"برنامه شخصی شما"},TABS=["home","courses","progress","profile"];
 function setTitle(text){document.getElementById("barTitle").textContent=text}
