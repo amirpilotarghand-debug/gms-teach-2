@@ -1,5 +1,7 @@
 module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  // Switched off for now, so nobody can spend the OpenAI credit. SMART_TEACHER_ENABLED=1 in Vercel brings it back.
+  if (process.env.SMART_TEACHER_ENABLED !== "1") return res.status(503).json({ error: "معلم هوشمند فعلاً بسته است." });
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) return res.status(500).json({ error: "OPENAI_API_KEY is missing" });
   const level = ["A1", "A2", "B1"].includes(req.body?.level) ? req.body.level : "A2";

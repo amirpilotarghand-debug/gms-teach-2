@@ -5,6 +5,8 @@ module.exports = async (req, res) => {
     });
   }
 
+  // Switched off for now, so nobody can spend the OpenAI credit. SMART_TEACHER_ENABLED=1 in Vercel brings it back.
+  if (process.env.SMART_TEACHER_ENABLED !== "1") return res.status(503).json({ error: "معلم هوشمند فعلاً بسته است." });
   const apiKey = process.env.OPENAI_API_KEY;
 
   if (!apiKey) {
