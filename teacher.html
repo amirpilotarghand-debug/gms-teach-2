@@ -40,11 +40,13 @@ fieldset{border:0;padding:0;margin:0;min-width:0}.check{display:flex;gap:10px;al
 .ltr{direction:ltr;text-align:left}
 summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:10px;font-size:18px;list-style:none}summary::-webkit-details-marker{display:none}details[open]>summary{margin-bottom:12px}summary.muted{font-size:14px;text-decoration:underline;text-underline-offset:4px}ol{margin:0;padding-inline-start:22px}
 ul{margin:8px 0;padding-inline-start:22px}li+li{margin-top:6px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-top:8px}.choices input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--cream)}
+.clock{position:sticky;top:8px;z-index:4;padding:10px 20px}.clock strong{font-variant-numeric:tabular-nums}
 .found{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:2px 16px}
 .empty{text-align:center;color:var(--gold-soft);padding:24px 0}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:10px 20px;border-radius:99px;z-index:9;width:max-content;max-width:90vw}
 dialog{background:#191919;color:var(--gold);border:1px solid var(--rim);box-shadow:var(--edge);border-radius:28px;width:min(420px,calc(100vw - 24px));padding:22px}dialog::backdrop{background:rgba(0,0,0,.65)}
-@media(max-width:640px){.steps{grid-template-columns:1fr}.counts{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.word{grid-template-columns:90px 1fr}.word .meaning{grid-column:1/-1}
+@media(max-width:640px){.choices{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.counts{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.word{grid-template-columns:90px 1fr}.word .meaning{grid-column:1/-1}
 html{scroll-padding-bottom:110px}.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}#toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 nav.glass{position:fixed;z-index:5;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100vw - 20px);border-radius:30px}nav button{flex-direction:column;gap:0;min-width:76px;padding:6px 10px;border-radius:25px;font-size:12px;white-space:nowrap}}
 </style>
@@ -73,8 +75,8 @@ const db=supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce"}});
 const GUIDE=["هر درس فقط یک موضوع داشته باشد.","لغت‌ها را با آرتیکل و یک جملهٔ نمونه بنویس.","ویدیو باید صدای واضح داشته باشد و موسیقی یا تصویر دیگران در آن نباشد.","این راهنما موقت است و کامل‌تر می‌شود."];
 // Raise RULES_VERSION when the meaning of a rule changes: each application stores the version its teacher accepted.
 // The text is a draft until a lawyer has seen it.
-const RULES_DRAFT=true,RULES_VERSION=1,RULES=[
- ["چه کسی معلم می‌شود",["حداقل ۱۸ سال داشته باشد.","سطحی را درس بدهد که خودش کاملاً بلد است.","اطلاعات فرم درخواست واقعی باشد."]],
+const RULES_DRAFT=true,RULES_VERSION=2,RULES=[
+ ["چه کسی معلم می‌شود",["حداقل ۱۸ سال داشته باشد.","سطحی را درس بدهد که خودش کاملاً بلد است.","آزمون آلمانی را خودش و بدون کمک دیگران یا هوش مصنوعی بدهد و حداقل سطح B2 بگیرد.","مدرک و ویدیوی نمونه مال خودش باشد. مدرک را فقط مدیر می‌بیند.","پیش از قبول شدن با مدیر یک تماس تصویری کوتاه داشته باشد.","اطلاعات فرم درخواست واقعی باشد."]],
  ["درس و ویدیو",["درس کار خود معلم باشد، نه کپی از کتاب، سایت یا ویدیوی دیگران.","موسیقی، عکس یا فیلمی که اجازه‌اش را نداری در ویدیو نباشد.","ویدیو فقط برای GMS TEACH ساخته شود و پیش یا بعد از آن جای دیگری منتشر نشود.","آلمانی درست باشد، صدا واضح باشد و درس مطابق راهنمای ما باشد."]],
  ["بررسی و انتشار",["هر درس را اول مدیر بررسی می‌کند. مدیر می‌تواند آن را تأیید کند، برای اصلاح برگرداند یا رد کند.","درس تأییدشده در یوتیوب، اینستاگرام، تیک‌تاک و شبکه‌های مشابه، و در اپ و سایت GMS TEACH منتشر می‌شود."]],
  ["حقوق درس",["اسم تو به عنوان سازندهٔ درس می‌ماند.","برای هر درس تأییدشده، حق دائمی و انحصاری انتشار، ویرایش، ترجمه و فروش آن را در این شبکه‌ها، اپ و سایت به GMS TEACH می‌دهی.","اجازه می‌دهی چهره، صدا و اسمت در همان درس و در تبلیغ آن دیده و شنیده شود.","حقوق درسی که رد شود پیش خودت می‌ماند.","این حقوق با قرارداد کتبی و امضاشده داده می‌شود، نه فقط با تیک این صفحه. قرارداد را پیش از انتشار اولین درس امضا می‌کنی."]],
@@ -86,6 +88,9 @@ const GERMAN={A2:"A2",B1:"B1",B2:"B2",C1:"C1",C2:"C2",native:"زبان مادر�
 const STATUS={draft:"پیش‌نویس",in_review:"در حال بررسی",needs_changes:"نیاز به اصلاح",approved:"تأییدشده",published:"منتشرشده",rejected:"ردشده"};
 const APP_STATUS={pending:"در انتظار",approved:"قبول‌شده",rejected:"ردشده"};
 const CHECKS={german:"آلمانی درست است",sound:"صدا واضح است",method:"مطابق الگوی ماست",rights:"موسیقی یا تصویر دیگران ندارد"};
+const PROOFS={language:"مدرک زبان آلمانی (Goethe، telc، ÖSD، TestDaF و مشابه)",teaching:"مدرک یا گواهی تدریس",degree:"مدرک دانشگاهی مرتبط با آلمانی",none:"مدرک ندارم"};
+// The database asks for the same ticks before a teacher can be approved. "proof" is left out when there is no document.
+const VETTING={sample:"ویدیوی نمونه را دیدم و تدریسش خوب است",proof:"مدرک را دیدم و نام روی آن با درخواست یکی است",call:"با او تصویری حرف زدم و آلمانی‌اش در همین سطح است"};
 const EDITABLE=["draft","needs_changes"];
 
 let user=null,isAdmin=false,application=null,settings=null,dirty=false,busy=false,view=0;
@@ -120,6 +125,7 @@ function explain(e){const c=e&&e.code,m=(e&&e.message)||"";
  if(c==="over_email_send_rate_limit"||c==="over_request_rate_limit")return"تعداد تلاش‌ها زیاد شد. کمی بعد دوباره امتحان کن.";
  if(c==="email_address_not_authorized")return"فعلاً نمی‌توانیم به این ایمیل پیام بفرستیم. ثبت‌نام معلم‌ها هنوز باز نشده است.";
  if(c==="PGRST301"||c==="PGRST303"||/jwt/i.test(m))return"زمان ورودت تمام شده. صفحه را تازه کن و دوباره وارد شو. نوشته‌هایت می‌ماند.";
+ if(e&&e.hint==="test_over")return"وقت آزمون تمام شده است.";
  if(c==="42501")return"اجازهٔ این کار را نداری، یا وضعیت آن عوض شده. صفحه را تازه کن.";
  if(c==="23514")return"اطلاعات کامل یا درست نیست. خانه‌ها را دوباره ببین.";
  if(/fetch|network/i.test(m))return"اتصال اینترنت برقرار نیست. دوباره امتحان کن.";
@@ -147,9 +153,9 @@ function nav(page){const b=(r,t,i)=>h("button",{"aria-current":page===r?"page":n
 /* Public pages */
 function homePage(){return h("div",{class:"stack"},
  h("section",{class:"hero"},h("h1",{},"معلم ما شو"),h("p",{},"با ما آلمانی درس بده. تو درس را می‌سازی، ما بررسی می‌کنیم و درس تأییدشده را در یوتیوب، اینستاگرام و تیک‌تاک GMS TEACH منتشر می‌کنیم."),h("div",{class:"row"},h("button",{class:"main",onclick:()=>go("teacher")},"درخواست همکاری"))),
- h("section",{class:"steps"},[["send","درخواست بده","فرم کوتاه را پر کن و یک ویدیوی نمونه بفرست."],["pen","درس بساز","لغت، گرامر و لینک ویدیو را وارد کن."],["play","منتشر می‌شود","بعد از تأیید، درس در شبکه‌های ما می‌آید."]].map(([i,a,b])=>h("div",{class:"card glass"},icon(i),h("b",{},a),b))),
+ h("section",{class:"steps"},[["send","درخواست بده","آزمون آلمانی را بده، بعد مدرک و یک ویدیوی نمونه بفرست."],["pen","درس بساز","لغت، گرامر و لینک ویدیو را وارد کن."],["play","منتشر می‌شود","بعد از تأیید، درس در شبکه‌های ما می‌آید."]].map(([i,a,b])=>h("div",{class:"card glass"},icon(i),h("b",{},a),b))),
  h("section",{class:"card glass stack"},h("h2",{},"سؤال‌های رایج"),
-  h("div",{},h("h3",{},"چه کسی می‌تواند معلم شود؟"),h("p",{class:"muted"},"کسی که آلمانی خوب بلد است و می‌تواند آن را به فارسی، انگلیسی یا ترکی توضیح دهد.")),
+  h("div",{},h("h3",{},"چه کسی می‌تواند معلم شود؟"),h("p",{class:"muted"},"کسی که آزمون آلمانی ما را با حداقل سطح B2 قبول شود، مدرک و ویدیوی نمونه بفرستد و بتواند به فارسی، انگلیسی یا ترکی توضیح دهد.")),
   h("div",{},h("h3",{},"ویدیو را چطور بفرستم؟"),h("p",{class:"muted"},"ویدیو را در Google Drive یا جای مشابه بگذار و لینکش را در فرم درس وارد کن.")),
   h("div",{},h("h3",{},"شرایط همکاری چیست؟"),h("p",{class:"muted"},"قانون‌ها را پیش از درخواست بخوان. شرایط امتیاز و پول پیش از شروع همکاری گفته می‌شود."),h("div",{},h("button",{onclick:()=>go("rules")},icon("check"),"دیدن قوانین")))))}
 function rulesPage(){return h("div",{class:"stack"},h("div",{class:"row"},h("h1",{},"قوانین معلم ما شو"),RULES_DRAFT&&h("span",{class:"tag needs_changes"},"پیش‌نویس")),RULES.map(([title,items])=>h("section",{class:"card glass"},h("h2",{},title),h("ul",{},items.map(x=>h("li",{},x))))),!application&&h("div",{},h("button",{class:"main",onclick:()=>go(user?"apply":"teacher")},"درخواست همکاری")))}
@@ -172,29 +178,61 @@ function loginPage(){let signup=false;const box=h("section",{class:"card glass s
  draw();return box}
 
 const videoHelp=()=>h("details",{},h("summary",{class:"muted"},"لینک ویدیو را چطور بسازم؟"),h("ol",{class:"muted"},["برنامهٔ Google Drive را باز کن، + را بزن و ویدیو را آپلود کن.","سه نقطهٔ کنار ویدیو را بزن و دسترسی را روی «هر کسی که لینک را دارد» (Anyone with the link) بگذار.","گزینهٔ کپی لینک را بزن، به این صفحه برگرد و لینک را اینجا بچسبان."].map(x=>h("li",{},x))),h("p",{class:"muted"},"اگر دسترسی باز نباشد، مدیر نمی‌تواند ویدیو را ببیند."))
-function applyPage(){const a=application?{...application}:{full_name:"",country:"",german_level:"B2",experience:"",explain_languages:["fa"],sample_video_url:""},err=errorBox(),kept=useBackup("apply",application?application.updated_at:"",()=>readForm());if(kept)Object.assign(a,kept);
- const readForm=()=>({full_name:form.full_name.value.trim(),country:form.country.value.trim(),german_level:form.german_level.value,experience:form.experience.value.trim(),explain_languages:[...form.querySelectorAll("[name=lang]:checked")].map(x=>x.value),sample_video_url:form.sample_video_url.value.trim()});
- const form=h("form",{class:"card glass stack",novalidate:true,oninput:()=>touch(),onsubmit:e=>{e.preventDefault();showError(err,"");
+/* Level test. The questions are chosen and marked in the database; this page never gets the right answers. */
+const lastTest=async()=>(await q(db.from("teacher_tests").select("*").eq("user_id",user.id).order("passed",{ascending:false}).order("started_at",{ascending:false}).limit(1)))[0]||null;
+const TEST_LEVELS=["A2","B1","B2","C1"],testScores=t=>t.scores?TEST_LEVELS.map(l=>`${l} ${t.scores[l]}/5`).join(" · "):"";
+const when=d=>new Date(d).toLocaleString("fa-IR",{weekday:"long",hour:"2-digit",minute:"2-digit"});
+function testIntro(last){const running=last&&!last.finished_at&&new Date(last.ends_at)>new Date(),again=last&&new Date(new Date(last.started_at).getTime()+864e5),wait=!running&&again&&again>new Date();
+ const start=()=>run(async()=>{const t=await q(db.rpc("start_teacher_test"));if(!t.questions)return route();$("main").replaceChildren(testForm(t));window.scrollTo(0,0)});
+ return h("section",{class:"card glass stack"},h("h1",{},"مرحلهٔ ۱: آزمون آلمانی"),
+  last&&!running&&h("div",{class:"note"},last.finished_at?`سطحت در آزمون قبلی ${last.level} شد. برای معلم شدن حداقل B2 لازم است.`:"وقت آزمون قبلی تمام شد و جواب‌ها فرستاده نشد."),
+  h("p",{},"پیش از درخواست همکاری، سطح آلمانی‌ات را می‌سنجیم. بعد از قبولی، مدرک و ویدیوی نمونه را می‌فرستی."),
+  h("ul",{},["۲۰ سؤال چهارگزینه‌ای از سطح A2 تا C1.","۱۲ دقیقه وقت داری و زمان نگه داشته نمی‌شود.","برای قبولی حداقل سطح B2 لازم است.","اگر قبول نشوی، ۲۴ ساعت بعد می‌توانی دوباره امتحان بدهی."].map(x=>h("li",{},x))),
+  wait?h("p",{},`آزمون بعدی از ${when(again)} باز است.`):h("div",{},h("button",{class:"main",onclick:start},running?"ادامهٔ آزمون":"شروع آزمون")))}
+function testForm(t){const read=()=>Object.fromEntries([...form.querySelectorAll("input:checked")].map(x=>[x.name,x.value])),kept=useBackup("test",t.id,read)||{},end=Date.now()+t.seconds*1000,clock=h("strong",{class:"ltr"}),done=h("span",{class:"muted"});
+ const show=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;done.textContent=`${num(Object.keys(read()).length)} از ${num(t.questions.length)} جواب`;return s};
+ const send=()=>run(async()=>{try{const r=await q(db.rpc("finish_teacher_test",{answers:read()}));clean();clearInterval(timer);toast(r.passed?`قبول شدی. سطحت ${r.level} است.`:`سطحت ${r.level} شد.`)}catch(e){if(e.hint!=="test_over")throw e;clean();clearInterval(timer);toast(explain(e))}route()});
+ const form=h("form",{class:"stack",novalidate:true,oninput:()=>{touch();show()},onsubmit:async e=>{e.preventDefault();const left=t.questions.length-Object.keys(read()).length;if(left&&!await ask("پایان آزمون",`${num(left)} سؤال بی‌جواب مانده است.`,"بفرست"))return;send()}},
+  h("div",{class:"glass bar-float clock row between"},done,clock),
+  t.questions.map((x,i)=>h("fieldset",{class:"card glass","aria-label":`سؤال ${num(i+1)}`},h("p",{class:"muted"},`سؤال ${num(i+1)}`),h("p",{class:"ltr",lang:"de"},x.prompt),h("div",{class:"choices ltr",lang:"de"},x.options.map(o=>h("label",{class:"check"},h("input",{type:"radio",name:String(x.id),value:o,checked:kept[x.id]===o}),o))))),
+  h("div",{},h("button",{class:"main"},"پایان و دیدن نتیجه")));
+ // Sends what is there when the time runs out; the database accepts answers for 30 more seconds.
+ const timer=setInterval(()=>{if(!form.isConnected)return clearInterval(timer);if(show()<=0){clearInterval(timer);if($("ask").open)$("ask").close("no");send()}},1000);show();dirty=true;return form}
+
+async function applyPage(){const test=await lastTest();if(!test||!test.passed)return testIntro(test);
+ const a=application?{...application}:{full_name:"",country:"",german_level:test.level,proof_kind:"language",experience:"",explain_languages:["fa"],sample_video_url:""},err=errorBox(),kept=useBackup("apply",application?application.updated_at:"",()=>readForm());if(kept)Object.assign(a,kept);
+ const readForm=()=>({full_name:form.full_name.value.trim(),country:form.country.value.trim(),german_level:form.german_level.value,proof_kind:form.proof_kind.value,experience:form.experience.value.trim(),explain_languages:[...form.querySelectorAll("[name=lang]:checked")].map(x=>x.value),sample_video_url:form.sample_video_url.value.trim()});
+ const PROOF_TYPES={"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png","image/webp":"webp"},file=h("input",{type:"file",name:"proof",accept:Object.keys(PROOF_TYPES).join(",")});let uploaded={};
+ const fileField=field("فایل مدرک",file,application&&application.proof_path?"مدرک قبلی‌ات ذخیره است. فقط اگر می‌خواهی عوضش کنی، فایل تازه بگذار.":"عکس یا PDF، تا ۱۰ مگابایت. فقط مدیر آن را می‌بیند."),noProof=h("p",{class:"note"},"بدون مدرک هم می‌توانی درخواست بدهی. مدیر در تماس تصویری دقیق‌تر بررسی می‌کند.");
+ const showProof=()=>{const none=form.proof_kind.value==="none";fileField.hidden=none;noProof.hidden=!none};
+ const form=h("form",{class:"card glass stack",novalidate:true,oninput:()=>{touch();showProof()},onsubmit:e=>{e.preventDefault();showError(err,"");
   const v=readForm();
   if(v.full_name.length<2)return showError(err,"نامت را وارد کن.");
   if(v.country.length<2)return showError(err,"کشور را وارد کن.");
   if(!v.explain_languages.length)return showError(err,"حداقل یک زبان توضیح را انتخاب کن.");
   if(!goodUrl(v.sample_video_url))return showError(err,"لینک ویدیوی نمونه درست نیست. لینک باید با https شروع شود.");
+  const doc=v.proof_kind==="none"?null:file.files[0],old=application&&application.proof_path;
+  if(v.proof_kind!=="none"&&!doc&&!old)return showError(err,"فایل مدرک را انتخاب کن.");
+  if(doc&&!PROOF_TYPES[doc.type])return showError(err,"مدرک باید عکس JPG، PNG، WebP یا فایل PDF باشد.");
+  if(doc&&doc.size>10485760)return showError(err,"حجم فایل مدرک باید کمتر از ۱۰ مگابایت باشد.");
   if(!form.rules.checked)return showError(err,"قوانین را بخوان و تیک قبول را بزن.");v.rules_version=RULES_VERSION;
-  run(async()=>{application=application?await save("teacher_applications","user_id",user.id,{...v,status:"pending"}):(await q(db.from("teacher_applications").insert(v).select()))[0];clean();toast("درخواستت فرستاده شد.");go("teacher")})}},
-  h("h1",{},"درخواست همکاری"),application&&application.status==="rejected"&&application.admin_note&&h("div",{class:"note pre"},h("b",{},"یادداشت مدیر: "),application.admin_note),kept&&restoredNote(),err,
+  run(async()=>{if(doc&&uploaded.file!==doc){const path=`${user.id}/${crypto.randomUUID()}.${PROOF_TYPES[doc.type]}`;await q(db.storage.from("teacher-proof").upload(path,doc,{contentType:doc.type}));uploaded={file:doc,path}}
+   v.proof_path=v.proof_kind==="none"?"":doc?uploaded.path:old;
+   application=application?await save("teacher_applications","user_id",user.id,{...v,status:"pending"}):(await q(db.from("teacher_applications").insert(v).select()))[0];clean();toast("درخواستت فرستاده شد.");go("teacher")})}},
+  h("h1",{},"مرحلهٔ ۲: مدرک و نمونهٔ تدریس"),h("p",{class:"muted"},`آزمون آلمانی را با سطح ${test.level} قبول شدی.`),application&&application.status==="rejected"&&application.admin_note&&h("div",{class:"note pre"},h("b",{},"یادداشت مدیر: "),application.admin_note),kept&&restoredNote(),err,
   h("div",{class:"two"},field("نام",h("input",{name:"full_name",value:a.full_name,maxLength:120,autocomplete:"name"})),field("کشور",h("input",{name:"country",value:a.country,maxLength:80,autocomplete:"country-name"}))),
-  field("سطح آلمانی",h("select",{name:"german_level"},options(Object.entries(GERMAN),a.german_level))),
+  field("سطح آلمانی، به نظر خودت",h("select",{name:"german_level"},options(Object.entries(GERMAN),a.german_level))),
+  field("نوع مدرک",h("select",{name:"proof_kind"},options(Object.entries(PROOFS),a.proof_kind||"language"))),fileField,noProof,
   h("fieldset",{},h("legend",{},"به چه زبانی توضیح می‌دهی؟"),h("div",{class:"row"},Object.entries(LANGS).map(([k,n])=>h("label",{class:"check"},h("input",{type:"checkbox",name:"lang",value:k,checked:a.explain_languages.includes(k)}),n)))),
   field("سابقهٔ تدریس",h("textarea",{name:"experience",value:a.experience,maxLength:2000}),"اگر سابقه نداری، خالی بگذار."),
   field("لینک ویدیوی نمونه",h("input",{class:"ltr",name:"sample_video_url",type:"url",value:a.sample_video_url,maxLength:500,placeholder:"https://"}),"یک ویدیوی کوتاه از تدریس خودت."),videoHelp(),
   h("div",{class:"check"},h("input",{type:"checkbox",name:"rules",id:"rules"}),h("label",{htmlFor:"rules"},"قوانین را خواندم و قبول دارم. "),h("a",{href:"#rules",target:"_blank"},"دیدن قوانین")),
-  h("div",{},h("button",{class:"main"},"فرستادن درخواست")));if(kept)dirty=true;return form}
+  h("div",{},h("button",{class:"main"},"فرستادن درخواست")));showProof();if(kept)dirty=true;return form}
 
 /* Teacher panel */
 async function teacherPage(){
  if(!application)return applyPage();
- if(application.status==="pending")return h("section",{class:"card glass stack"},h("div",{class:"row between"},h("h1",{},"درخواستت رسید"),tag("pending",APP_STATUS)),h("p",{},"مدیر آن را بررسی می‌کند. بعد از قبول شدن، همین‌جا می‌توانی درس بسازی."),h("div",{},h("button",{class:"main",onclick:route},"قبول شدم؟ دوباره ببین")));
+ if(application.status==="pending")return h("section",{class:"card glass stack"},h("div",{class:"row between"},h("h1",{},"درخواستت رسید"),tag("pending",APP_STATUS)),h("p",{},"مدیر آزمون، مدرک و ویدیوی نمونه‌ات را بررسی می‌کند و برای یک تماس تصویری کوتاه با ایمیلت هماهنگ می‌کند. بعد از قبول شدن، همین‌جا می‌توانی درس بسازی."),h("div",{},h("button",{class:"main",onclick:route},"قبول شدم؟ دوباره ببین")));
  if(application.status==="rejected")return h("section",{class:"card glass stack"},h("div",{class:"row between"},h("h1",{},"درخواستت قبول نشد"),tag("rejected",APP_STATUS)),application.admin_note&&h("div",{class:"note pre"},application.admin_note),h("div",{},h("button",{class:"main",onclick:()=>go("apply")},"اصلاح و درخواست دوباره")));
  const rows=await q(db.from("teacher_lessons").select("id,title,level,topic,status,views,updated_at").eq("teacher_id",user.id).order("updated_at",{ascending:false}).limit(500));
  return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},"درس‌های من"),h("div",{class:"row"},h("button",{class:"main",onclick:()=>go("lesson/new")},icon("plus"),"درس جدید"),h("button",{onclick:()=>go("lesson/import")},icon("upload"),"وارد کردن درس"))),
@@ -297,11 +335,16 @@ const filters=(base,names,now)=>h("div",{class:"row"},Object.entries(names).map(
 async function lessonsPage(s){const{draft,...names}=STATUS;if(!names[s])s="in_review";const rows=await lessonList(s,200);
  return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},"درس‌های معلم‌ها"),h("button",{onclick:()=>go("admin")},"برگشت")),filters("lessons",names,s),h("section",{class:"card glass"},lessonRows(rows,"در این بخش درسی نیست.")))}
 async function applicationsPage(s){if(!APP_STATUS[s])s="pending";const rows=await q(db.from("teacher_applications").select("*").eq("status",s).order("created_at").limit(200));
- const decide=(a,status,note)=>run(async()=>{await save("teacher_applications","user_id",a.user_id,{status,admin_note:note});if(a.user_id===user.id)await loadMe();toast(status==="approved"?"معلم قبول شد.":"ثبت شد.");await route()});
+ const tests=rows.length?await q(db.from("teacher_tests").select("*").in("user_id",rows.map(a=>a.user_id)).order("started_at",{ascending:false})):[];
+ const decide=(a,status,note,checks=a.checks)=>run(async()=>{await save("teacher_applications","user_id",a.user_id,{status,admin_note:note,checks});if(a.user_id===user.id)await loadMe();toast(status==="approved"?"معلم قبول شد.":"ثبت شد.");await route()});
  return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},"درخواست معلم‌ها"),h("button",{onclick:()=>go("admin")},"برگشت")),filters("applications",APP_STATUS,s),
-  rows.length?rows.map(a=>{const note=h("textarea",{value:a.admin_note,maxLength:2000});return h("section",{class:"card glass stack"},h("div",{class:"row between"},h("h2",{},a.full_name),tag(a.status,APP_STATUS)),
-   h("p",{class:"muted"},[a.country,"آلمانی: "+GERMAN[a.german_level],"توضیح به "+a.explain_languages.map(x=>LANGS[x]).join("، "),day(a.created_at)].join(" · ")),a.email&&h("p",{},h("bdi",{},a.email)),a.experience&&h("p",{class:"pre"},a.experience),h("p",{},extLink(a.sample_video_url,"دیدن ویدیوی نمونه")),
-   field("یادداشت برای معلم",note),h("div",{class:"row"},a.status!=="approved"&&h("button",{class:"main",onclick:()=>decide(a,"approved",note.value.trim())},"قبول"),a.status==="pending"&&h("button",{class:"bad",onclick:()=>decide(a,"rejected",note.value.trim())},"رد"),
+  rows.length?rows.map(a=>{const note=h("textarea",{value:a.admin_note,maxLength:2000}),err=errorBox(),mine=tests.filter(t=>t.user_id===a.user_id),best=mine.find(t=>t.passed)||mine[0],boxes=Object.entries(VETTING).filter(([k])=>k!=="proof"||a.proof_path).map(([k,n])=>h("label",{class:"check"},h("input",{type:"checkbox",value:k,checked:a.checks.includes(k)}),n));
+   const openProof=()=>{const w=window.open("","_blank");run(async()=>{try{const d=await q(db.storage.from("teacher-proof").createSignedUrl(a.proof_path,300));if(w){w.opener=null;w.location.replace(d.signedUrl)}else location.href=d.signedUrl}catch(e){if(w)w.close();throw e}})};
+   const accept=()=>{const c=boxes.map(b=>b.firstChild).filter(b=>b.checked).map(b=>b.value);if(c.length<boxes.length)return showError(err,"برای قبول کردن، اول همهٔ موردها را بررسی کن و تیک بزن.");decide(a,"approved",note.value.trim(),c)};return h("section",{class:"card glass stack"},h("div",{class:"row between"},h("h2",{},a.full_name),tag(a.status,APP_STATUS)),
+   h("p",{class:"muted"},[a.country,"آلمانی به گفتهٔ خودش: "+GERMAN[a.german_level],"توضیح به "+a.explain_languages.map(x=>LANGS[x]).join("، "),day(a.created_at)].join(" · ")),a.email&&h("p",{},h("bdi",{},a.email)),a.experience&&h("p",{class:"pre"},a.experience),h("div",{class:"row"},best?h("span",{class:"tag "+(best.passed?"approved":"rejected")},`آزمون: ${best.level||"تمام نشده"}`):h("span",{class:"tag rejected"},"آزمون نداده"),best&&h("bdi",{class:"muted",dir:"ltr"},testScores(best)),mine.length>1&&h("span",{class:"muted"},`${num(mine.length)} بار امتحان داده`)),
+   h("div",{class:"row"},extLink(a.sample_video_url,"دیدن ویدیوی نمونه"),a.proof_path?h("button",{onclick:openProof},"دیدن مدرک"):h("span",{class:"tag needs_changes"},"مدرک ندارد"),a.proof_path&&h("span",{class:"muted"},PROOFS[a.proof_kind])),
+   a.status!=="approved"&&h("div",{},boxes),err,
+   field("یادداشت برای معلم",note),h("div",{class:"row"},a.status!=="approved"&&h("button",{class:"main",onclick:accept},"قبول"),a.status==="pending"&&h("button",{class:"bad",onclick:()=>decide(a,"rejected",note.value.trim())},"رد"),
     a.status==="approved"&&h("button",{class:"bad",onclick:async()=>{if(await ask("لغو همکاری",`${a.full_name} دیگر نمی‌تواند درس بسازد. درس‌هایش می‌مانند.`,"لغو کن"))decide(a,"rejected",note.value.trim())}},"لغو همکاری")))}):h("p",{class:"card glass empty"},"در این بخش درخواستی نیست."))}
 async function reviewPage(id){const l=await q(db.from("teacher_lessons").select("*,teacher_applications(full_name,email)").eq("id",id).maybeSingle());
  if(!l)return h("p",{class:"card glass empty"},"این درس پیدا نشد.");
