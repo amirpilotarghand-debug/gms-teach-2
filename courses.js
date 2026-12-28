@@ -8,6 +8,8 @@ const SKILLS={lesen:["Lesen","خواندن","متن و درک مطلب","book"],
 const ART={gate:"letters",cathedral:"cap",castle:"cards"};
 const $=id=>document.getElementById(id),t=i18n.pick,ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const img=(n,big)=>`<img class="i3" src="/icons-3d/${n}.webp?2" alt="" width="400" height="400"${big?"":' loading="lazy"'}>`;
+// Off until it is decided who pays for the talk time. true shows the smart teacher on speaking exercises.
+const SPEAKING_TALK=false;
 let data={languages:[],courses:[],lessons:[],exercises:[]},failed=false,language="",quiz=null,left=null;
 try{data=JSON.parse(localStorage.getItem(CACHE))||data}catch(e){}
 
@@ -60,7 +62,7 @@ function ask(){
  const e=quiz.items[quiz.i],answered=quiz.picked!=null;
  $(quiz.box).innerHTML=`<div class="panel glass"><div class="between"><span class="tag">سؤال ${quiz.i+1} از ${quiz.items.length}</span><button class="round" data-do="say" aria-label="پخش صدا">${ico("speak")}</button></div>${bar((quiz.i+answered)/quiz.items.length*100)}
 <bdi class="word" lang="de" dir="ltr">${esc(e.german||"")}</bdi><p class="meaning">${esc(t(e.prompt))}</p>${e.audio_url&&/^https:/.test(e.audio_url)?`<audio controls src="${esc(e.audio_url)}"></audio>`:""}
-<div class="options">${quiz.order.map(i=>`<button data-pick="${i}" dir="auto" class="${answered&&i===e.answer_index?"correct":answered&&i===quiz.picked?"wrong":""}" ${answered?"disabled":""}>${esc(t(e.options[i]))}</button>`).join("")}</div><p class="meaning small" aria-live="polite">${answered?quiz.picked===e.answer_index?"آفرین! درست است.":"پاسخ درست: "+esc(t(e.options[e.answer_index])):""}</p>${e.skill==="sprechen"?`<button class="secondary wide" data-do="talk">${ico("mic")} تمرین با معلم هوشمند</button>`:""}</div>${answered?`<div class="cta"><button class="main" data-do="next">${quiz.i+1<quiz.items.length?"سؤال بعدی":"دیدن نتیجه"}</button></div>`:""}`}
+<div class="options">${quiz.order.map(i=>`<button data-pick="${i}" dir="auto" class="${answered&&i===e.answer_index?"correct":answered&&i===quiz.picked?"wrong":""}" ${answered?"disabled":""}>${esc(t(e.options[i]))}</button>`).join("")}</div><p class="meaning small" aria-live="polite">${answered?quiz.picked===e.answer_index?"آفرین! درست است.":"پاسخ درست: "+esc(t(e.options[e.answer_index])):""}</p>${SPEAKING_TALK&&e.skill==="sprechen"?`<button class="secondary wide" data-do="talk">${ico("mic")} تمرین با معلم هوشمند</button>`:""}</div>${answered?`<div class="cta"><button class="main" data-do="next">${quiz.i+1<quiz.items.length?"سؤال بعدی":"دیدن نتیجه"}</button></div>`:""}`}
 function step(){
  quiz.i++;quiz.picked=null;if(quiz.i>=quiz.items.length)return finish();
  quiz.order=quiz.items[quiz.i].options.map((o,i)=>i);for(let i=quiz.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quiz.order[i],quiz.order[j]]=[quiz.order[j],quiz.order[i]]}
