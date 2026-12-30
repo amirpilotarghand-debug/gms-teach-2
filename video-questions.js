@@ -5,9 +5,9 @@ window.videoQuestions=(()=>{
 "use strict";
 const site=typeof i18n!=="undefined",lang=site?i18n.lang:"fa",pick=site?i18n.pick:x=>typeof x==="string"?x:x?x.fa||x.en||x.tr||"":"";
 const T={
- fa:{q:"سؤال",start:"فیلم را پخش کن",startText:"فیلم وسط کار می‌ایستد و سؤال همین‌جا می‌آید.",skip:"بدون جواب ادامه بده",right:"آفرین، درست است",wrong:"نزدیک بود!",again:"دوباره ببین",on:"ادامهٔ فیلم",end:"آفرین، تمام شد",score:(a,b)=>`${a} جواب درست از ${b}`,bad:"ویدیو باز نشد",badText:"این فیلم اینجا پخش نمی‌شود.",open:"باز کردن در یوتیوب",film:"ویدیوی درس"},
- en:{q:"Question",start:"Play the film",startText:"The film stops on its way and the question appears here.",skip:"Go on without answering",right:"Well done, that's right",wrong:"Almost!",again:"Watch again",on:"Go on",end:"Well done, finished",score:(a,b)=>`${a} of ${b} correct`,bad:"The video did not open",badText:"This film can't be played here.",open:"Open on YouTube",film:"Lesson video"},
- tr:{q:"Soru",start:"Filmi başlat",startText:"Film arada durur ve soru burada çıkar.",skip:"Cevaplamadan devam et",right:"Aferin, doğru",wrong:"Az kaldı!",again:"Tekrar izle",on:"Filme devam",end:"Aferin, bitti",score:(a,b)=>`${b} sorudan ${a} doğru`,bad:"Video açılmadı",badText:"Bu film burada oynatılamıyor.",open:"YouTube'da aç",film:"Ders videosu"}}[lang];
+ fa:{q:"سؤال",start:"فیلم را پخش کن",startText:"فیلم وسط کار می‌ایستد و سؤال همین‌جا می‌آید.",skip:"بدون جواب ادامه بده",right:"آفرین، درست است",wrong:"نزدیک بود!",again:"دوباره ببین",retry:"دوباره جواب بده",on:"ادامهٔ فیلم",end:"آفرین، تمام شد",score:(a,b)=>`${a} جواب درست از ${b}`,bad:"ویدیو باز نشد",badText:"این فیلم اینجا پخش نمی‌شود.",open:"باز کردن در یوتیوب",film:"ویدیوی درس"},
+ en:{q:"Question",start:"Play the film",startText:"The film stops on its way and the question appears here.",skip:"Go on without answering",right:"Well done, that's right",wrong:"Almost!",again:"Watch again",retry:"Answer again",on:"Go on",end:"Well done, finished",score:(a,b)=>`${a} of ${b} correct`,bad:"The video did not open",badText:"This film can't be played here.",open:"Open on YouTube",film:"Lesson video"},
+ tr:{q:"Soru",start:"Filmi başlat",startText:"Film arada durur ve soru burada çıkar.",skip:"Cevaplamadan devam et",right:"Aferin, doğru",wrong:"Az kaldı!",again:"Tekrar izle",retry:"Tekrar cevapla",on:"Filme devam",end:"Aferin, bitti",score:(a,b)=>`${b} sorudan ${a} doğru`,bad:"Video açılmadı",badText:"Bu film burada oynatılamıyor.",open:"YouTube'da aç",film:"Ders videosu"}}[lang];
 const num=n=>lang==="fa"?String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]):String(n);
 const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0")};
 function el(tag,props={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(v==null)continue;if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k in e&&k!=="list")e[k]=v;else e.setAttribute(k,v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
@@ -18,6 +18,7 @@ document.head.append(el("style",{},`
 .vq-stops{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}.vq-stops button{flex:1 0 auto;min-width:84px;padding:6px 8px;font-size:14px;display:block;line-height:1.5}.vq-stops small{display:block}.vq-stops .now{outline:2px solid var(--cream)}.vq-stops .good{color:var(--ok);border-color:var(--ok)}.vq-stops .bad{color:var(--bad);border-color:var(--bad)}
 .vq-box{display:grid;gap:12px}.vq-box .glass{padding:16px 20px}.vq-german{font-size:20px;font-weight:500;text-align:center}
 button.vq-option{width:100%;min-height:54px;padding:10px 22px;font-size:18px;text-align:start;justify-content:start;opacity:1}button.vq-option.good{outline:2px solid var(--ok);color:var(--ok)}button.vq-option.bad{outline:2px solid var(--bad);color:var(--bad)}
+.vq-options{display:grid;gap:12px}.vq-options.two{grid-template-columns:1fr 1fr}.vq-options.two .vq-option{justify-content:center;text-align:center}
 .vq-row{display:flex;flex-wrap:wrap;gap:10px}.vq-row button{flex:1}
 .vq-q{border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:10px}.vq-q label{display:grid;gap:4px;min-width:0}.vq-q label>span{font-weight:500}.vq-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .vq-two{display:grid;align-items:end;grid-template-columns:1fr 1fr;gap:10px}.vq-opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}.vq-opt input[type=radio]{width:22px;height:22px;min-height:0}.vq-ltr{direction:ltr;text-align:left}`));
@@ -43,11 +44,12 @@ function play(root,url,questions){
   stops.replaceChildren(...Q.map((q,i)=>el("button",{type:"button",class:(i===open?"now ":"")+(given[i]==null?"":given[i]===q.answer_index?"good":"bad"),onclick:()=>part(i)},`${T.q} ${num(i+1)}${given[i]==null?"":given[i]===q.answer_index?" ✓":" ✕"}`,el("small",{},num(clock(q.at))))));
   if(!Q.length)return box.replaceChildren();
   if(open<0){const done=given.every(g=>g!=null);return box.replaceChildren(el("section",{class:"panel glass"},el("h2",{},done?T.end:T.start),el("p",{},done?T.score(num(given.filter((g,i)=>g===Q[i].answer_index).length),num(Q.length)):T.startText)))}
-  const q=Q[open],g=given[open],done=g!=null,why=pick(q.why);
+  const q=Q[open],g=given[open],done=g!=null,right=done&&g===q.answer_index,why=pick(q.why),short=q.options.every(o=>pick(o).length<=14);
+  // After a wrong answer the teacher explains and the same question can be answered again, so the right option is not marked.
   box.replaceChildren(el("h2",{tabIndex:-1,dir:"auto"},pick(q.prompt)),...(q.german?[el("section",{class:"panel glass vq-german"},el("bdi",{dir:"ltr",lang:"de"},q.german))]:[]),
-   ...q.options.map((o,i)=>el("button",{type:"button",dir:"auto",class:"vq-option glass"+(done&&i===q.answer_index?" good":done&&i===g?" bad":""),disabled:done,onclick:()=>{given[open]=i;draw();box.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"})}},pick(o)+(done&&i===q.answer_index?" ✓":done&&i===g?" ✕":""))),
-   el("div",{role:"status"},done&&el("section",{class:"panel glass"},el("h2",{},g===q.answer_index?T.right:T.wrong),why&&el("p",{dir:"auto"},why))),
-   el("div",{class:"vq-row"},done&&el("button",{type:"button",onclick:()=>part(open)},T.again),el("button",{type:"button",class:done?"main":"",onclick:goOn},done?T.on:T.skip)))}
+   el("div",{class:"vq-options"+(short?" two":"")},q.options.map((o,i)=>el("button",{type:"button",dir:"auto",class:"vq-option glass"+(done&&i===g?right?" good":" bad":""),disabled:done,onclick:()=>{given[open]=i;draw();box.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"})}},pick(o)+(done&&i===g?right?" ✓":" ✕":"")))),
+   el("div",{role:"status"},done&&el("section",{class:"panel glass"},el("h2",{},right?T.right:T.wrong),why&&el("p",{dir:"auto"},why))),
+   el("div",{class:"vq-row"},done&&el("button",{type:"button",onclick:()=>part(open)},T.again),done&&!right&&el("button",{type:"button",class:"main",onclick:()=>{given[open]=null;draw();box.querySelector("h2").focus()}},T.retry),el("button",{type:"button",class:right?"main":"",onclick:goOn},done?T.on:T.skip)))}
  function goOn(){last=f.now()||last;open=-1;f.play();draw();holder.scrollIntoView({block:"nearest",behavior:"smooth"})}
  function part(i){if(!f||!f.ready())return;given[i]=null;open=-1;last=from(i);f.seek(last);f.play();draw()}
  // Only a stop that the film really plays through counts; jumping ahead asks nothing.
