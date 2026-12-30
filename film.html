@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<link rel="icon" href="/icon-192.png">
+<title>فیلم یوتیوب با سؤال | GMS TEACH</title>
+<link rel="stylesheet" href="/glass.css">
+<script src="/glass.js" defer></script>
+<style>main{max-width:640px;margin:auto;padding:12px 16px 24px}h1{font-size:20px;text-align:center;margin:6px 0 14px}small{color:var(--gold-soft)}.panel{padding:16px 20px}</style>
+</head>
+<body>
+<!-- Test page: the same player as the lesson page, with a sample film. Not linked from anywhere. -->
+<main><h1>فیلم یوتیوب با سؤال</h1><div id="film"></div><small>فیلم نمونه: Nicos Weg از Deutsche Welle در یوتیوب. فیلم GMS TEACH نیست.</small></main>
+<script src="/video-questions.js?v=1"></script>
+<script>
+videoQuestions.play(document.getElementById("film"),"https://youtu.be/4us1ZoH9K04",[
+ {from:5,at:22.5,prompt:{fa:"با چه می‌روند؟"},german:"Wir fahren mit ___ U-Bahn bis zur Uni.",options:["dem","der","den"],answer_index:1,why:{fa:"بعد از mit همیشه Dativ می‌آید. U-Bahn مؤنث است، پس die می‌شود der."}},
+ {at:38.5,prompt:{fa:"اِما دوباره می‌آید؟"},german:"Kommst du bald wieder?",options:["Nein, nie wieder.","Ich weiß es nicht.","Ja!"],answer_index:2,why:{fa:"اِما می‌گوید: Ja! Bei dir ist es immer cool."}},
+ {at:50,prompt:{fa:"جواب این سؤال چه بود؟"},german:"Sehen wir uns wieder?",options:["Ich weiß es nicht.","Ja, morgen.","Nein, danke."],answer_index:0,why:{fa:"Ich weiß es nicht یعنی «نمی‌دانم»."}}]);
+</script>
+</body>
+</html>

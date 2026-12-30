@@ -67,6 +67,7 @@ dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 22px)}
 <dialog id="ask" class="small"><form method="dialog"><div class="dh"><h2 id="askTitle"></h2></div><div class="db" id="askText"></div><div class="df"><button class="danger main" value="yes" id="askYes"></button><button value="no" autofocus>انصراف</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="/vendor/supabase-js-2.121.0.js"></script>
+<script src="/video-questions.js?v=1"></script>
 <script>
 "use strict";
 // The publishable key is meant to be public. Row level security in Supabase decides who may edit.
@@ -184,7 +185,7 @@ function edit(t,row){
   if(!data.courses.length)return toast("اول یک دوره بساز.");
   const lv=id=>{const c=data.courses.find(x=>x.id===id);return LEVELS.filter(l=>c.levels.includes(l)||l===r.level).map(l=>[l,l])},c0=r.course_id||fCourse||data.courses[0].id;
   f.title=three("عنوان درس",r.title);f.course_id=pick("دوره",c0,data.courses.map(c=>[c.id,fa(c.title)]),id=>{const keep=f.level.get();f.level.input.replaceChildren(...lv(id).map(([v,n])=>h("option",{value:v,selected:v===keep},n)))});f.level=pick("سطح",r.level||fLevel,lv(c0));
-  f.german=text("جملهٔ آلمانی",r.german,{area:true,ltr:true});f.translation=three("ترجمه",r.translation);f.video_url=media("ویدئو",r.video_url,"video","بهترین نوع فایل MP4 است، حداکثر ۵۰ مگابایت. لینک صفحهٔ یوتیوب در برنامه پخش نمی‌شود.");f.duration_minutes=text("مدت به دقیقه",r.duration_minutes,{type:"number",min:"1",ltr:true})}
+  f.german=text("جملهٔ آلمانی",r.german,{area:true,ltr:true});f.translation=three("ترجمه",r.translation);f.video_url=media("ویدئو",r.video_url,"video","بهترین نوع فایل MP4 است، حداکثر ۵۰ مگابایت. لینک یوتیوب هم می‌شود؛ در برنامهٔ گوشی از نسخهٔ بعدی پخش می‌شود.");f.video_questions=(q=>({el:h("fieldset",{class:"field"},h("legend",{},"سؤال‌های وسط فیلم (اختیاری)"),q.el),get:q.get}))(videoQuestions.editor(r.video_questions,{choose:true,url:()=>f.video_url.get(),change:()=>dirty=true}));f.duration_minutes=text("مدت به دقیقه",r.duration_minutes,{type:"number",min:"1",ltr:true})}
  if(t==="exercises"){
   if(!data.lessons.length)return toast("اول یک درس بساز.");
   f.lesson_id=pick("درس",r.lesson_id||fLesson,lessonChoices().map(l=>[l.id,lessonName(l)]));f.skill=pick("مهارت",r.skill,Object.entries(SKILLS));f.prompt=three("سؤال",r.prompt);f.german=text("متن آلمانی (اختیاری)",r.german,{ltr:true});f.options=options(r.options,r.answer_index??-1);f.audio_url=media("صدا (اختیاری)",r.audio_url,"audio","حداکثر ۵۰ مگابایت. پخش صدا هنوز باید به برنامهٔ گوشی اضافه شود.")}

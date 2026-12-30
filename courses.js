@@ -15,7 +15,7 @@ try{data=JSON.parse(localStorage.getItem(CACHE))||data}catch(e){}
 
 async function rows(path){const all=[];for(;;){const r=await fetch(API+path+"&limit=1000&offset="+all.length,{headers:{apikey:KEY},cache:"no-store",signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error("HTTP "+r.status);const page=await r.json();all.push(...page);if(page.length<1000)return all}}
 async function load(){
- try{const[languages,courses,lessons,exercises]=await Promise.all(["learning_languages?select=code,name,is_available&order=sort_order","courses?select=id,target_language,title,subtitle,levels,is_available,art&order=sort_order,id","lessons?select=id,course_id,level,title,german,translation,video_url,duration_minutes&order=sort_order,id","exercises?select=id,lesson_id,skill,prompt,german,options,answer_index,audio_url&order=sort_order,id"].map(rows));
+ try{const[languages,courses,lessons,exercises]=await Promise.all(["learning_languages?select=code,name,is_available&order=sort_order","courses?select=id,target_language,title,subtitle,levels,is_available,art&order=sort_order,id","lessons?select=id,course_id,level,title,german,translation,video_url,video_questions,duration_minutes&order=sort_order,id","exercises?select=id,lesson_id,skill,prompt,german,options,answer_index,audio_url&order=sort_order,id"].map(rows));
   data={languages,courses,lessons,exercises};failed=false;try{localStorage.setItem(CACHE,JSON.stringify(data))}catch(e){}}
  catch(e){console.error("Courses failed",e);failed=!data.courses.length}
  drawHome();if(!quiz)refresh()}
@@ -44,16 +44,13 @@ function level(arg){
 <h2 class="lead">درس‌های دوره</h2><div class="rows">${list.map((x,i)=>`<button class="line small glass" data-go="lesson" data-arg="${esc(x.id)}"><span class="round">${done(x)?ico("check"):i+1}</span><span><b>${esc(t(x.title))}</b><small lang="de" dir="ltr">${esc(x.german)}</small></span>${done(x)?`<i class="tag">${scores()[x.id]}٪</i>`:ico("play")}</button>`).join("")}</div>
 <div class="cta"><button class="main" data-go="lesson" data-arg="${esc(n.id)}">${done(n)?"مرور درس":"شروع درس"} ${ico("left")}</button></div>`}
 
-function video(url){
- let u;try{u=new URL(url)}catch(e){return""}if(u.protocol!=="https:")return"";
- const yt=/(^|\.)youtube\.com$/.test(u.hostname)?u.searchParams.get("v")||u.pathname.split("/").pop():u.hostname==="youtu.be"?u.pathname.slice(1):"";
- return yt&&/^[\w-]{6,20}$/.test(yt)?`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${yt}" title="ویدیوی درس" allowfullscreen loading="lazy"></iframe>`:`<video class="video" src="${esc(u.href)}" controls playsinline preload="metadata"></video>`}
 function lesson(id){
  const l=data.lessons.find(x=>x.id===id);if(!l)return void($("lesson").innerHTML=offline());setTitle(t(l.title));
  quiz={box:"lesson",lesson:l,items:data.exercises.filter(e=>e.lesson_id===id),i:-1,good:0,picked:null};drawLesson()}
 function drawLesson(){
  const l=quiz.lesson,list=inLevel(l.course_id,l.level);
- $("lesson").innerHTML=(l.video_url?video(l.video_url):"")+`<div class="panel glass talk"><small>Lektion ${list.indexOf(l)+1} · ${l.duration_minutes||5} دقیقه</small><bdi class="word" lang="de" dir="ltr">${esc(l.german)}</bdi><p class="meaning">${esc(t(l.translation))}</p><button class="round big" data-do="say" aria-label="پخش صدا">${ico("speak")}</button></div><div class="cta"><button class="main" data-do="${quiz.items.length?"next":"finish"}">${quiz.items.length?`شروع تمرین · ${quiz.items.length} سؤال`:"درس تمام شد"} ${ico("left")}</button></div>`}
+ $("lesson").innerHTML=(l.video_url?`<div id="film"></div>`:"")+`<div class="panel glass talk"><small>Lektion ${list.indexOf(l)+1} · ${l.duration_minutes||5} دقیقه</small><bdi class="word" lang="de" dir="ltr">${esc(l.german)}</bdi><p class="meaning">${esc(t(l.translation))}</p><button class="round big" data-do="say" aria-label="پخش صدا">${ico("speak")}</button></div><div class="cta"><button class="main" data-do="${quiz.items.length?"next":"finish"}">${quiz.items.length?`شروع تمرین · ${quiz.items.length} سؤال`:"درس تمام شد"} ${ico("left")}</button></div>`
+ if(l.video_url){$("lesson").querySelector(".cta").style.position="static";videoQuestions.play($("film"),l.video_url,l.video_questions)}}
 function skill(arg){
  const[k,l]=arg.split("/"),s=SKILLS[k];if(!s)return;const ids=new Set(data.lessons.filter(x=>!l||x.level===l).map(x=>x.id));setTitle(s[1]+(l?" – "+l:""));
  quiz={box:"skill",items:data.exercises.filter(e=>e.skill===k&&ids.has(e.lesson_id)),i:-1,good:0,picked:null};

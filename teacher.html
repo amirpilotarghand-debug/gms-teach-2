@@ -64,6 +64,7 @@ nav.glass{position:fixed;z-index:5;bottom:calc(14px + env(safe-area-inset-bottom
 <script src="/vendor/supabase-js-2.121.0.js"></script>
 <!-- Raise the number when the file changes: sw.js keeps old copies. -->
 <script src="/lesson-import.js?v=1"></script>
+<script src="/video-questions.js?v=1"></script>
 <script>
 "use strict";
 // The publishable key is meant to be public. Row security and triggers in Supabase decide who may do what.
@@ -244,7 +245,8 @@ async function teacherPage(){
 function lessonView(l){const g=l.grammar||{};return[
  h("section",{class:"card glass stack"},h("h2",{},"ویدیو"),h("p",{},extLink(l.video_url,"باز کردن ویدیو")),h("p",{class:"muted"},l.own_work?"معلم تأیید کرده که ویدیو کار خودش است و جای دیگری منتشر نشده.":"معلم هنوز تأیید نکرده که ویدیو کار خودش است.")),
  h("section",{class:"card glass"},h("h2",{},`لغت‌ها (${num(l.words.length)})`),l.words.length?l.words.map(w=>h("div",{class:"item"},h("div",{},h("bdi",{lang:"de"},h("b",{},[w.article,w.de].filter(Boolean).join(" "))),w.example&&h("div",{class:"muted"},h("bdi",{lang:"de"},w.example))),h("span",{},w.meaning||""))):h("p",{class:"empty"},"لغتی ندارد.")),
- h("section",{class:"card glass stack"},h("h2",{},"گرامر"),g.title||g.explanation||g.examples?[h("h3",{},g.title||""),h("p",{class:"pre"},g.explanation||""),g.examples&&h("p",{class:"pre ltr",lang:"de"},g.examples)]:h("p",{class:"empty"},"گرامری ندارد."))]}
+ h("section",{class:"card glass stack"},h("h2",{},"گرامر"),g.title||g.explanation||g.examples?[h("h3",{},g.title||""),h("p",{class:"pre"},g.explanation||""),g.examples&&h("p",{class:"pre ltr",lang:"de"},g.examples)]:h("p",{class:"empty"},"گرامری ندارد.")),
+ l.video_questions.length>0&&h("section",{class:"card glass"},h("h2",{},`سؤال‌های وسط فیلم (${num(l.video_questions.length)})`),l.video_questions.map(x=>h("div",{class:"item"},h("div",{},h("b",{},Object.values(x.prompt)[0]),x.german&&h("div",{},h("bdi",{lang:"de",dir:"ltr"},x.german)),h("div",{class:"muted"},x.options.map((o,i)=>(typeof o==="string"?o:Object.values(o)[0])+(i===x.answer_index?" ✓":"")).join(" · ")),x.why&&h("div",{class:"muted"},Object.values(x.why)[0])),h("bdi",{dir:"ltr"},`${Math.floor(x.at/60)}:${String(Math.floor(x.at%60)).padStart(2,"0")}`))))]}
 
 const SAMPLE=`عنوان: خانه
 سطح: A1
@@ -286,16 +288,17 @@ async function lessonPage(id){const importing=id==="import";if(importing)id="new
  const note=l.admin_note&&h("div",{class:"note pre"},h("b",{},"یادداشت مدیر: "),l.admin_note);
  if(!EDITABLE.includes(l.status))return h("div",{class:"stack"},head,note,l.status==="published"&&h("section",{class:"card glass"},extLink(l.youtube_url,"دیدن در یوتیوب"),` · ${num(l.views)} بازدید`),lessonView(l));
  const kept=useBackup(id,l.updated_at||"",()=>read());if(kept)l={...l,...kept};
- const err=errorBox(),words=h("div",{}),g=l.grammar||{};
+ const err=errorBox(),words=h("div",{}),g=l.grammar||{},questions=videoQuestions.editor(l.video_questions,{lang:l.explain_language,change:()=>touch()});
  const addWord=(w={})=>{const row=h("div",{class:"word"},h("select",{class:"ltr","aria-label":"آرتیکل","data-k":"article"},options([["","–"],["der","der"],["die","die"],["das","das"]],w.article||"")),h("input",{class:"ltr",lang:"de","aria-label":"کلمهٔ آلمانی",placeholder:"Haus","data-k":"de",value:w.de||"",maxLength:120}),h("input",{class:"meaning",dir:"auto","aria-label":"معنی",placeholder:"معنی","data-k":"meaning",value:w.meaning||"",maxLength:200}),
    h("div",{class:"wide"},h("input",{class:"ltr",lang:"de","aria-label":"جملهٔ نمونه",placeholder:"Das Haus ist groß.","data-k":"example",value:w.example||"",maxLength:300}),h("button",{type:"button",class:"bad",onclick:()=>{row.remove();touch()}},"حذف")));words.append(row);return row};
  (l.words.length?l.words:[{}]).forEach(addWord);
  const removeButton=h("button",{type:"button",hidden:id==="new"||l.status!=="draft",class:"bad",onclick:async()=>{if(await ask("حذف درس","این پیش‌نویس برای همیشه پاک می‌شود.","حذف کن"))run(async()=>{const r=await q(db.from("teacher_lessons").delete().eq("id",id).select("id"));if(!r.length)throw{code:"42501"};clean();toast("درس حذف شد.");go("teacher")})}},"حذف درس");
  const form=h("form",{class:"stack",novalidate:true,oninput:()=>touch(),onsubmit:e=>{e.preventDefault();store(true)}},err,
-  h("section",{class:"card glass stack"},field("عنوان درس",h("input",{name:"title",value:l.title,maxLength:200,dir:"auto"})),h("div",{class:"two"},field("سطح",h("select",{name:"level"},options(LEVELS.map(x=>[x,x]),l.level))),field("زبان توضیح",h("select",{name:"explain_language"},options(Object.entries(LANGS),l.explain_language)))),field("موضوع",h("input",{name:"topic",value:l.topic,maxLength:200,dir:"auto",placeholder:"مثلاً خانه و خانواده"}))),
+  h("section",{class:"card glass stack"},field("عنوان درس",h("input",{name:"title",value:l.title,maxLength:200,dir:"auto"})),h("div",{class:"two"},field("سطح",h("select",{name:"level"},options(LEVELS.map(x=>[x,x]),l.level))),field("زبان توضیح",h("select",{name:"explain_language",onchange:e=>questions.setLang(e.target.value)},options(Object.entries(LANGS),l.explain_language)))),field("موضوع",h("input",{name:"topic",value:l.topic,maxLength:200,dir:"auto",placeholder:"مثلاً خانه و خانواده"}))),
   h("section",{class:"card glass stack"},h("h2",{},"لغت‌ها"),words,h("div",{},h("button",{type:"button",onclick:()=>{addWord().querySelector("select").focus();touch()}},"اضافه کردن لغت"))),
   h("section",{class:"card glass stack"},h("h2",{},"گرامر"),field("عنوان",h("input",{name:"g_title",value:g.title||"",maxLength:200,dir:"auto"})),field("توضیح",h("textarea",{name:"g_explanation",value:g.explanation||"",maxLength:8000,dir:"auto"})),field("مثال‌ها",h("textarea",{class:"ltr",lang:"de",name:"g_examples",value:g.examples||"",maxLength:4000}),"هر مثال در یک خط.")),
   h("section",{class:"card glass stack"},h("h2",{},"ویدیو"),field("لینک ویدیو",h("input",{class:"ltr",name:"video_url",type:"url",value:l.video_url,maxLength:500,placeholder:"https://drive.google.com/…"}),null),videoHelp(),h("label",{class:"check"},h("input",{type:"checkbox",name:"own_work",checked:l.own_work}),"این ویدیو کار خودم است و جای دیگری منتشر نشده.")),
+  h("section",{class:"card glass stack"},h("h2",{},"سؤال‌های وسط فیلم (اختیاری)"),h("p",{class:"muted"},"فیلم در این زمان‌ها می‌ایستد، دانشجو جواب می‌دهد و فیلم ادامه پیدا می‌کند."),questions.el),
   h("div",{class:"row"},h("button",{class:"main"},"فرستادن برای بررسی"),h("button",{type:"button",onclick:()=>store(false)},"ذخیرهٔ پیش‌نویس"),removeButton));
  // Imported parts fill empty places only; nothing the teacher wrote is replaced.
  function addImport(d){const put=(n,v)=>{if(v&&!form[n].value.trim())form[n].value=v},add=(n,v)=>{if(v)form[n].value=[form[n].value.trim(),v].filter(Boolean).join("\n")};
@@ -306,7 +309,7 @@ async function lessonPage(id){const importing=id==="import";if(importing)id="new
   if(!words.children.length)addWord();touch();const skipped=d.words.length-fresh.length;
   toast(`${num(fresh.length)} لغت اضافه شد.${skipped?` ${num(skipped)} لغت تکراری بود.`:""} حالا ببین و ذخیره کن.`)}
  function read(){const t=n=>form[n].value.trim();return{title:t("title"),level:form.level.value,topic:t("topic"),explain_language:form.explain_language.value,video_url:t("video_url"),own_work:form.own_work.checked,grammar:{title:t("g_title"),explanation:t("g_explanation"),examples:t("g_examples")},
-  words:[...words.children].map(r=>Object.fromEntries([...r.querySelectorAll("[data-k]")].map(x=>[x.dataset.k,x.value.trim()]))).filter(w=>w.de||w.meaning||w.example)}}
+  words:[...words.children].map(r=>Object.fromEntries([...r.querySelectorAll("[data-k]")].map(x=>[x.dataset.k,x.value.trim()]))).filter(w=>w.de||w.meaning||w.example),video_questions:questions.raw()}}
  function store(send){showError(err,"");const v=read();
   if(!v.title)return showError(err,"عنوان درس را بنویس.");
   if(new TextEncoder().encode(JSON.stringify(v.words)).length+v.words.length*10>98000)return showError(err,"لغت‌های این درس خیلی زیاد است. آن را به دو درس تقسیم کن.");
@@ -317,6 +320,7 @@ async function lessonPage(id){const importing=id==="import";if(importing)id="new
    if(!v.video_url)return showError(err,"لینک ویدیو را وارد کن.");
    if(!v.own_work)return showError(err,"تأیید کن که ویدیو کار خودت است.");
    v.status="in_review"}
+  try{v.video_questions=questions.get()}catch(m){if(typeof m!=="string")throw m;return showError(err,m)}
   const sent=JSON.stringify(read());
   run(async()=>{const r=id==="new"?(await q(db.from("teacher_lessons").insert(v).select()))[0]:await save("teacher_lessons","id",id,v);clean();
    // The form stays open, so from here on it belongs to the saved lesson; a second save must not add another one.
@@ -349,10 +353,10 @@ async function applicationsPage(s){if(!APP_STATUS[s])s="pending";const rows=awai
    a.status!=="approved"&&h("div",{},boxes),err,
    field("یادداشت برای معلم",note),h("div",{class:"row"},a.status!=="approved"&&h("button",{class:"main",onclick:accept},"قبول"),a.status==="pending"&&h("button",{class:"bad",onclick:()=>decide(a,"rejected",note.value.trim())},"رد"),
     a.status==="approved"&&h("button",{class:"bad",onclick:async()=>{if(await ask("لغو همکاری",`${a.full_name} دیگر نمی‌تواند درس بسازد. درس‌هایش می‌مانند.`,"لغو کن"))decide(a,"rejected",note.value.trim())}},"لغو همکاری")))}):h("p",{class:"card glass empty"},"در این بخش درخواستی نیست."))}
-async function reviewPage(id){const l=await q(db.from("teacher_lessons").select("*,teacher_applications(full_name,email)").eq("id",id).maybeSingle());
+async function reviewPage(id){backup=null;const l=await q(db.from("teacher_lessons").select("*,teacher_applications(full_name,email)").eq("id",id).maybeSingle());
  if(!l)return h("p",{class:"card glass empty"},"این درس پیدا نشد.");
  const t=l.teacher_applications||{},err=errorBox(),note=h("textarea",{value:l.admin_note,maxLength:2000}),boxes=Object.entries(CHECKS).map(([k,n])=>h("label",{class:"check"},h("input",{type:"checkbox",value:k,checked:l.checks.includes(k)}),n));
- const act=(values,msg)=>run(async()=>{try{await save("teacher_lessons","id",id,values);toast(msg);await route()}catch(e){showError(err,explain(e))}});
+ const act=(values,msg,after)=>run(async()=>{try{await save("teacher_lessons","id",id,values);dirty=false;if(after)await after();toast(msg);await route()}catch(e){showError(err,explain(e))}});
  const checks=()=>boxes.map(b=>b.firstChild).filter(b=>b.checked).map(b=>b.value);
  const sendBack=h("button",{onclick:()=>{const n=note.value.trim();if(!n)return showError(err,"برای معلم بنویس چه چیزی را اصلاح کند.");act({status:"needs_changes",admin_note:n,checks:checks()},"برای اصلاح به معلم برگشت.")}},"نیاز به اصلاح");
  let panel=null;
@@ -360,13 +364,21 @@ async function reviewPage(id){const l=await q(db.from("teacher_lessons").select(
    h("button",{class:"main",onclick:()=>{const c=checks();if(c.length<boxes.length)return showError(err,"برای تأیید، همهٔ موردهای چک‌لیست باید تیک داشته باشند.");act({status:"approved",checks:c,admin_note:note.value.trim()},"درس تأیید شد.")}},"تأیید"),sendBack,
    h("button",{class:"bad",onclick:async()=>{if(await ask("رد درس","معلم دیگر نمی‌تواند این درس را تغییر دهد.","رد کن"))act({status:"rejected",checks:checks(),admin_note:note.value.trim()},"درس رد شد.")}},"رد"))];
  else if(l.status==="approved"||l.status==="published"){const live=l.status==="published",yt=h("input",{class:"ltr",type:"url",value:l.youtube_url,placeholder:"https://youtu.be/…"}),views=h("input",{class:"ltr",type:"number",min:0,step:1,value:l.views});
-  panel=[h("h2",{},live?"منتشر شده در یوتیوب":"انتشار در یوتیوب"),err,!live&&h("p",{class:"muted"},"ویدیو را خودت در یوتیوب بگذار و لینکش را اینجا ثبت کن."),field("لینک یوتیوب",yt),field("تعداد بازدید",views),h("div",{class:"row"},h("button",{class:"main",onclick:()=>{const u=yt.value.trim(),n=Number(views.value);
-    if(!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/.test(u))return showError(err,"لینک یوتیوب درست نیست.");if(views.value===""||!Number.isInteger(n)||n<0||n>2000000000)return showError(err,"تعداد بازدید باید یک عدد باشد.");act({status:"published",youtube_url:u,views:n},live?"ذخیره شد.":"درس منتشرشده ثبت شد.")}},live?"ذخیره":"ثبت انتشار"),
-    live&&h("button",{onclick:()=>act({status:"approved"},"از حالت منتشرشده بیرون آمد.")},"برگشت به تأییدشده")),!live&&[field("یادداشت برای معلم",note),h("div",{},sendBack)]]}
+  const goodLink=u=>/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/\S+$/.test(u);
+  const questions=videoQuestions.editor(l.video_questions,{lang:l.explain_language,url:()=>goodLink(yt.value.trim())?yt.value.trim():"",change:()=>dirty=true});
+  const[courses,inApp]=live?await Promise.all([q(db.from("courses").select("id,title,levels").order("sort_order")),q(db.from("lessons").select("id,course_id,is_published").eq("teacher_lesson_id",id).maybeSingle())]):[[],null];
+  const fits=courses.filter(c=>c.levels.includes(l.level)),course=h("select",{disabled:!!inApp},options(fits.map(c=>[c.id,c.title.fa||c.id]),inApp?inApp.course_id:undefined));
+  const publish=(msg,after)=>{showError(err,"");const u=yt.value.trim(),n=Number(views.value);let list;
+    if(!goodLink(u))return showError(err,"لینک یوتیوب درست نیست.");if(live&&after&&!videoQuestions.youtubeId(u))return showError(err,"این لینک به یک ویدیوی یوتیوب نمی‌رسد. لینک خود ویدیو را بگذار.");if(views.value===""||!Number.isInteger(n)||n<0||n>2000000000)return showError(err,"تعداد بازدید باید یک عدد باشد.");
+    try{list=questions.get()}catch(m){if(typeof m!=="string")throw m;return showError(err,m)}act({status:"published",youtube_url:u,views:n,video_questions:list},msg,after)};
+  panel=[h("h2",{},live?"منتشر شده در یوتیوب":"انتشار در یوتیوب"),err,!live&&h("p",{class:"muted"},"ویدیو را خودت در یوتیوب بگذار و لینکش را اینجا ثبت کن."),field("لینک یوتیوب",yt),field("تعداد بازدید",views),h("h3",{},"سؤال‌های وسط فیلم"),questions.el,
+   live&&(fits.length?field("دوره در اپ",course,inApp&&inApp.is_published?"این درس در اپ و سایت هست. با «فرستادن به اپ» لینک و سؤال‌هایش تازه می‌شود.":"با «فرستادن به اپ» این درس برای همهٔ دانشجوها در اپ و سایت دیده می‌شود."):h("p",{class:"muted"},"هیچ دوره‌ای سطح "+l.level+" ندارد.")),
+   h("div",{class:"row"},live&&fits.length>0&&h("button",{class:"main",onclick:()=>publish("درس به اپ فرستاده شد.",()=>q(db.rpc("send_teacher_lesson_to_app",{lesson:id,course:course.value})))},"فرستادن به اپ"),h("button",{class:live?"":"main",onclick:()=>publish(live?"ذخیره شد.":"درس منتشرشده ثبت شد. حالا می‌توانی آن را به اپ بفرستی.")},live?"ذخیره":"ثبت انتشار"),
+    live&&h("button",{onclick:()=>act({status:"approved"},"از حالت منتشرشده بیرون آمد و دیگر در اپ نیست.")},"برگشت به تأییدشده")),!live&&[field("یادداشت برای معلم",note),h("div",{},sendBack)]]}
  else if(l.status==="rejected")panel=[h("h2",{},"این درس رد شده"),err,field("یادداشت برای معلم",note),h("div",{},sendBack)];
  else panel=[h("h2",{},"منتظر معلم"),h("p",{class:"muted pre"},l.admin_note||"معلم هنوز این درس را نفرستاده.")];
  return h("div",{class:"stack"},h("div",{class:"row between"},h("h1",{},l.title),h("div",{class:"row"},tag(l.status,STATUS),h("button",{onclick:()=>go("lessons/"+(l.status==="draft"?"in_review":l.status))},"برگشت"))),
-  h("p",{class:"muted"},[t.full_name,l.level,l.topic,"توضیح به "+LANGS[l.explain_language]].filter(Boolean).join(" · ")),lessonView(l),h("section",{class:"card glass stack"},panel.flat()))}
+  h("p",{class:"muted"},[t.full_name,l.level,l.topic,"توضیح به "+LANGS[l.explain_language]].filter(Boolean).join(" · ")),lessonView(["approved","published"].includes(l.status)?{...l,video_questions:[]}:l),h("section",{class:"card glass stack"},panel.flat()))}
 
 /* Routing */
 const PAGES={home:[homePage,"home"],rules:[rulesPage,"home"],login:[loginPage,"login"],teacher:[teacherPage,"teacher","user"],apply:[applyPage,"teacher","user"],lesson:[lessonPage,"teacher","user"],admin:[adminPage,"admin","admin"],lessons:[lessonsPage,"admin","admin"],applications:[applicationsPage,"admin","admin"],review:[reviewPage,"admin","admin"]};
