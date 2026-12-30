@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<link rel="icon" href="/icon-192.png">
+<title>تمرین با توضیح معلم | GMS TEACH</title>
+<link rel="preload" href="/vendor/vazirmatn-33.0.3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/glass.css">
+<script src="/glass.js" defer></script>
+<style>
+body{font-weight:400}
+main{max-width:480px;min-height:100vh;min-height:100dvh;margin:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}header h1{font-size:20px;margin:0;text-align:center;outline:0}
+.round{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}.ico{vertical-align:0}
+.small{margin:0;font-size:14px;color:var(--gold-soft)}
+.bar{height:7px;border-radius:9px;background:rgba(255,255,255,.15)}.bar i{display:block;height:100%;border-radius:9px;background:var(--cream);transition:width .4s}
+h2{font-size:19px;margin:0}.panel{padding:16px 20px}.panel p{margin:4px 0 0}
+.sentence{text-align:center}.sentence bdi{display:block;font-size:22px;font-weight:500}
+.sentence u{display:inline-block;min-width:44px;text-decoration:none;border-bottom:2px solid;line-height:1.3}.sentence u.on{color:var(--ok)}
+.option{width:100%;min-height:58px;padding:12px 22px;border:0;direction:ltr;text-align:left;font-size:19px;opacity:1!important}
+.option[aria-checked=true]{outline:2px solid var(--cream)}.option.good{outline:2px solid var(--ok);color:var(--ok)}.option.bad{outline:2px solid var(--bad);color:var(--bad)}
+.go{margin-top:auto;min-height:56px;font-size:18px;width:100%}
+.who{display:flex;align-items:center;gap:12px}.av{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.42);font-weight:600}.who b{display:block}
+.voice{display:flex;align-items:center;gap:12px;margin-top:14px}.voice .main{width:50px;height:50px;flex:none;padding:0;display:grid;place-items:center;border-radius:50%}.voice .ico{fill:currentColor}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:38px;padding:0;border:0;background:none!important;border-radius:8px;min-height:0;min-width:0}.wave:active{transform:none}.wave i{flex:1;min-height:4px;border-radius:9px;background:rgba(255,255,255,.28)}.wave i.on{background:var(--cream)}
+.time{font-size:14px;min-width:34px;direction:ltr}
+table{width:100%;border-collapse:collapse}th{font-weight:400;font-size:14px;color:var(--gold-soft);text-align:start}td,th{padding:5px 0}tr.hl td{color:var(--ok);font-weight:600}
+.end{text-align:center}.end img{width:150px;height:150px;object-fit:contain}
+</style>
+</head>
+<body>
+<svg style="display:none"><symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500z"/></symbol><symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></symbol></svg>
+<main id="app"></main>
+<audio id="voice" src="/demo/mit-dativ.mp3" preload="auto"></audio>
+<script>
+(()=>{"use strict";
+// Demo content. Each question has a similar one that is asked after the teacher has explained.
+const RULE={m:["مذکر","der","dem"],f:["مؤنث","die","der"],n:["خنثی","das","dem"]};
+const ITEMS=[
+ {noun:"Bus",kind:"m",fa:"من با اتوبوس می‌روم.",options:["der","den","dem"],again:{noun:"Zug",kind:"m",fa:"من با قطار می‌روم.",options:["der","den","dem"]}},
+ {noun:"Bahn",kind:"f",fa:"من با قطار شهری می‌روم.",options:["die","dem","der"],again:{noun:"U-Bahn",kind:"f",fa:"من با مترو می‌روم.",options:["der","die","dem"]}},
+ {noun:"Auto",kind:"n",fa:"من با ماشین می‌روم.",options:["dem","das","den"],again:{noun:"Fahrrad",kind:"n",fa:"من با دوچرخه می‌روم.",options:["das","dem","den"]}}];
+const WAVE=[80,45,57,32,68,64,70,32,50,53,55,57,67,53,60,48,52,52,70,57,81,68,55,38,46,59,29,79,51,36,45,59,30,100,60,41];
+const app=document.getElementById("app"),voice=document.getElementById("voice"),fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]),ico=n=>`<svg class="ico" aria-hidden="true"><use href="#${n}"/></svg>`,de=s=>`<bdi lang="de">${s}</bdi>`;
+let at=0,similar=false,picked="",checked=false,good=0,view="ask";
+const item=()=>similar?ITEMS[at].again:ITEMS[at],right=()=>RULE[item().kind][2];
+const reason=q=>{const[k,a,d]=RULE[q.kind];return `${de(a+" "+q.noun)} ${k} است، پس ${de("mit "+d+" "+q.noun)}.`};
+const head=t=>`<header><button class="round" data-do="back" aria-label="برگشت">${ico("right")}</button><h1 tabindex="-1">${t}</h1></header>`;
+const go=(act,t,off)=>`<button class="main go" data-do="${act}" ${off?"disabled":""}>${t}</button>`;
+function ask(){
+ const q=item(),ok=picked===right();
+ return head(similar?"سؤال شبیه":"تمرین: رفت‌وآمد در شهر")+`<p class="small">سؤال ${fa(at+1)} از ${fa(ITEMS.length)}</p><div class="bar"><i style="width:${(at+(checked&&ok?1:.5))/ITEMS.length*100}%"></i></div>
+ <h2>جای خالی را پر کن</h2><section class="panel glass sentence"><bdi dir="ltr" lang="de">Ich fahre mit <u class="${checked?"on":""}">${checked?right():"&nbsp;"}</u> ${q.noun}.</bdi><p class="small">${q.fa}</p></section>
+ <div role="radiogroup" aria-label="گزینه‌ها" style="display:grid;gap:12px">${q.options.map(o=>{const r=checked&&o===right(),w=checked&&!r&&o===picked;return `<button class="option glass ${r?"good":w?"bad":""}" role="radio" lang="de" aria-checked="${o===picked}" data-pick="${o}" ${checked?"disabled":""}>${o}${r?" &nbsp;✓":w?" &nbsp;✕":""}</button>`}).join("")}</div>
+ <div role="status">${checked?`<section class="panel glass"><h2>${ok?"آفرین، درست است":"نزدیک بود!"}</h2><p>${ok?reason(q):`جواب درست ${de(right())} است.`}</p></section>`:""}</div>
+ ${!checked?go("check","بررسی پاسخ",!picked):ok?go("next",at+1<ITEMS.length?"سؤال بعدی":"دیدن نتیجه"):go("explain","توضیح معلم را ببین")}`}
+function explain(){
+ const q=item(),[k,a,d]=RULE[q.kind];
+ return head("توضیح معلم")+`<section class="panel glass"><div class="who"><span class="av">س</span><div><b>سارا</b><span class="small">معلم نمونه، صدای آزمایشی</span></div></div>
+ <div class="voice"><button class="main" id="toggle" data-do="toggle"></button><button class="wave" id="wave" aria-label="جلو و عقب بردن صدا" dir="rtl">${WAVE.map(h=>`<i style="height:${h}%"></i>`).join("")}</button><span class="time" id="time"></span></div></section>
+ <section class="panel glass"><h2>چرا ${de(d)}؟</h2><p>بعد از ${de("mit")} همیشه ${de("Dativ")} می‌آید. ${de(q.noun)} ${k} است: ${de(a+" "+q.noun)}. در ${de("Dativ")}، ${de(a)} می‌شود ${de(d)}.</p></section>
+ <section class="panel glass"><table><tr><th></th><th>اسم</th><th>بعد از ${de("mit")}</th></tr>${[["m","Bus"],["f","Bahn"],["n","Auto"]].map(([x,n])=>{const r=RULE[x];if(x===q.kind)n=q.noun;return `<tr class="${x===q.kind?"hl":""}"><td>${r[0]}</td><td>${de(r[1]+" "+n)}</td><td>${de("mit "+r[2]+" "+n)}</td></tr>`}).join("")}</table></section>${go("again","یک سؤال شبیه این")}`}
+const end=()=>head("پایان تمرین")+`<section class="panel glass end"><img src="/icons-3d/chart.webp?2" alt=""><h2>آفرین، تمرین تمام شد</h2><p>${fa(good)} جواب درست از ${fa(ITEMS.length)}، بار اول</p></section>${go("restart","دوباره از اول")}`;
+function draw(focus=true){app.innerHTML=(view==="ask"?ask:view==="explain"?explain:end)();if(view==="explain")player();if(focus){scrollTo(0,0);app.querySelector("h1").focus({preventScroll:true})}}
+function player(){const b=document.getElementById("toggle");if(!b)return;const on=!voice.paused,len=voice.duration||0,p=len?voice.currentTime/len:0,s=Math.ceil(len-voice.currentTime);
+ b.innerHTML=ico(on?"pause":"play");b.setAttribute("aria-label",on?"توقف صدا":"پخش صدای معلم");document.getElementById("time").textContent=len?fa(Math.floor(s/60)+":"+String(s%60).padStart(2,"0")):"";
+ [...document.getElementById("wave").children].forEach((x,i,l)=>x.classList.toggle("on",i/l.length<p))}
+["play","pause","ended","timeupdate","loadedmetadata"].forEach(e=>voice.addEventListener(e,player));
+const start=()=>{voice.currentTime=0;voice.play().catch(player)};
+const ACT={
+ check(){checked=true;if(picked===right()&&!similar)good++;draw(false);app.querySelector(".go").focus({preventScroll:true});app.querySelector(".go").scrollIntoView({block:"nearest",behavior:"smooth"})},
+ explain(){view="explain";draw();start()},
+ toggle(){voice.paused?voice.play().catch(player):voice.pause()},
+ again(){voice.pause();similar=true;picked="";checked=false;view="ask";draw()},
+ next(){at++;similar=checked=false;picked="";view=at<ITEMS.length?"ask":"end";draw()},
+ restart(){at=good=0;similar=checked=false;picked="";view="ask";draw()},
+ back(){voice.pause();if(view==="explain"){view="ask";draw()}else location.href="/"}};
+app.addEventListener("click",e=>{const w=e.target.closest("#wave");if(w){const r=w.getBoundingClientRect();if(e.detail&&voice.duration)voice.currentTime=(r.right-e.clientX)/r.width*voice.duration;return}
+ const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.pick){picked=b.dataset.pick;app.querySelectorAll("[data-pick]").forEach(x=>x.setAttribute("aria-checked",x===b));app.querySelector(".go").disabled=false}else ACT[b.dataset.do]?.()});
+draw(false)})();
+</script>
+</body>
+</html>
