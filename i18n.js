@@ -153,6 +153,11 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 آزمون جدید|New quiz|Yeni test
 این دور تمام شد: {} از {}|Round finished: {} of {}|Tur bitti: {} / {}
 این واژه‌ها را مرور کن؛ در دورهای بعد دوباره پرسیده می‌شوند.|Review these words. They come back in the next rounds.|Bu kelimeleri tekrar et. Sonraki turlarda yine sorulacak.
+هر روز ده واژهٔ آلمانی|Ten German words a day|Her gün on Almanca kelime
+بقیه‌اش می‌ماند برای فردا|The rest can wait until tomorrow|Gerisi yarına kalsın
+{} از {} واژه را تمرین کرده‌ای|You have practised {} of {} words|{} / {} kelime çalıştın
+شروع ده واژه|Start ten words|On kelimeye başla
+برگرداندن کارت|Turn the card|Kartı çevir
 همه را درست جواب دادی.|You got every one right.|Hepsini doğru bildin.
 ده واژهٔ بعدی|Next ten words|Sonraki on kelime
 همه لغات فعلی را یاد گرفته‌ای!|You have learned every word!|Bütün kelimeleri öğrendin!
