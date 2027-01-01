@@ -1,46 +1,45 @@
 /* GMS TEACH look: smoked glass on plain black, shining gold headings, cream for what is selected.
    Shared by the learner site, the admin page and the teacher panels. */
 @font-face{font-family:Vazirmatn;src:url(/vendor/vazirmatn-33.0.3.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--text:#edebe6;--gold:#ece8df;--gold-soft:#b4b3b0;--cream:#f1eee7;--ink:#1c1912;--rim:rgba(255,255,255,.2);--line:rgba(255,255,255,.13);--ok:#a9e6c0;--ok-bg:rgba(76,190,128,.2);--bad:#ffb3bd;--bad-bg:rgba(230,80,105,.2);
+:root{color-scheme:dark;--lift:255,255,255;--field:rgba(0,0,0,.42);--field-edge:rgba(0,0,0,.55);--base:#171718;--bar:rgba(36,36,37,.94);--glow:#8b8a88;--text:#edebe6;--gold:#ece8df;--gold-soft:#b4b3b0;--cream:#f1eee7;--ink:#1c1912;--rim:rgba(var(--lift),.2);--line:rgba(var(--lift),.13);--ok:#a9e6c0;--ok-bg:rgba(76,190,128,.2);--bad:#ffb3bd;--bad-bg:rgba(230,80,105,.2);
 /* The dark layer keeps gold text readable where the light behind the glass is brightest. */
  --smoke:rgba(22,18,15,.75);
- --glass:rgba(24,24,25,.78);
- --glass-inner:rgba(255,255,255,.055);
- --rim-light:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.07));
- --edge:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -12px 24px -14px rgba(255,255,255,.35);
- --shine:linear-gradient(100deg,#e6e2d9 0 36%,#fff 50%,#e6e2d9 66%);
+ /* Solid, so every card has the same color wherever it lies on the backdrop. */
+ --glass:#242425;
+ --glass-inner:#2e2e2f;
+ --rim-light:linear-gradient(rgba(var(--lift),.13),rgba(var(--lift),.07));
+ --edge:inset 0 1px 1px rgba(var(--lift),.5),inset 0 -12px 24px -14px rgba(var(--lift),.35);
  --rise:cubic-bezier(.2,.9,.25,1.1)}
 *{box-sizing:border-box}
-html{background:#171718}
+html{background:var(--base)}
 /* Dark cloth in soft light lies behind every page and moves very slowly. */
 body::before{content:"";position:fixed;z-index:-1;inset:-6%;pointer-events:none;background:url(/backdrop.webp) center/cover;animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(2.5%,-2.5%) scale(1.06)}}
 body{margin:0;min-height:100vh;color:var(--text);font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-weight:300;line-height:1.7}
 h1,h2,h3{font-weight:300;line-height:1.4}b,strong{font-weight:500}
-/* Shining gold: a band of light sweeps over the words, then they keep a soft glow. */
-h1,h2,.shine{font-weight:600;color:transparent;background:var(--shine) 50% 0/260% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 2.4s ease-in-out .5s 2 both}
-@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+/* Headings are plain, solid text: no metal effect. */
+h1,h2,.shine{font-weight:600;color:var(--gold)}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:9px 18px;min-height:42px;background:rgba(255,255,255,.07);transition:transform .18s,background-color .18s}
-button:hover{background-color:rgba(255,255,255,.14)}
+button{cursor:pointer;border:1px solid rgba(var(--lift),.14);border-radius:99px;padding:9px 18px;min-height:42px;background:rgba(var(--lift),.07);transition:transform .18s,background-color .18s}
+button:hover{background-color:rgba(var(--lift),.14)}
 button:active{transform:scale(.96)}
-button.main{background:#f1eee7;border-color:transparent;color:var(--ink);font-weight:600;box-shadow:none}
-button.main:hover{background:#fffdf8}
+button.main{background:var(--cream);border-color:transparent;color:var(--ink);font-weight:600;box-shadow:none}
+button.main:hover{background:var(--cream);filter:brightness(1.06)}
 button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 :focus-visible{outline:2px solid var(--cream);outline-offset:3px}
-input,select,textarea{background-color:rgba(0,0,0,.42);border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 2px 7px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.09)}
+input,select,textarea{background-color:var(--field);border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 2px 7px var(--field-edge),0 1px 0 rgba(var(--lift),.09)}
 input[type=checkbox],input[type=radio]{accent-color:var(--cream)}
-select{appearance:none;-webkit-appearance:none;background:rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4b3b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center/18px;padding-left:40px!important}
+select{appearance:none;-webkit-appearance:none;background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4b3b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center/18px;padding-left:40px!important}
 small{font-size:13px}
-option{background:#1b1b1b;color:var(--gold)}
+option{background:var(--glass);color:var(--gold)}
 ::placeholder{color:var(--gold-soft);opacity:1}
 .muted{color:var(--gold-soft)}
-.tag{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:rgba(255,255,255,.06)}
+.tag{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:rgba(var(--lift),.06)}
 input[type=file]::file-selector-button{font:inherit;color:var(--ink);background:var(--cream);border:0;border-radius:99px;padding:5px 14px;margin-inline-end:12px}
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px}
 /* Three layers, back to front: .glass panel, .glass-card on it, then outlined pills and cream buttons. */
 .glass{position:relative;background:var(--glass);border:0;border-radius:24px;box-shadow:none}
-.glass-card{background:var(--glass-inner);border:0;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 0 0 transparent}
+.glass-card{background:var(--glass-inner);border:0;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(var(--lift),.1),inset 0 0 0 0 transparent}
 /* Rim of light: a hairline that is brightest at two opposite corners, as on a real glass edge. */
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--rim-light);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 /* Panels swing up into place when a page opens. */
@@ -50,14 +49,33 @@ input[type=file]::file-selector-button{font:inherit;color:var(--ink);background:
 
 @media(prefers-reduced-motion:reduce){*,::before,::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* Bars that content scrolls under: tinted so their labels stay readable. */
-.glass.bar-float{background:rgba(30,30,31,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.glass.bar-float{background:var(--bar);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 /* glass.js sets --lens where the browser can really bend what is behind the glass. */
 html.lite .glass:not(.bar-float){-webkit-backdrop-filter:none;backdrop-filter:none}
 .glass.bar-float.lens{backdrop-filter:var(--lens)}
-@media(prefers-reduced-transparency:reduce){.glass,.glass.bar-float{background:#26221f;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.glass,.glass.bar-float{background:var(--glass);backdrop-filter:none}}
 /* The lens that opens over the icon of a pressed button (glass.js). */
-.press-lens{position:fixed;z-index:60;display:grid;place-items:center;overflow:hidden;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.45);transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .26s;background:radial-gradient(circle at 34% 22%,rgba(255,255,255,.34),transparent 38%),#1a1613;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 14px 34px rgba(0,0,0,.7)}
+.press-lens{position:fixed;z-index:60;display:grid;place-items:center;overflow:hidden;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.45);transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .26s;background:radial-gradient(circle at 34% 22%,rgba(var(--lift),.34),transparent 38%),#1a1613;box-shadow:0 0 0 1.5px rgba(var(--lift),.6),0 14px 34px rgba(0,0,0,.7)}
 .press-lens.on{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform .3s cubic-bezier(.2,1.5,.4,1),opacity .12s}
-.press-lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 60%,rgba(255,255,255,.22));box-shadow:inset 0 0 16px rgba(255,255,255,.3)}
+.press-lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 60%,rgba(var(--lift),.22));box-shadow:inset 0 0 16px rgba(var(--lift),.3)}
 .press-lens>div{display:grid;place-items:center}.press-lens>div>*{width:100%!important;height:100%!important;margin:0!important;animation:none!important;view-transition-name:none!important}
 button,a.glass{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+
+/* Learner's choice of colors and picture (themes.js). Without a choice, the approved smoke look above is used. */
+[data-color=navy]{--base:#10161f;--glass:#1b2431;--glass-inner:#253041;--bar:rgba(27,36,49,.94);--cream:#dfe9f5;--ink:#101a27;--text:#e8edf3;--gold:#e8eef6;--gold-soft:#a9b6c6;--glow:#7f9cc0}
+[data-color=forest]{--base:#101813;--glass:#1b2720;--glass-inner:#26352c;--bar:rgba(27,39,32,.94);--cream:#e0efe2;--ink:#122018;--text:#e9efe9;--gold:#e9f2ea;--gold-soft:#a8b9ac;--glow:#7fa88c}
+[data-color=plum]{--base:#19131d;--glass:#271f2d;--glass-inner:#352b3c;--bar:rgba(39,31,45,.94);--cream:#eee2f3;--ink:#22172a;--text:#efeaf1;--gold:#f2eaf5;--gold-soft:#b9adc0;--glow:#a283b3}
+[data-color=clay]{--base:#1b1411;--glass:#2a211d;--glass-inner:#392e29;--bar:rgba(42,33,29,.94);--cream:#f6e4d9;--ink:#2a1a12;--text:#f2ebe7;--gold:#f6ece6;--gold-soft:#c0b0a7;--glow:#b98a70}
+[data-color=paper]{color-scheme:light;--lift:40,36,30;--field:rgba(40,36,30,.05);--field-edge:transparent;--base:#e9e7e2;--glass:#fbfaf7;--glass-inner:#f1efea;--bar:rgba(251,250,247,.95);--cream:#2c2b29;--ink:#fbfaf7;--text:#2c2b29;--gold:#252422;--gold-soft:#65615a;--ok:#1d6b3f;--ok-bg:rgba(40,140,85,.14);--bad:#a3263a;--bad-bg:rgba(190,50,75,.12);--glow:#b3ada1}
+:root{--pic-cloth:url(/backdrops/cloth.webp);--pic-waves:url(/backdrops/waves.webp);--pic-hills:url(/backdrops/hills.webp);--pic-leaves:url(/backdrops/leaves.webp);--pic-stars:url(/backdrops/stars.webp)}
+html[data-color]:not([data-color=smoke][data-picture=cloth]) body::before{background:var(--glow);-webkit-mask:var(--pic) center/cover;mask:var(--pic) center/cover}
+html[data-picture=cloth]{--pic:var(--pic-cloth)}html[data-picture=waves]{--pic:var(--pic-waves)}html[data-picture=hills]{--pic:var(--pic-hills)}html[data-picture=leaves]{--pic:var(--pic-leaves)}html[data-picture=stars]{--pic:var(--pic-stars)}
+html[data-color][data-picture=plain] body::before{display:none}
+[data-color=paper] :is(.i3,.art){filter:saturate(.45) brightness(.94)}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px;border-radius:18px;font-size:13px}
+.swatch i{display:grid;place-items:center;width:100%;height:66px;border-radius:12px;overflow:hidden;position:relative;background:var(--base)}
+.swatch u{display:grid;place-items:center;width:62%;height:38px;border-radius:9px;text-decoration:none}.swatch s{width:52%;height:6px;border-radius:9px}
+.swatch .pic::before{content:"";position:absolute;inset:0;background:var(--glow);-webkit-mask:var(--p) center/cover;mask:var(--p) center/cover}
+.pic.cloth{--p:var(--pic-cloth)}.pic.waves{--p:var(--pic-waves)}.pic.hills{--p:var(--pic-hills)}.pic.leaves{--p:var(--pic-leaves)}.pic.stars{--p:var(--pic-stars)}.swatch .pic.plain::before{display:none}
+.swatch[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--cream);font-weight:600}

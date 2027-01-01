@@ -12,27 +12,27 @@ GMS TEACH | یادگیری آلمانی|GMS TEACH | Learn German|GMS TEACH | Alm
 پروفایل|Profile|Profil
 برگشت|Back|Geri
 سلام، {*}|Hello, {*}|Merhaba, {*}
-کاربر مهمان|guest|misafir
-امروز آماده یادگیری هستی؟|Ready to learn today?|Bugün öğrenmeye hazır mısın?
+سلام|Hello|Merhaba
+امروز چی تمرین کنیم؟|What shall we practise today?|Bugün ne çalışalım?
 ورود|Sign in|Giriş
 اعلان‌ها|Notifications|Bildirimler
 فعلاً اعلانی نداری.|No notifications yet.|Henüz bildirim yok.
-جستجوی درس، تمرین یا موضوع...|Search lessons, exercises or topics...|Ders, alıştırma veya konu ara...
+جستجوی درس یا تمرین|Search lessons and exercises|Ders veya alıştırma ara
 جستجو|Search|Ara
 ماراتون لغات|Word marathon|Kelime maratonu
-واژه‌های زیاد، زمان کم|Many words, little time|Çok kelime, az zaman
-برنامه شخصی شما|Your personal plan|Kişisel planın
-هر روز یک قدم|One step every day|Her gün bir adım
-مهارت‌های اصلی|Main skills|Temel beceriler
-تمرین‌های بیشتر|More practice|Daha fazla alıştırma
-معلم ما شو|Become our teacher|Öğretmenimiz ol
+تمرین واژه با زمان‌سنج|Word practice with a timer|Süreli kelime çalışması
+برنامهٔ ۷ روزه|7-day plan|7 günlük plan
+هر روز چند واژهٔ تازه|A few new words a day|Her gün birkaç yeni kelime
+چهار مهارت|Four skills|Dört beceri
+تمرین واژه و گرامر|Words and grammar|Kelime ve dil bilgisi
+تدریس در GMS TEACH|Teach on GMS TEACH|GMS TEACH'te ders ver
 ثبت‌نام و پنل معلم‌ها|Sign-up and teacher panel|Kayıt ve öğretmen paneli
-زبان رابط کاربری|Interface language|Arayüz dili
-زبان آموزشی|Learning language|Öğrenilen dil
+زبان برنامه|App language|Uygulama dili
+زبانی که یاد می‌گیری|Language you are learning|Öğrendiğin dil
 اطلاعات من|My data|Verilerim
-خروجی گرفتن از اطلاعات|Export my data|Verilerimi indir
+دانلود اطلاعات من|Download my data|Verilerimi indir
 پاک‌کردن پیشرفت|Clear progress|İlerlemeyi sil
-واژگان منبع اصلی، مرتب‌شده بر اساس ۱۲ درس|Words from the main source, sorted into 12 lessons|Ana kaynaktaki kelimeler, 12 derse göre sıralı
+واژه‌های TELC A2 در ۱۲ درس|TELC A2 words in 12 lessons|12 derste TELC A2 kelimeleri
 {} واژه|{} words|{} kelime
 {} از {} واژه|{} of {} words|{} / {} kelime
 جست‌وجو در مجموعه TELC...|Search the TELC pack...|TELC paketinde ara...
@@ -53,7 +53,7 @@ GMS TEACH | یادگیری آلمانی|GMS TEACH | Learn German|GMS TEACH | Alm
 پخش صدا|Play sound|Sesi çal
 امتیاز:|Score:|Puan:
 سؤال بعدی|Next question|Sonraki soru
-نکته‌های کوتاه همراه مثال|Short tips with examples|Örnekli kısa ipuçları
+سه موضوع، هر کدام با یک مثال|Three topics, one example each|Üç konu, her biri bir örnekle
 Perfekt – گذشته محاوره‌ای|Perfekt – the spoken past|Perfekt – konuşma dilinde geçmiş
 برای بسیاری از فعل‌ها از haben یا sein و قسمت سوم فعل استفاده می‌کنیم.|Most verbs use haben or sein with the past participle.|Çoğu fiilde haben veya sein ile fiilin üçüncü hâli kullanılır.
 من آلمانی یاد گرفته‌ام.|I have learned German.|Almanca öğrendim.
@@ -62,14 +62,14 @@ Perfekt – گذشته محاوره‌ای|Perfekt – the spoken past|Perfekt �
 آلمانی می‌خوانم چون می‌خواهم در اتریش کار کنم.|I am learning German because I want to work in Austria.|Almanca öğreniyorum çünkü Avusturya'da çalışmak istiyorum.
 مقایسه با genauso ... wie|Comparing with genauso ... wie|genauso ... wie ile karşılaştırma
 او به اندازه من قدبلند است.|He is as tall as I am.|O benim kadar uzun.
-لغات علامت‌گذاری‌شده یا یادنگرفته را دوباره تمرین کن.|Practise the words you have not learned yet.|Henüz öğrenmediğin kelimeleri tekrar et.
+این واژه‌ها را هنوز بلد نیستی.|You do not know these words yet.|Bu kelimeleri henüz bilmiyorsun.
 شروع مرور با فلش‌کارت|Review with flashcards|Kartlarla tekrar et
 فایل CSV یا TXT با هر خط به شکل «واژه آلمانی; معنی فارسی; ایموجی» انتخاب کن. برای PDF هم می‌توانی متن استخراج‌شده را در کادر وارد کنی.|Choose a CSV or TXT file with one word per line: German word; meaning; emoji. For a PDF, paste its text into the box.|Her satırda "Almanca kelime; anlam; emoji" olan bir CSV veya TXT dosyası seç. PDF için metni kutuya yapıştır.
 der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 افزودن لغات|Add words|Kelimeleri ekle
 {} واژه جدید اضافه شد.|{} new words added.|{} yeni kelime eklendi.
 ابتدا فایل یا متن لغات را انتخاب کن.|Choose a file or paste words first.|Önce bir dosya seç veya kelimeleri yapıştır.
-برای نسخه فعلی، متن PDF را با کپی‌کردن در کادر وارد کن؛ خواندن مستقیم PDF در این نسخه هنوز فعال نشده است.|PDF files cannot be read directly yet. Copy the text and paste it into the box.|PDF dosyaları henüz doğrudan okunamıyor. Metni kopyalayıp kutuya yapıştır.
+فایل PDF مستقیم خوانده نمی‌شود. متنش را کپی کن و در کادر بگذار.|PDF files cannot be read directly. Copy the text and paste it into the box.|PDF dosyaları doğrudan okunamıyor. Metni kopyalayıp kutuya yapıştır.
 واژه‌ها|Words|Kelimeler
 کل لغات|All words|Tüm kelimeler
 یادگرفته‌شده|Learned|Öğrenilen
@@ -80,11 +80,11 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 تمرین آلمانی، تصحیح جمله و توضیح فارسی|German practice, corrections and explanations in English|Almanca pratik, düzeltme ve Türkçe açıklama
 انتخاب سطح|Choose a level|Seviye seç
 مکالمه صوتی زنده|Live voice talk|Canlı sesli konuşma
-بدون تایپ و بدون ارسال جداگانه؛ صحبت کن و پاسخ معلم را بشنو.|No typing: speak, and hear the teacher answer.|Yazmak yok: konuş ve öğretmenin cevabını dinle.
+حرف بزن؛ معلم با صدا جواب می‌دهد.|Speak, and the teacher answers aloud.|Konuş, öğretmen sesli cevap versin.
 شروع مکالمه زنده|Start live talk|Canlı konuşmayı başlat
 پایان مکالمه|End talk|Konuşmayı bitir
 برای شروع، اجازه استفاده از میکروفون را بده.|Allow the microphone to start.|Başlamak için mikrofona izin ver.
-سلام! من معلم آلمانی تو هستم. می‌خواهی امروز چه چیزی تمرین کنیم؟|Hello! I am your German teacher. What would you like to practise today?|Merhaba! Ben Almanca öğretmeninim. Bugün ne çalışmak istersin?
+سلام. گرامر کار کنیم، جمله‌ات را درست کنم یا مکالمه تمرین کنیم؟|Hello. Shall we do grammar, correct a sentence of yours or practise conversation?|Merhaba. Dil bilgisi mi çalışalım, cümleni mi düzelteyim, konuşma mı yapalım?
 پیامت را بنویس یا با میکروفون صحبت کن|Write a message or use the microphone|Mesajını yaz veya mikrofonla konuş
 مثلاً: تفاوت weil و dass را توضیح بده...|For example: explain the difference between weil and dass...|Örneğin: weil ve dass arasındaki farkı açıkla...
 زبان تشخیص صدا|Speech language|Konuşma dili
@@ -92,30 +92,44 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 توقف ضبط|Stop recording|Kaydı durdur
 ارسال پیام|Send|Gönder
 برای صحبت، زبان را انتخاب و میکروفون را بزن.|To speak, choose a language and tap the microphone.|Konuşmak için dili seç ve mikrofona dokun.
-معلم هوشمند|Smart teacher|Akıllı öğretmen
+معلم هوش مصنوعی|AI teacher|Yapay zekâ öğretmen
 مکالمهٔ زنده و گفت‌وگو|Live talk and chat|Canlı konuşma ve sohbet
 فلش‌کارت|Flashcards|Kelime kartları
-ببین و به خاطر بسپار|See it and remember it|Gör ve aklında tut
+واژه، صدا و معنی|Word, sound and meaning|Kelime, ses ve anlam
 آزمون|Quiz|Test
-خودت را بسنج|Test yourself|Kendini dene
-مرور هوشمند|Smart review|Akıllı tekrar
-واژه‌هایی که مانده|Words still to learn|Kalan kelimeler
+هر دور ده واژه|Ten words a round|Her turda on kelime
+مرور فاصله‌دار|Spaced review|Aralıklı tekrar
+واژه‌هایی که بلد نیستی|Words you do not know|Bilmediğin kelimeler
 واژگان|Vocabulary|Kelimeler
 جستجو و تلفظ|Search and listen|Ara ve dinle
 بستهٔ TELC|TELC pack|TELC paketi
 واژه‌های ۱۲ درس|Words of 12 lessons|12 dersin kelimeleri
 گرامر|Grammar|Dil bilgisi
-نکته‌های کوتاه|Short tips|Kısa ipuçları
+سه موضوع با مثال|Three topics with examples|Örnekli üç konu
+رنگ|Color|Renk
+پس‌زمینه|Background|Arka plan
+دودی|Smoke|Duman
+سرمه‌ای|Navy|Lacivert
+جنگلی|Forest|Orman
+آلویی|Plum|Mürdüm
+سفالی|Clay|Kil
+کاغذی|Paper|Kâğıt
+پارچه|Cloth|Kumaş
+موج|Waves|Dalga
+کوه|Mountains|Dağ
+برگ|Leaves|Yaprak
+ستاره|Stars|Yıldız
+ساده|Plain|Sade
 ورود لغات|Add words|Kelime ekle
 واژه‌های خودت|Your own words|Kendi kelimelerin
 دوره‌های آموزشی|Courses|Kurslar
 برای صحبت با معلم، اول وارد حسابت شو.|Sign in first to talk to the teacher.|Öğretmenle konuşmak için önce giriş yap.
-سهم امروزت از معلم هوشمند تمام شد. فردا دوباره بیا.|You have used today's share of the smart teacher. Come back tomorrow.|Akıllı öğretmen için bugünkü hakkın bitti. Yarın tekrar gel.
-معلم هوشمند امروز دیگر جا ندارد. فردا دوباره بیا.|The smart teacher is full for today. Come back tomorrow.|Akıllı öğretmen bugün dolu. Yarın tekrar gel.
-معلم هوشمند فعلاً در دسترس نیست.|The smart teacher is not available right now.|Akıllı öğretmen şu anda kullanılamıyor.
+سهم امروزت از معلم هوش مصنوعی تمام شد. فردا دوباره بیا.|You have used today's share of the AI teacher. Come back tomorrow.|Yapay zekâ öğretmen için bugünkü hakkın bitti. Yarın tekrar gel.
+معلم هوش مصنوعی امروز دیگر جا ندارد. فردا دوباره بیا.|The AI teacher is full for today. Come back tomorrow.|Yapay zekâ öğretmen bugün dolu. Yarın tekrar gel.
+معلم هوش مصنوعی فعلاً در دسترس نیست.|The AI teacher is not available right now.|Yapay zekâ öğretmen şu anda kullanılamıyor.
 پیامت خیلی بلند است. کوتاه‌ترش کن.|Your message is too long. Make it shorter.|Mesajın çok uzun. Kısalt.
 معلم جواب نداد. چند لحظه بعد دوباره امتحان کن.|The teacher did not answer. Try again in a moment.|Öğretmen cevap vermedi. Biraz sonra tekrar dene.
-تمرین با معلم هوشمند|Practise with the smart teacher|Akıllı öğretmenle çalış
+تمرین با معلم هوش مصنوعی|Practise with the AI teacher|Yapay zekâ öğretmenle çalış
 تمرین Sprechen|Sprechen exercise|Sprechen alıştırması
 زمان این مکالمه تمام شد.|The time for this talk is over.|Bu konuşmanın süresi bitti.
 امروز {} پیام دیگر داری.|You have {} messages left today.|Bugün {} mesaj hakkın kaldı.
@@ -125,7 +139,7 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 برای شنیدن صدای معلم، پخش صدا را در مرورگر فعال کن.|Allow sound in the browser to hear the teacher.|Öğretmeni duymak için tarayıcıda sese izin ver.
 خطای مکالمه: {*}|Talk error: {*}|Konuşma hatası: {*}
 خطای ناشناخته|unknown error|bilinmeyen hata
-متصل شدی؛ آزادانه صحبت کن. معلم پاسخ را با صدا می‌دهد.|Connected. Speak freely, the teacher answers aloud.|Bağlandın. Rahatça konuş, öğretmen sesli cevap verir.
+وصل شدی. حرف بزن.|Connected. Start speaking.|Bağlandın. Konuşabilirsin.
 اتصال قطع شد. می‌توانی دوباره شروع کنی.|The connection was lost. You can start again.|Bağlantı koptu. Yeniden başlayabilirsin.
 میکروفون پشتیبانی نمی‌شود|Microphone not supported|Mikrofon desteklenmiyor
 تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ از Chrome استفاده کن.|This browser cannot turn speech into text. Use Chrome.|Bu tarayıcı konuşmayı yazıya çeviremiyor. Chrome kullan.
@@ -145,17 +159,16 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 قابلیت تلفظ در این مرورگر پشتیبانی نمی‌شود.|This browser cannot speak words.|Bu tarayıcı kelimeleri seslendiremiyor.
 از {} واژه، {} تا را خوانده‌ای · {} تا مانده|{} words, {} answered · {} left|{} kelime, {} cevaplandı · {} kaldı
 واژه‌هایی که بلد نبودی: {}|Words you missed: {}|Bilemediğin kelimeler: {}
-آفرین! پاسخ درست است.|Well done! That is right.|Aferin! Doğru cevap.
-آفرین! درست است.|Well done! That is right.|Aferin! Doğru.
+درست است.|Correct.|Doğru.
 پاسخ درست: {*}|Right answer: {*}|Doğru cevap: {*}
-آزمون تمام شد! امتیاز: {} از {}|Quiz finished! Score: {} of {}|Test bitti! Puan: {} / {}
+آزمون تمام شد. امتیاز: {} از {}|Quiz finished. Score: {} of {}|Test bitti. Puan: {} / {}
 برای تکرار آزمون دکمه زیر را بزن.|Tap the button to try again.|Tekrar denemek için düğmeye dokun.
 آزمون جدید|New quiz|Yeni test
 این دور تمام شد: {} از {}|Round finished: {} of {}|Tur bitti: {} / {}
 این واژه‌ها را مرور کن؛ در دورهای بعد دوباره پرسیده می‌شوند.|Review these words. They come back in the next rounds.|Bu kelimeleri tekrar et. Sonraki turlarda yine sorulacak.
 همه را درست جواب دادی.|You got every one right.|Hepsini doğru bildin.
 ده واژهٔ بعدی|Next ten words|Sonraki on kelime
-همه لغات فعلی را یاد گرفته‌ای!|You have learned every word!|Bütün kelimeleri öğrendin!
+همهٔ واژه‌ها را یاد گرفته‌ای.|You have learned every word.|Bütün kelimeleri öğrendin.
 مجموع واژگان:|All words:|Tüm kelimeler:
 لغات یادگرفته‌شده:|Learned words:|Öğrenilen kelimeler:
 درصد پیشرفت:|Progress:|İlerleme:
@@ -185,7 +198,7 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 در حال بارگیری درس‌ها…|Loading lessons…|Dersler yükleniyor…
 همه|All|Tümü
 برای این زبان هنوز دوره‌ای نیست.|No courses for this language yet.|Bu dil için henüz kurs yok.
-سطح خود را انتخاب کنید|Choose your level|Seviyeni seç
+سطحت را انتخاب کن|Choose your level|Seviyeni seç
 {} درس|{} lessons|{} ders
 درس‌های دوره|Lessons of the course|Kursun dersleri
 مرور درس|Review the lesson|Dersi tekrar et
@@ -211,10 +224,10 @@ Lektion {} · {} دقیقه|Lektion {} · {} minutes|Lektion {} · {} dakika
 چیزی پیدا نشد.|Nothing found.|Bir şey bulunamadı.
 حفظ سریع|Fast|Hızlı ezber
 معنی همان لحظه دیده می‌شود و هر واژه یک بار می‌آید.|The meaning shows at once and each word comes once.|Anlam hemen görünür, her kelime bir kez gelir.
-یادگیری عمیق|Deep learning|Derin öğrenme
-اول خودت حدس بزن؛ واژه‌ای که خوب بلد نباشی دوباره می‌آید.|Guess first; words you do not know well come back.|Önce tahmin et; iyi bilmediğin kelimeler tekrar gelir.
+اول حدس بزن|Guess first|Önce tahmin et
+معنی پنهان است و واژه‌ای که بلد نباشی دوباره می‌آید.|The meaning is hidden, and words you do not know come back.|Anlam gizlidir, bilmediğin kelimeler tekrar gelir.
 واژه‌هایی که وقت مرورشان رسیده، اول می‌آیند.|Words due for review come first.|Tekrar zamanı gelen kelimeler önce gelir.
-یادگیری فشردهٔ تعداد زیادی لغت در کمترین زمان|Learn many words in the shortest time|En kısa sürede çok sayıda kelime öğren
+تعداد واژه و زمان را انتخاب کن.|Choose how many words and how long.|Kelime sayısını ve süreyi seç.
 تعداد واژه‌ها|Number of words|Kelime sayısı
 ده تا کمتر|Ten fewer|On eksik
 ده تا بیشتر|Ten more|On fazla
@@ -235,7 +248,7 @@ Lektion {} · {} دقیقه|Lektion {} · {} minutes|Lektion {} · {} dakika
 بلدم|I know it|Biliyorum
 نسبتاً بلدم|Partly|Kısmen
 بلد نیستم|I don't know|Bilmiyorum
-آفرین! همهٔ واژه‌ها تمام شد|Well done! All words are done|Aferin! Bütün kelimeler bitti
+همهٔ واژه‌ها تمام شد|All words are done|Bütün kelimeler bitti
 زمان تمام شد|Time is up|Süre doldu
 بلد بودی|You knew|Bildiğin
 تمام‌شده|Done|Biten
@@ -259,7 +272,7 @@ Lektion {} · {} دقیقه|Lektion {} · {} minutes|Lektion {} · {} dakika
 روز {} · {*}|Day {} · {*}|{}. gün · {*}
 شروع روز {}|Start day {}|{}. günü başlat
 ادامهٔ روز {}|Continue day {}|{}. güne devam et
-آفرین! برنامهٔ ۷ روزه تمام شد.|Well done! The 7-day plan is finished.|Aferin! 7 günlük plan bitti.
+برنامهٔ ۷ روزه تمام شد.|The 7-day plan is finished.|7 günlük plan bitti.
 شروع دوبارهٔ برنامه|Restart the plan|Planı yeniden başlat
 یک ماراتون نیمه‌کاره داری. رها شود؟|You have an unfinished marathon. Drop it?|Yarım kalmış bir maratonun var. Bırakılsın mı?
 برنامه|Plan|Plan
@@ -284,7 +297,7 @@ Lektion {} · {} دقیقه|Lektion {} · {} minutes|Lektion {} · {} dakika
 واژه‌های یادگرفته، درس‌ها، نتیجهٔ آزمون‌ها و واژه‌هایی که خودت وارد کرده‌ای، روی هر گوشی یا کامپیوتری که وارد شوی همراهت هستند.|Your learned words, lessons, quiz results and own words follow you to every phone or computer where you sign in.|Öğrendiğin kelimeler, dersler, test sonuçları ve kendi kelimelerin giriş yaptığın her telefon ve bilgisayarda seninle.
 خروج از حساب|Sign out|Çıkış yap
 پاک کردن حساب|Delete account|Hesabı sil
-خوش آمدید|Welcome|Hoş geldin
+ورود به حساب|Sign in to your account|Hesabına giriş yap
 با ورود، پیشرفتت در حسابت می‌ماند و روی هر گوشی یا کامپیوتری ادامه می‌دهی. بدون ورود هم می‌توانی از سایت استفاده کنی.|Sign in to keep your progress and go on from any phone or computer. You can also use the site without signing in.|İlerlemeni saklamak ve her telefon veya bilgisayardan devam etmek için giriş yap. Siteyi giriş yapmadan da kullanabilirsin.
 Google داخل این برنامه باز نمی‌شود. این صفحه را در Chrome یا Safari باز کن.|Google does not open inside this app. Open this page in Chrome or Safari.|Google bu uygulamanın içinde açılmaz. Bu sayfayı Chrome veya Safari'de aç.
 ورود با Google|Sign in with Google|Google ile giriş yap

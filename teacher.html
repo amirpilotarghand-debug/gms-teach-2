@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>معلم ما شو | GMS TEACH</title>
+<title>تدریس در GMS TEACH</title>
 <link rel="icon" href="/icon-192.png">
 <link rel="stylesheet" href="/glass.css">
 <script src="/glass.js" defer></script>
@@ -156,13 +156,13 @@ function nav(page){const b=(r,t,i)=>h("button",{"aria-current":page===r?"page":n
 
 /* Public pages */
 function homePage(){return h("div",{class:"stack"},
- h("section",{class:"hero"},h("h1",{},"معلم ما شو"),h("p",{},"با ما آلمانی درس بده. تو درس را می‌سازی، ما بررسی می‌کنیم و درس تأییدشده را در یوتیوب، اینستاگرام و تیک‌تاک GMS TEACH منتشر می‌کنیم."),h("div",{class:"row"},h("button",{class:"main",onclick:()=>go("teacher")},"درخواست همکاری"))),
+ h("section",{class:"hero"},h("h1",{},"تدریس در GMS TEACH"),h("p",{},"با ما آلمانی درس بده. تو درس را می‌سازی، ما بررسی می‌کنیم و درس تأییدشده را در یوتیوب، اینستاگرام و تیک‌تاک GMS TEACH منتشر می‌کنیم."),h("div",{class:"row"},h("button",{class:"main",onclick:()=>go("teacher")},"درخواست همکاری"))),
  h("section",{class:"steps"},[["send","درخواست بده","آزمون آلمانی را بده، بعد مدرک و یک ویدیوی نمونه بفرست."],["pen","درس بساز","لغت، گرامر و لینک ویدیو را وارد کن."],["play","منتشر می‌شود","بعد از تأیید، درس در شبکه‌های ما می‌آید."]].map(([i,a,b])=>h("div",{class:"card glass"},icon(i),h("b",{},a),b))),
  h("section",{class:"card glass stack"},h("h2",{},"سؤال‌های رایج"),
   h("div",{},h("h3",{},"چه کسی می‌تواند معلم شود؟"),h("p",{class:"muted"},"کسی که آزمون آلمانی ما را با حداقل سطح B2 قبول شود، مدرک و ویدیوی نمونه بفرستد و بتواند به فارسی، انگلیسی یا ترکی توضیح دهد.")),
   h("div",{},h("h3",{},"ویدیو را چطور بفرستم؟"),h("p",{class:"muted"},"ویدیو را در Google Drive یا جای مشابه بگذار و لینکش را در فرم درس وارد کن.")),
   h("div",{},h("h3",{},"شرایط همکاری چیست؟"),h("p",{class:"muted"},"قانون‌ها را پیش از درخواست بخوان. شرایط امتیاز و پول پیش از شروع همکاری گفته می‌شود."),h("div",{},h("button",{onclick:()=>go("rules")},icon("check"),"دیدن قوانین")))))}
-function rulesPage(){return h("div",{class:"stack"},h("div",{class:"row"},h("h1",{},"قوانین معلم ما شو"),RULES_DRAFT&&h("span",{class:"tag needs_changes"},"پیش‌نویس")),RULES.map(([title,items])=>h("section",{class:"card glass"},h("h2",{},title),h("ul",{},items.map(x=>h("li",{},x))))),!application&&h("div",{},h("button",{class:"main",onclick:()=>go(user?"apply":"teacher")},"درخواست همکاری")))}
+function rulesPage(){return h("div",{class:"stack"},h("div",{class:"row"},h("h1",{},"قوانین تدریس"),RULES_DRAFT&&h("span",{class:"tag needs_changes"},"پیش‌نویس")),RULES.map(([title,items])=>h("section",{class:"card glass"},h("h2",{},title),h("ul",{},items.map(x=>h("li",{},x))))),!application&&h("div",{},h("button",{class:"main",onclick:()=>go(user?"apply":"teacher")},"درخواست همکاری")))}
 
 function loginPage(){let signup=false;const box=h("section",{class:"card glass stack narrow"});
  function draw(){const err=errorBox();const form=h("form",{class:"stack",novalidate:true,onsubmit:e=>{e.preventDefault();showError(err,"");

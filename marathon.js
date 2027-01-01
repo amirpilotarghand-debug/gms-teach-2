@@ -4,7 +4,7 @@
 "use strict";
 const $=id=>document.getElementById(id),STEP_DAYS=[0,1,3,7,14,30],TIMES=[5,10,20,30,60],PER_DAY=[20,40,80,120],EXTRA=300;
 const ico=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-const MODES={speed:["zap","حفظ سریع","معنی همان لحظه دیده می‌شود و هر واژه یک بار می‌آید."],deep:["brain","یادگیری عمیق","اول خودت حدس بزن؛ واژه‌ای که خوب بلد نباشی دوباره می‌آید."],srs:["review","مرور هوشمند","واژه‌هایی که وقت مرورشان رسیده، اول می‌آیند."]};
+const MODES={speed:["zap","حفظ سریع","معنی همان لحظه دیده می‌شود و هر واژه یک بار می‌آید."],deep:["brain","اول حدس بزن","معنی پنهان است و واژه‌ای که بلد نباشی دوباره می‌آید."],srs:["review","مرور فاصله‌دار","واژه‌هایی که وقت مرورشان رسیده، اول می‌آیند."]};
 const DAYS=[["words","listen"],["words","quiz"],["words","review"],["words","quiz"],["words","listen"],["review"],["test"]];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const clock=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,p=n=>String(n).padStart(2,"0");return(h?h+":":"")+p(m)+":"+p(s%60)};
@@ -33,7 +33,7 @@ const total=()=>state.words.length;
 function setup(){
  focus(false,false);const n=total();count=Math.max(Math.min(count,n),Math.min(10,n));
  const chip=(kind,v,on,label)=>`<button class="chip" data-${kind}="${v}" aria-pressed="${on}">${label}</button>`;
- box.innerHTML=`<p class="muted">یادگیری فشردهٔ تعداد زیادی لغت در کمترین زمان</p>
+ box.innerHTML=`<p class="muted">تعداد واژه و زمان را انتخاب کن.</p>
 <h3>تعداد واژه‌ها</h3><div class="stepper glass-card"><button data-add="-10" aria-label="ده تا کمتر" ${count<=10?"disabled":""}>${ico("minus")}</button><b aria-live="polite">${count}</b><button data-add="10" aria-label="ده تا بیشتر" ${count>=n?"disabled":""}>${ico("plus")}</button></div>
 <div class="row chips">${[20,50,100,200].filter(x=>x<n).map(x=>chip("count",x,x===count,x)).join("")}${chip("count",n,count===n,"همه ("+n+")")}</div>
 <h3>زمان هدف</h3><div class="row chips">${TIMES.map(x=>chip("minutes",x,x===minutes,x+" دقیقه")).join("")}</div>
@@ -70,7 +70,7 @@ function answer(a){
 function finish(all){
  run.over=true;focus(false);const plan=run.part;if(all&&plan)tickPart(plan);
  const known=Math.max(0,run.done-[...run.missed].filter(k=>!run.queue.some(w=>wordKey(w)===k)).length);
- box.innerHTML=`<h2>${all?"آفرین! همهٔ واژه‌ها تمام شد":"زمان تمام شد"}</h2>
+ box.innerHTML=`<h2>${all?"همهٔ واژه‌ها تمام شد":"زمان تمام شد"}</h2>
 <div class="stats three"><div class="stat glass-card">بلد بودی<b>${known}</b></div><div class="stat glass-card">تمام‌شده<b dir="ltr">${run.done} / ${run.size}</b></div><div class="stat glass-card">واژه در دقیقه<b>${run.used>=1?Math.round(run.done*60/run.used):0}</b></div></div>
 ${!all&&plan?`<p class="muted">این بخش وقتی تیک می‌خورد که همهٔ واژه‌ها را جواب بدهی.</p>`:""}
 <div class="row">${all?"":`<button class="main" data-do="extra">پنج دقیقهٔ دیگر</button>`}<button class="${all?"main":"ghost"}" data-do="close">${plan?"برگشت به برنامه":"ماراتون تازه"}</button></div>`}
@@ -110,7 +110,7 @@ function drawPlan(){
  planBox.innerHTML=`<p class="muted">هر روز چند واژهٔ تازه، با تمرین، شنیداری و مرور. روزها به تقویم وابسته نیستند؛ با سرعت خودت جلو برو.</p>
 <h3>چند واژه در روز؟</h3><div class="row chips">${PER_DAY.filter(x=>x*5<=n).map(x=>`<button class="chip" data-per="${x}" aria-pressed="${x===plan().per_day}">${x}</button>`).join("")}</div>
 <div class="list days">${DAYS.map((parts,d)=>{const ok=parts.every(p=>isDone(d,p));return`<div class="day glass-card${next&&next[0]===d?" now":""}"><span class="dot${ok?" ok":""}">${ok?ico("check"):""}</span><b>روز ${d+1}</b><div class="row">${parts.map(p=>`<button data-part="${d}-${p}" aria-label="روز ${d+1}، ${partName(d,p)}${isDone(d,p)?"، انجام شده":""}">${ico(isDone(d,p)?"check":partIcon[p])} ${partName(d,p)}</button>`).join("")}</div></div>`}).join("")}</div>
-${next?`<button class="main wide" data-do="next">${ico("play")} ${plan().done.length?"ادامهٔ":"شروع"} روز ${next[0]+1}</button>`:`<p class="meaning">آفرین! برنامهٔ ۷ روزه تمام شد.</p>`}
+${next?`<button class="main wide" data-do="next">${ico("play")} ${plan().done.length?"ادامهٔ":"شروع"} روز ${next[0]+1}</button>`:`<p class="meaning">برنامهٔ ۷ روزه تمام شد.</p>`}
 ${plan().done.length?`<button class="ghost wide" data-do="restart">شروع دوبارهٔ برنامه</button>`:""}`}
 function open(day,part){
  const size=plan().per_day,past=planWords().slice(0,Math.min(day+1,5)*size);
@@ -133,7 +133,7 @@ function drawQuiz(){
 ${quiz.part==="listen"&&quiz.mute?`<p class="muted">صدای آلمانی روی این دستگاه نیست، پس واژه را می‌بینی.</p>`:""}
 <div class="run-word glass-card">${heard&&!done?`<p>چه شنیدی؟ معنی آن را انتخاب کن.</p>`:`<bdi class="word" lang="de" dir="ltr">${esc(w.word)}</bdi>`}<button class="round" data-do="say" aria-label="${heard?"پخش دوباره":"تلفظ"}">${ico("speak")}</button></div>
 <div class="options">${quiz.options.map((o,i)=>`<button data-pick="${i}" class="${done&&i===right?"correct":done&&i===quiz.chosen?"wrong":""}" ${done?"disabled":""}>${esc(o.meaning)}</button>`).join("")}</div>
-<p class="muted" aria-live="polite">${done?(quiz.chosen===right?"آفرین! درست است.":"پاسخ درست: "+esc(w.meaning)):""}</p>
+<p class="muted" aria-live="polite">${done?(quiz.chosen===right?"درست است.":"پاسخ درست: "+esc(w.meaning)):""}</p>
 ${done?`<button class="main wide" data-do="on">${quiz.i+1<quiz.items.length?"سؤال بعدی":"دیدن نتیجه"}</button>`:""}`}
 function quizEnd(){
  tickPart([quiz.day,quiz.part]);focus(false);

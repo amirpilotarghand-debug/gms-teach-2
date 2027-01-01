@@ -119,7 +119,7 @@ async function reset(){
  catch(e){console.error(e);alert(i18n.tr("پیشرفت حسابت پاک نشد. اینترنتت را بررسی کن و دوباره امتحان کن."));return false}}
 
 function draw(){
- $("accountButton").classList.toggle("hide",!!user);$("hello").textContent="سلام، "+(user?name():"کاربر مهمان");$("avatar").replaceChildren(user?[...name()][0]||"":Object.assign(document.createElement("template"),{innerHTML:'<svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>'}).content);
+ $("accountButton").classList.toggle("hide",!!user);$("hello").textContent=user?"سلام، "+name():"سلام";$("avatar").replaceChildren(user?[...name()][0]||"":Object.assign(document.createElement("template"),{innerHTML:'<svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>'}).content);
  $("storageNote").textContent=user?"پیشرفتت در حسابت ذخیره می‌شود.":"پیشرفتت روی همین دستگاه ذخیره می‌شود. با ورود، در حسابت می‌ماند.";
  const warn=note&&el("p",{className:"account-note",role:"alert",textContent:note});
  $("accountBox").replaceChildren(...(user?[
@@ -129,7 +129,7 @@ function draw(){
   el("p",{className:"muted",textContent:"واژه‌های یادگرفته، درس‌ها، نتیجهٔ آزمون‌ها و واژه‌هایی که خودت وارد کرده‌ای، روی هر گوشی یا کامپیوتری که وارد شوی همراهت هستند."}),
   el("div",{className:"row"},el("button",{className:"secondary",textContent:"خروج از حساب",onclick:logout}),el("button",{className:"ghost danger",textContent:"پاک کردن حساب",onclick:remove}))
  ]:[
-  el("h2",{textContent:"خوش آمدید"}),el("p",{className:"muted",textContent:"با ورود، پیشرفتت در حسابت می‌ماند و روی هر گوشی یا کامپیوتری ادامه می‌دهی. بدون ورود هم می‌توانی از سایت استفاده کنی."}),warn,
+  el("h2",{textContent:"ورود به حساب"}),el("p",{className:"muted",textContent:"با ورود، پیشرفتت در حسابت می‌ماند و روی هر گوشی یا کامپیوتری ادامه می‌دهی. بدون ورود هم می‌توانی از سایت استفاده کنی."}),warn,
   IN_APP&&el("p",{className:"account-note",textContent:"Google داخل این برنامه باز نمی‌شود. این صفحه را در Chrome یا Safari باز کن."}),
   el("button",{className:"main",textContent:"ورود با Google",onclick:login}),
   el("p",{className:"muted",style:"margin-top:14px;font-size:13px",textContent:"از Google فقط نام، ایمیل و عکس نمایه‌ات را می‌گیریم. رمزت را نمی‌بینیم. هر وقت بخواهی می‌توانی حسابت را پاک کنی. اگر اولین بار است، حسابت خودش ساخته می‌شود."})
