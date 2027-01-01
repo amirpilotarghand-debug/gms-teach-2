@@ -44,7 +44,7 @@ GMS TEACH | یادگیری آلمانی|GMS TEACH | Learn German|GMS TEACH | Alm
 نمایش معنی|Show meaning|Anlamı göster
 پنهان‌کردن معنی|Hide meaning|Anlamı gizle
 قبلی|Previous|Önceki
-بلدم ✓|I know it ✓|Biliyorum ✓
+بلدم|I know it|Biliyorum
 بعدی|Next|Sonraki
 سؤال {}|Question {}|Soru {}
 سؤال {} از {}|Question {} of {}|Soru {} / {}
@@ -139,27 +139,30 @@ der Apfel;سیب;🍎|der Apfel;apple;🍎|der Apfel;elma;🍎
 معلم GMS|GMS teacher|GMS öğretmeni
 معلم در حال پاسخ‌دادن است...|The teacher is answering...|Öğretmen cevaplıyor...
 ارسال ناموفق بود؛ دوباره تلاش کن|Sending failed. Try again|Gönderilemedi. Tekrar dene
-✓ بلدم|✓ I know it|✓ Biliyorum
-+ یادگیری|+ Learned|+ Öğrendim
+یادگیری|Learned|Öğrendim
 واژه‌ای پیدا نشد.|No words found.|Kelime bulunamadı.
 بارگذاری مجموعه TELC انجام نشد؛ اتصال اینترنت را بررسی کن.|The TELC pack did not load. Check your internet.|TELC paketi yüklenemedi. İnternetini kontrol et.
 قابلیت تلفظ در این مرورگر پشتیبانی نمی‌شود.|This browser cannot speak words.|Bu tarayıcı kelimeleri seslendiremiyor.
 از {} واژه، {} تا را خوانده‌ای · {} تا مانده|{} words, {} answered · {} left|{} kelime, {} cevaplandı · {} kaldı
-✗ واژه‌هایی که بلد نبودی: {}|✗ Words you missed: {}|✗ Bilemediğin kelimeler: {}
+واژه‌هایی که بلد نبودی: {}|Words you missed: {}|Bilemediğin kelimeler: {}
 آفرین! پاسخ درست است.|Well done! That is right.|Aferin! Doğru cevap.
 آفرین! درست است.|Well done! That is right.|Aferin! Doğru.
 پاسخ درست: {*}|Right answer: {*}|Doğru cevap: {*}
 آزمون تمام شد! امتیاز: {} از {}|Quiz finished! Score: {} of {}|Test bitti! Puan: {} / {}
 برای تکرار آزمون دکمه زیر را بزن.|Tap the button to try again.|Tekrar denemek için düğmeye dokun.
 آزمون جدید|New quiz|Yeni test
-همه لغات فعلی را یاد گرفته‌ای! عالیه 🌟|You have learned every word! 🌟|Bütün kelimeleri öğrendin! 🌟
+این دور تمام شد: {} از {}|Round finished: {} of {}|Tur bitti: {} / {}
+این واژه‌ها را مرور کن؛ در دورهای بعد دوباره پرسیده می‌شوند.|Review these words. They come back in the next rounds.|Bu kelimeleri tekrar et. Sonraki turlarda yine sorulacak.
+همه را درست جواب دادی.|You got every one right.|Hepsini doğru bildin.
+ده واژهٔ بعدی|Next ten words|Sonraki on kelime
+همه لغات فعلی را یاد گرفته‌ای!|You have learned every word!|Bütün kelimeleri öğrendin!
 مجموع واژگان:|All words:|Tüm kelimeler:
 لغات یادگرفته‌شده:|Learned words:|Öğrenilen kelimeler:
 درصد پیشرفت:|Progress:|İlerleme:
 امتیاز کل آزمون‌ها:|Total quiz score:|Toplam test puanı:
-⏳ مانده در آزمون:|⏳ Not asked yet:|⏳ Henüz sorulmayan:
-✗ باید دوباره بخوانی:|✗ To study again:|✗ Tekrar çalışılacak:
-✓ درست جواب داده‌ای:|✓ Answered right:|✓ Doğru cevaplanan:
+مانده در آزمون:|Not asked yet:|Henüz sorulmayan:
+باید دوباره بخوانی:|To study again:|Tekrar çalışılacak:
+درست جواب داده‌ای:|Answered right:|Doğru cevaplanan:
 فقط پیشرفت و لغات واردشده پاک شود و برنامه به حالت اولیه برگردد؟ اگر وارد حسابت شده‌ای، پیشرفت حسابت هم پاک می‌شود.|Clear your progress and added words? If you are signed in, the progress in your account is cleared too.|İlerlemen ve eklediğin kelimeler silinsin mi? Giriş yaptıysan hesabındaki ilerleme de silinir.
 مبتدی|Beginner|Başlangıç
 مقدماتی|Elementary|Temel
