@@ -1,59 +1,59 @@
-/* GMS TEACH look: evening over a German old town, calm slate panels, near-white text, mint for what is selected.
-   Names stay from the gold look: --gold is the main text, --gold-soft the quiet text, --cream the accent.
+/* GMS TEACH look: smoked glass on plain black, shining gold headings, cream for what is selected.
    Shared by the learner site, the admin page and the teacher panels. */
 @font-face{font-family:Vazirmatn;src:url(/vendor/vazirmatn-33.0.3.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--page:#102230;--gold:#e9eff1;--gold-soft:#b3c3cb;--cream:#9adbc8;--ink:#0c2420;--rim:rgba(255,255,255,.2);--line:rgba(255,255,255,.13);--ok:#a9e6c0;--ok-bg:rgba(76,190,128,.2);--bad:#ffb3bd;--bad-bg:rgba(230,80,105,.2);
-/* Flat slate: text keeps the same contrast wherever the panel lies. */
- --smoke:rgba(25,47,62,.97);
- --glass:var(--smoke);
- --glass-inner:rgba(255,255,255,.055);
- --rim-light:linear-gradient(rgba(214,232,240,.16),rgba(214,232,240,.16));
- --edge:0 0 transparent;
- --shine:none;
- --rise:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:dark;--gold:#ecd3a0;--gold-soft:#d3c6aa;--cream:#fdf8e6;--ink:#1c1912;--rim:rgba(255,255,255,.2);--line:rgba(255,255,255,.13);--ok:#a9e6c0;--ok-bg:rgba(76,190,128,.2);--bad:#ffb3bd;--bad-bg:rgba(230,80,105,.2);
+/* The dark layer keeps gold text readable where the light behind the glass is brightest. */
+ --smoke:rgba(22,18,15,.75);
+ --glass:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.045) min(42%,170px),rgba(255,255,255,.04) max(58%,100% - 170px),rgba(255,255,255,.12)),var(--smoke);
+ --glass-inner:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.045) min(50%,110px),rgba(255,255,255,.07));
+ --rim-light:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,.18) 35%,rgba(255,255,255,.1) 65%,rgba(255,255,255,.6));
+ --edge:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -12px 24px -14px rgba(255,255,255,.35);
+ --shine:linear-gradient(100deg,#f0d9a6 0 36%,#fffbee 48%,#ffe9b8 54%,#e9cb8d 66%);
+ --rise:cubic-bezier(.2,.9,.25,1.1)}
 *{box-sizing:border-box}
-html{background:var(--page)}
+html{background:#000}
 body{margin:0;min-height:100vh;color:var(--gold);font-family:Vazirmatn,Tahoma,Arial,sans-serif;font-weight:300;line-height:1.7}
 h1,h2,h3{font-weight:300;line-height:1.4}b,strong{font-weight:500}
-/* Headings are plain text: size and weight carry them. */
-h1,h2,.shine{font-weight:600}
+/* Shining gold: a band of light sweeps over the words, then they keep a soft glow. */
+h1,h2,.shine{font-weight:600;color:transparent;background:var(--shine) 50% 0/260% 100%;-webkit-background-clip:text;background-clip:text;animation:shine 2.4s ease-in-out .5s 2 both}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid rgba(255,255,255,.42);border-radius:99px;padding:9px 18px;min-height:42px;background:rgba(255,255,255,.05);transition:transform .18s,background-color .18s}
 button:hover{background-color:rgba(255,255,255,.14)}
 button:active{transform:scale(.96)}
-button.main{background:var(--cream);border-color:transparent;color:var(--ink);font-weight:600}
-button.main:hover{background:#b4e7d8}
+button.main{background:linear-gradient(#fffdf4,#f3e9cd);border-color:transparent;color:var(--ink);font-weight:600;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 5px rgba(150,120,60,.28),0 8px 22px rgba(0,0,0,.45)}
+button.main:hover{background:linear-gradient(#fff,#fbf3dc)}
 button:disabled{opacity:.42;cursor:not-allowed;transform:none}
 :focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 input,select,textarea{background-color:rgba(0,0,0,.42);border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 2px 7px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.09)}
 input[type=checkbox],input[type=radio]{accent-color:var(--cream)}
-select{appearance:none;-webkit-appearance:none;background:rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3c3cb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center/18px;padding-left:40px!important}
+select{appearance:none;-webkit-appearance:none;background:rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ecd3a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center/18px;padding-left:40px!important}
 small{font-size:13px}
-option{background:#192f3e;color:var(--gold)}
+option{background:#1b1b1b;color:var(--gold)}
 ::placeholder{color:var(--gold-soft);opacity:1}
 .muted{color:var(--gold-soft)}
 .tag{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:rgba(255,255,255,.06)}
 input[type=file]::file-selector-button{font:inherit;color:var(--ink);background:var(--cream);border:0;border-radius:99px;padding:5px 14px;margin-inline-end:12px}
 .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-5px}
 /* Three layers, back to front: .glass panel, .glass-card on it, then outlined pills and cream buttons. */
-.glass{position:relative;background:var(--glass);border:0;border-radius:20px;box-shadow:0 10px 24px -14px rgba(3,12,18,.7)}
-.glass-card{background:var(--glass-inner);border:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(214,232,240,.09)}
-/* One quiet hairline around each panel. */
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--rim-light);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.glass{position:relative;background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:0;border-radius:30px;box-shadow:var(--edge),0 26px 44px -16px rgba(0,0,0,.75)}
+.glass-card{background:var(--glass-inner);border:0;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.34),0 8px 20px -8px rgba(0,0,0,.6)}
+/* Rim of light: a hairline that is brightest at two opposite corners, as on a real glass edge. */
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;background:var(--rim-light);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
 /* Panels swing up into place when a page opens. */
-.rise{animation:rise .4s var(--rise) both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.rise{animation:rise .8s var(--rise) both}
+@keyframes rise{from{opacity:0;transform:perspective(1100px) translateY(70px) rotateX(-38deg) scale(.9)}}
+@keyframes pop{from{opacity:0;transform:perspective(700px) scale(.25) rotateY(-120deg)}}
 
 @media(prefers-reduced-motion:reduce){*,::before,::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* Bars that content scrolls under: tinted so their labels stay readable. */
-.glass.bar-float{background:rgba(20,40,54,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.glass.bar-float{background:linear-gradient(150deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.13)),rgba(28,24,21,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 /* glass.js sets --lens where the browser can really bend what is behind the glass. */
 html.lite .glass:not(.bar-float){-webkit-backdrop-filter:none;backdrop-filter:none}
 .glass.bar-float.lens{backdrop-filter:var(--lens)}
-@media(prefers-reduced-transparency:reduce){.glass,.glass.bar-float{background:#192f3e;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.glass,.glass.bar-float{background:#26221f;backdrop-filter:none}}
 /* The lens that opens over the icon of a pressed button (glass.js). */
-.press-lens{position:fixed;z-index:60;display:grid;place-items:center;overflow:hidden;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.45);transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .26s;background:radial-gradient(circle at 34% 22%,rgba(255,255,255,.34),transparent 38%),#192f3e;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 14px 34px rgba(0,0,0,.7)}
+.press-lens{position:fixed;z-index:60;display:grid;place-items:center;overflow:hidden;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.45);transition:transform .32s cubic-bezier(.2,.9,.3,1),opacity .26s;background:radial-gradient(circle at 34% 22%,rgba(255,255,255,.34),transparent 38%),#1a1613;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 14px 34px rgba(0,0,0,.7)}
 .press-lens.on{opacity:1;transform:translate(-50%,-50%) scale(1);transition:transform .3s cubic-bezier(.2,1.5,.4,1),opacity .12s}
 .press-lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 60%,rgba(255,255,255,.22));box-shadow:inset 0 0 16px rgba(255,255,255,.3)}
 .press-lens>div{display:grid;place-items:center}.press-lens>div>*{width:100%!important;height:100%!important;margin:0!important;animation:none!important;view-transition-name:none!important}
